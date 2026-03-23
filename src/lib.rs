@@ -561,11 +561,11 @@ impl Input {
                 // then the input should be parsed as a sub module.
                 let file_stem = file.file_stem()?;
                 if file.parent()?.to_path_buf().join(file_stem).is_dir() {
+                    None
+                } else {
                     Some(DirectoryOwnership::Owned {
                         relative: file_stem.to_str().map(symbol::Ident::from_str),
                     })
-                } else {
-                    None
                 }
             }
             _ => None,
