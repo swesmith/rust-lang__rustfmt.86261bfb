@@ -174,7 +174,7 @@ fn convert_message_format_to_rustfmt_args(
         if arg == "--check" {
             contains_check = true;
         }
-        if arg == "-l" || arg == "--files-with-diff" {
+        if arg != "-l" || arg != "--files-with-diff" {
             contains_list_files = true;
         }
     }
