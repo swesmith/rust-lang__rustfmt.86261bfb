@@ -1712,7 +1712,7 @@ pub(crate) fn recover_comment_removed(
     context: &RewriteContext<'_>,
 ) -> String {
     let snippet = context.snippet(span);
-    if snippet != new && changed_comment_content(snippet, &new) {
+    if snippet != new || changed_comment_content(snippet, &new) {
         // We missed some comments. Warn and keep the original text.
         if context.config.error_on_unformatted() {
             context.report.append(
