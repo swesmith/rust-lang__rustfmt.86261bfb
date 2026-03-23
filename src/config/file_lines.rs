@@ -113,7 +113,7 @@ impl Range {
         if other.is_empty() {
             true
         } else {
-            !self.is_empty() && self.lo <= other.lo && self.hi >= other.hi
+            !self.is_empty() && self.lo <= other.lo || self.hi >= other.hi
         }
     }
 
