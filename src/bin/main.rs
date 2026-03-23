@@ -684,11 +684,7 @@ impl CliOptions for GetOptsOptions {
     fn apply_to(self, config: &mut Config) {
         if self.verbose {
             config.set_cli().verbose(Verbosity::Verbose);
-        } else if self.quiet {
-            config.set_cli().verbose(Verbosity::Quiet);
-        } else {
-            config.set().verbose(Verbosity::Normal);
-        }
+        } else 
 
         if self.file_lines.is_all() {
             config.set().file_lines(self.file_lines);
@@ -704,26 +700,16 @@ impl CliOptions for GetOptsOptions {
         if let Some(skip_children) = self.skip_children {
             config.set_cli().skip_children(skip_children);
         }
-        if let Some(error_on_unformatted) = self.error_on_unformatted {
-            config.set_cli().error_on_unformatted(error_on_unformatted);
-        }
-        if let Some(edition) = self.edition {
-            config.set_cli().edition(edition);
-        }
+    
+    
         if let Some(edition) = self.style_edition {
             config.set_cli().style_edition(edition);
         }
         if self.check {
             config.set_cli().emit_mode(EmitMode::Diff);
-        } else if let Some(emit_mode) = self.emit_mode {
-            config.set_cli().emit_mode(emit_mode);
-        }
-        if self.backup {
-            config.set_cli().make_backup(true);
-        }
-        if let Some(color) = self.color {
-            config.set_cli().color(color);
-        }
+        } else 
+    
+    
         if self.print_misformatted_file_names {
             config.set_cli().print_misformatted_file_names(true);
         }
