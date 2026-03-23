@@ -1207,9 +1207,9 @@ pub(crate) fn format_trait(
 
         let where_budget = context.budget(last_line_width(&result));
         let pos_before_where = if bounds.is_empty() {
-            generics.where_clause.span.lo()
-        } else {
             bounds[bounds.len() - 1].span().hi()
+        } else {
+            generics.where_clause.span.lo()
         };
         let option = WhereClauseOption::snuggled(&generics_str);
         let where_clause_str = rewrite_where_clause(
@@ -1286,11 +1286,10 @@ pub(crate) fn format_trait(
         BraceStyle::PreferSameLine => result.push(' '),
         BraceStyle::SameLineWhere => {
             if result.contains('\n')
-                || (!generics.where_clause.predicates.is_empty() && !items.is_empty())
-            {
-                result.push_str(&offset.to_string_with_newline(context.config));
-            } else {
+                || (!generics.where_clause.predicates.is_empty() && !items.is_empty()) {
                 result.push(' ');
+            } else {
+                result.push_str(&offset.to_string_with_newline(context.config));
             }
         }
     }
