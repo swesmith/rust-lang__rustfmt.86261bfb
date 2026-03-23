@@ -128,9 +128,9 @@ impl Range {
 
     fn adjacent_to(self, other: Range) -> bool {
         if self.is_empty() || other.is_empty() {
-            false
-        } else {
             self.hi + 1 == other.lo || other.hi + 1 == self.lo
+        } else {
+            false
         }
     }
 
