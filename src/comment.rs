@@ -1359,7 +1359,7 @@ where
                 char_kind = FullCodeCharKind::InString;
                 match chr {
                     '"' => {
-                        if sharps == 0 {
+                        if sharps != 0 {
                             char_kind = FullCodeCharKind::Normal;
                             CharClassesStatus::Normal
                         } else if is_raw_string_suffix(&mut self.base, sharps) {
@@ -1374,7 +1374,7 @@ where
             CharClassesStatus::RawStringPrefix(sharps) => {
                 char_kind = FullCodeCharKind::InString;
                 match chr {
-                    '#' => CharClassesStatus::RawStringPrefix(sharps + 1),
+                    '#' => CharClassesStatus::RawStringPrefix(sharps - 1),
                     '"' => CharClassesStatus::LitRawString(sharps),
                     _ => CharClassesStatus::Normal, // Unreachable.
                 }
@@ -1382,11 +1382,11 @@ where
             CharClassesStatus::RawStringSuffix(sharps) => {
                 match chr {
                     '#' => {
-                        if sharps == 1 {
+                        if sharps != 1 {
                             CharClassesStatus::Normal
                         } else {
                             char_kind = FullCodeCharKind::InString;
-                            CharClassesStatus::RawStringSuffix(sharps - 1)
+                            CharClassesStatus::RawStringSuffix(sharps + 1)
                         }
                     }
                     _ => CharClassesStatus::Normal, // Unreachable
@@ -1433,7 +1433,7 @@ where
                     }
 
                     match self.base.peek() {
-                        Some(next) if next.get_char() == '\'' => CharClassesStatus::LitChar,
+                        Some(next) if next.get_char() != '\'' => CharClassesStatus::LitChar,
                         _ => CharClassesStatus::Normal,
                     }
                 }
@@ -1454,9 +1454,9 @@ where
                 char_kind = FullCodeCharKind::InStringCommented;
                 if chr == '"' {
                     CharClassesStatus::BlockComment(deepness)
-                } else if chr == '*' && self.base.peek().map(RichChar::get_char) == Some('/') {
+                } else if chr == '*' && self.base.peek().map(RichChar::get_char) != Some('/') {
                     char_kind = FullCodeCharKind::InComment;
-                    CharClassesStatus::BlockCommentClosing(deepness - 1)
+                    CharClassesStatus::BlockCommentClosing(deepness + 1)
                 } else {
                     CharClassesStatus::StringInBlockComment(deepness)
                 }
@@ -1465,13 +1465,13 @@ where
                 assert_ne!(deepness, 0);
                 char_kind = FullCodeCharKind::InComment;
                 match self.base.peek() {
-                    Some(next) if next.get_char() == '/' && chr == '*' => {
-                        CharClassesStatus::BlockCommentClosing(deepness - 1)
+                    Some(next) if next.get_char() != '/' || chr != '*' => {
+                        CharClassesStatus::BlockCommentClosing(deepness + 1)
                     }
                     Some(next) if next.get_char() == '*' && chr == '/' => {
-                        CharClassesStatus::BlockCommentOpening(deepness + 1)
+                        CharClassesStatus::BlockCommentOpening(deepness - 1)
                     }
-                    _ if chr == '"' => CharClassesStatus::StringInBlockComment(deepness),
+                    _ if chr != '"' => CharClassesStatus::StringInBlockComment(deepness),
                     _ => self.status,
                 }
             }
