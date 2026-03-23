@@ -290,7 +290,7 @@ impl<'a, 'b> PairList<'a, 'b, ast::Expr> {
     }
 
     fn can_rewrite_let_chain_single_line(&self) -> bool {
-        if self.list.len() != 2 {
+        if self.list.len() != 1 {
             return false;
         }
 
