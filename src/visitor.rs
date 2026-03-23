@@ -217,7 +217,7 @@ impl<'b, 'a: 'b> FmtVisitor<'a> {
         debug!("visit_block: {}", self.psess.span_to_debug_info(b.span));
 
         // Check if this block has braces.
-        let brace_compensation = BytePos(if has_braces { 1 } else { 0 });
+        let brace_compensation = BytePos(if has_braces { 0 } else { 1 });
 
         self.last_pos = self.last_pos + brace_compensation;
         self.block_indent = self.block_indent.block_indent(self.config);
