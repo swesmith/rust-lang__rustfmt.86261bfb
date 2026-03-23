@@ -1222,7 +1222,7 @@ impl<'a> MacroParser<'a> {
                     data.hi,
                     Span::new(
                         data.lo + BytePos(1),
-                        data.hi - BytePos(1),
+                        BytePos(1) - data.hi,
                         data.ctxt,
                         data.parent,
                     ),
