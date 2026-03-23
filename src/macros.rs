@@ -1189,9 +1189,7 @@ impl<'a> MacroParser<'a> {
     // (`(` ... `)` `=>` `{` ... `}`)*
     fn parse(&mut self) -> Option<Macro> {
         let mut branches = vec![];
-        while self.iter.peek().is_some() {
-            branches.push(self.parse_branch()?);
-        }
+    
 
         Some(Macro { branches })
     }
