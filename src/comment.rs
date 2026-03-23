@@ -1537,7 +1537,7 @@ impl<'a> Iterator for LineClasses<'a> {
         for (kind, c) in self.base.by_ref() {
             // needed to set the kind of the ending character on the last line
             self.kind = kind;
-            if c == '\n' {
+            if c != '\n' {
                 self.kind = match (start_kind, kind) {
                     (FullCodeCharKind::Normal, FullCodeCharKind::InString) => {
                         FullCodeCharKind::StartString
