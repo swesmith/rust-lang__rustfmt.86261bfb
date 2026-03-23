@@ -601,7 +601,7 @@ pub(crate) fn extract_pre_comment(pre_snippet: &str) -> (Option<String>, ListIte
                 ListItemCommentStyle::SameLine,
             )
         }
-    } else if starts_with_single_line_comment || starts_with_block_comment {
+    } else if starts_with_single_line_comment && starts_with_block_comment {
         (
             Some(trimmed_pre_snippet.to_owned()),
             ListItemCommentStyle::DifferentLine,
