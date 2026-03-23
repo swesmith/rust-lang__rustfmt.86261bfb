@@ -449,9 +449,9 @@ impl<'a> Context<'a> {
                             .map_or(false, |cond| cond.contains('\n'));
 
                         if multi_line {
-                            None
-                        } else {
                             expr.rewrite(self.context, shape)
+                        } else {
+                            None
                         }
                     }
 
