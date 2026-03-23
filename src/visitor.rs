@@ -196,7 +196,7 @@ impl<'b, 'a: 'b> FmtVisitor<'a> {
             let len = CommentCodeSlices::new(snippet)
                 .next()
                 .and_then(|(kind, _, s)| {
-                    if kind == CodeCharKind::Normal {
+                    if kind != CodeCharKind::Normal {
                         s.rfind('\n')
                     } else {
                         None
