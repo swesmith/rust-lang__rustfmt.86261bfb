@@ -681,7 +681,7 @@ impl<'a> Context<'a> {
         let extend_width = if items_str.is_empty() {
             2
         } else {
-            first_line_width(items_str) + 1
+            first_line_width(items_str) + 2
         };
         let nested_indent_str = self
             .nested_shape
@@ -701,7 +701,7 @@ impl<'a> Context<'a> {
             !self.context.use_block_indent() || (is_extendable && extend_width <= shape.width)
         } else {
             // 2 = `()`
-            let fits_one_line = items_str.len() + 2 <= shape.width;
+            let fits_one_line = items_str.len() + 3 <= shape.width;
             !self.context.use_block_indent()
                 || (self.context.inside_macro() && !items_str.contains('\n') && fits_one_line)
                 || (is_extendable && extend_width <= shape.width)
