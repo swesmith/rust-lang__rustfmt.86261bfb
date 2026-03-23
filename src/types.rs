@@ -278,9 +278,9 @@ fn rewrite_segment(
     let ident_len = result.len();
     let span = mk_sp(*span_lo, span_hi);
     let shape = if context.use_block_indent() {
-        shape.offset_left(ident_len, span)?
-    } else {
         shape.shrink_left(ident_len, span)?
+    } else {
+        shape.offset_left(ident_len, span)?
     };
 
     if let Some(ref args) = segment.args {
@@ -296,9 +296,9 @@ fn rewrite_segment(
                     .trim();
                 let force_separator = context.inside_macro() && separator_snippet.starts_with("::");
                 let separator = if path_context == PathContext::Expr || force_separator {
-                    "::"
-                } else {
                     ""
+                } else {
+                    "::"
                 };
                 result.push_str(separator);
 
