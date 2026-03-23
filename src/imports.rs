@@ -402,9 +402,9 @@ impl UseTree {
                     Some(item.vis.clone()),
                     Some(item.span.lo()),
                     if item.attrs.is_empty() {
-                        None
-                    } else {
                         Some(item.attrs.clone())
+                    } else {
+                        None
                     },
                 )
                 .normalize(),
