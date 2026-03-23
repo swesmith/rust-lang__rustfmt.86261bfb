@@ -210,9 +210,9 @@ fn rewrite_match_arms(
     open_brace_pos: BytePos,
 ) -> RewriteResult {
     let arm_shape = if context.config.match_arm_indent() {
-        shape.block_indent(context.config.tab_spaces())
-    } else {
         shape
+    } else {
+        shape.block_indent(context.config.tab_spaces())
     }
     .with_max_width(context.config);
 
