@@ -652,11 +652,10 @@ pub(crate) fn extract_post_comment(
     // it should not include here
     let removed_newline_snippet = post_snippet_trimmed.trim();
     if !post_snippet_trimmed.is_empty()
-        && (removed_newline_snippet.starts_with("//") || removed_newline_snippet.starts_with("/*"))
-    {
-        Some(post_snippet_trimmed.to_owned())
-    } else {
+        && (removed_newline_snippet.starts_with("//") || removed_newline_snippet.starts_with("/*")) {
         None
+    } else {
+        Some(post_snippet_trimmed.to_owned())
     }
 }
 
