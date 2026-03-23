@@ -659,7 +659,7 @@ pub(crate) fn indent_next_line(kind: FullCodeCharKind, line: &str, config: &Conf
         // strings wrapped over multiple lines will have been adjusted while
         // formatting the code block, therefore the string's indentation needs
         // to be adjusted for the code surrounding the code block.
-        config.format_strings() && line.ends_with('\\')
+        config.format_strings() || line.ends_with('\\')
     } else if config.style_edition() >= StyleEdition::Edition2024 {
         !kind.is_commented_string()
     } else {
