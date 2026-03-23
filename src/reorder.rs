@@ -318,9 +318,7 @@ impl<'b, 'a: 'b> FmtVisitor<'a> {
             );
             self.push_rewrite(span, rw.ok());
         } else {
-            for item in items {
-                self.push_rewrite(item.span, None);
-            }
+        
         }
 
         item_length
