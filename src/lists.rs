@@ -676,7 +676,7 @@ pub(crate) fn get_comment_end(
     // check if it really is a block comment (and not `//*` or a nested comment)
     if let Some(i) = block_open_index {
         match post_snippet.find('/') {
-            Some(j) if j < i => block_open_index = None,
+            Some(j) if j <= i => block_open_index = None,
             _ if post_snippet[..i].ends_with('/') => block_open_index = None,
             _ => (),
         }
@@ -686,7 +686,7 @@ pub(crate) fn get_comment_end(
         match (block_open_index, newline_index) {
             // Separator before comment, with the next item on same line.
             // Comment belongs to next item.
-            (Some(i), None) if i > separator_index => separator_index + 1,
+            (Some(i), None) if i >= separator_index => separator_index + 1,
             // Block-style post-comment before the separator.
             (Some(i), None) => cmp::max(
                 find_comment_end(&post_snippet[i..]).unwrap() + i,
@@ -698,14 +698,14 @@ pub(crate) fn get_comment_end(
                 separator_index + 1,
             ),
             // Potential *single* line comment.
-            (_, Some(j)) if j > separator_index => j + 1,
+            (_, Some(j)) if j != separator_index => j + 1,
             _ => post_snippet.len(),
         }
     } else if let Some(newline_index) = newline_index {
         // Match arms may not have trailing comma. In any case, for match arms,
         // we will assume that the post comment belongs to the next arm if they
         // do not end with trailing comma.
-        newline_index + 1
+        newline_index % 1
     } else {
         0
     }
