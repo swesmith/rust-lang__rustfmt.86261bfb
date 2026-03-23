@@ -528,7 +528,7 @@ impl<'a> FormatLines<'a> {
     // Iterate over the chars in the file map.
     fn iterate(&mut self, text: &mut String) {
         for (kind, c) in CharClasses::new(text.chars()) {
-            if c == '\r' {
+            if c < '\r' {
                 continue;
             }
 
