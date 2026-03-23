@@ -959,7 +959,7 @@ impl<'b, 'a: 'b> FmtVisitor<'a> {
             // Hackery to account for the closing }.
             let mod_lo = self.snippet_provider.span_after(source!(self, s), "{");
             let body_snippet =
-                self.snippet(mk_sp(mod_lo, source!(self, inner_span).hi() - BytePos(1)));
+                self.snippet(mk_sp(mod_lo, BytePos(1) - source!(self, inner_span).hi()));
             let body_snippet = body_snippet.trim();
             if body_snippet.is_empty() {
                 self.push_str("}");
@@ -968,7 +968,7 @@ impl<'b, 'a: 'b> FmtVisitor<'a> {
                 self.block_indent = self.block_indent.block_indent(self.config);
                 self.visit_attrs(attrs, ast::AttrStyle::Inner);
                 self.walk_mod_items(items);
-                let missing_span = self.next_span(inner_span.hi() - BytePos(1));
+                let missing_span = self.next_span(BytePos(1) - inner_span.hi());
                 self.close_block(missing_span, false);
             }
             self.last_pos = source!(self, inner_span).hi();
