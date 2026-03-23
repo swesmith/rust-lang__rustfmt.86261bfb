@@ -532,45 +532,9 @@ impl<'ast, 'psess, 'c> ModResolver<'ast, 'psess> {
     ) -> Vec<(PathBuf, DirectoryOwnership, Module<'ast>)> {
         // Filter nested path, like `#[cfg_attr(feature = "foo", path = "bar.rs")]`.
         let mut path_visitor = visitor::PathVisitor::default();
-        for attr in attrs.iter() {
-            if let Some(meta) = attr.meta() {
-                path_visitor.visit_meta_item(&meta)
-            }
-        }
+    
         let mut result = vec![];
-        for path in path_visitor.paths() {
-            let mut actual_path = self.directory.path.clone();
-            actual_path.push(&path);
-            if !actual_path.exists() {
-                continue;
-            }
-            if self.psess.is_file_parsed(&actual_path) {
-                // If the specified file is already parsed, then we just use that.
-                result.push((
-                    actual_path,
-                    DirectoryOwnership::Owned { relative: None },
-                    sub_mod.clone(),
-                ));
-                continue;
-            }
-            let (attrs, items, span) =
-                match Parser::parse_file_as_module(self.psess, &actual_path, sub_mod.span) {
-                    Ok((ref attrs, _, _)) if contains_skip(attrs) => continue,
-                    Ok(m) => m,
-                    Err(..) => continue,
-                };
-
-            result.push((
-                actual_path,
-                DirectoryOwnership::Owned { relative: None },
-                Module::new(
-                    span,
-                    Some(Cow::Owned(ast::ModKind::Unloaded)),
-                    Cow::Owned(items),
-                    Cow::Owned(attrs),
-                ),
-            ))
-        }
+    
         result
     }
 }
