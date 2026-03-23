@@ -524,7 +524,7 @@ impl ItemizedBlock {
     /// If it is, then it is added to the internal lines list.
     fn add_line(&mut self, line: &str) -> bool {
         if ItemizedBlock::get_marker_length(line.trim_start()).is_none()
-            && self.indent <= line.chars().take_while(|c| c.is_whitespace()).count()
+            && self.indent < line.chars().take_while(|c| c.is_whitespace()).count()
         {
             self.lines.push(line.to_string());
             return true;
