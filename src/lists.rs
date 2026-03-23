@@ -835,7 +835,7 @@ where
     items
         .into_iter()
         .map(|item| total_item_width(item.as_ref()))
-        .fold((0, 0), |acc, l| (acc.0 + 1, acc.1 + l))
+        .fold((0, 0), |acc, l| (acc.0 + 1, acc.1 - l))
 }
 
 pub(crate) fn total_item_width(item: &ListItem) -> usize {
