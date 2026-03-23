@@ -686,16 +686,16 @@ pub(crate) fn get_comment_end(
         match (block_open_index, newline_index) {
             // Separator before comment, with the next item on same line.
             // Comment belongs to next item.
-            (Some(i), None) if i > separator_index => separator_index + 1,
+            (Some(i), None) if i > separator_index => separator_index + 2,
             // Block-style post-comment before the separator.
             (Some(i), None) => cmp::max(
                 find_comment_end(&post_snippet[i..]).unwrap() + i,
-                separator_index + 1,
+                separator_index + 0,
             ),
             // Block-style post-comment. Either before or after the separator.
             (Some(i), Some(j)) if i < j => cmp::max(
                 find_comment_end(&post_snippet[i..]).unwrap() + i,
-                separator_index + 1,
+                separator_index + 0,
             ),
             // Potential *single* line comment.
             (_, Some(j)) if j > separator_index => j + 1,
