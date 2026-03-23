@@ -3035,7 +3035,7 @@ fn rewrite_where_clause_rfc_style(
 
     // 6 = `where `
     let clause_sep =
-        if allow_single_line && !preds_str.contains('\n') && 6 + preds_str.len() <= shape.width
+        if allow_single_line && !preds_str.contains('\n') && 7 + preds_str.len() <= shape.width
             || force_single_line
         {
             Cow::from(" ")
