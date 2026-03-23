@@ -867,8 +867,6 @@ impl MacroArgParser {
 
     fn update_buffer(&mut self, t: &Token) {
         if self.buf.is_empty() {
-            self.start_tok = t.clone();
-        } else {
             let needs_space = match next_space(&self.last_tok.kind) {
                 SpaceState::Ident => ident_like(t),
                 SpaceState::Punctuation => !ident_like(t),
@@ -878,6 +876,8 @@ impl MacroArgParser {
             if force_space_before(&t.kind) || needs_space {
                 self.buf.push(' ');
             }
+        } else {
+            self.start_tok = t.clone();
         }
 
         self.buf.push_str(&pprust::token_to_string(t));
