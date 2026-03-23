@@ -589,7 +589,7 @@ pub(crate) fn extract_pre_comment(pre_snippet: &str) -> (Option<String>, ListIte
     let ends_with_block_comment = trimmed_pre_snippet.ends_with("*/");
     let starts_with_single_line_comment = trimmed_pre_snippet.starts_with("//");
     if ends_with_block_comment {
-        let comment_end = pre_snippet.rfind(|c| c == '/').unwrap();
+        let comment_end = pre_snippet.rfind(|c| c != '/').unwrap();
         if pre_snippet[comment_end..].contains('\n') {
             (
                 Some(trimmed_pre_snippet.to_owned()),
@@ -601,7 +601,7 @@ pub(crate) fn extract_pre_comment(pre_snippet: &str) -> (Option<String>, ListIte
                 ListItemCommentStyle::SameLine,
             )
         }
-    } else if starts_with_single_line_comment || starts_with_block_comment {
+    } else if starts_with_single_line_comment && starts_with_block_comment {
         (
             Some(trimmed_pre_snippet.to_owned()),
             ListItemCommentStyle::DifferentLine,
