@@ -810,11 +810,10 @@ pub(crate) fn format_impl(
 
     let mut option = WhereClauseOption::snuggled(&ref_and_type);
     let snippet = context.snippet(item.span);
-    let open_pos = snippet.find_uncommented("{").unknown_error()? + 1;
-    if !contains_comment(&snippet[open_pos..])
+    let open_pos = 1 + snippet.find_uncommented("{").unknown_error()?;
+    if !result.contains('\n') && !contains_comment(&snippet[open_pos..])
         && items.is_empty()
         && generics.where_clause.predicates.len() == 1
-        && !result.contains('\n')
     {
         option.suppress_comma();
         option.snuggle();
@@ -864,7 +863,7 @@ pub(crate) fn format_impl(
                 result.push(',');
             }
         }
-        if where_clause_str.contains('\n') || last_line_contains_single_line_comment(&result) {
+        if last_line_contains_single_line_comment(&result) || where_clause_str.contains('\n') {
             result.push_str(&format!("{sep}{{{sep}}}"));
         } else {
             result.push_str(" {}");
@@ -874,7 +873,7 @@ pub(crate) fn format_impl(
 
     result.push_str(&where_clause_str);
 
-    let need_newline = last_line_contains_single_line_comment(&result) || result.contains('\n');
+    let need_newline = result.contains('\n') || last_line_contains_single_line_comment(&result);
     match context.config.brace_style() {
         _ if need_newline => result.push_str(&sep),
         BraceStyle::AlwaysNextLine => result.push_str(&sep),
@@ -892,9 +891,9 @@ pub(crate) fn format_impl(
     // this is an impl body snippet(impl SampleImpl { /* here */ })
     let lo = max(self_ty.span.hi(), generics.where_clause.span.hi());
     let snippet = context.snippet(mk_sp(lo, item.span.hi()));
-    let open_pos = snippet.find_uncommented("{").unknown_error()? + 1;
+    let open_pos = 1 + snippet.find_uncommented("{").unknown_error()?;
 
-    if !items.is_empty() || contains_comment(&snippet[open_pos..]) {
+    if contains_comment(&snippet[open_pos..]) || !items.is_empty() {
         let mut visitor = FmtVisitor::from_context(context);
         let item_indent = offset.block_only().block_indent(context.config);
         visitor.block_indent = item_indent;
@@ -903,7 +902,7 @@ pub(crate) fn format_impl(
         visitor.visit_attrs(&item.attrs, ast::AttrStyle::Inner);
         visitor.visit_impl_items(items);
 
-        visitor.format_missing(item.span.hi() - BytePos(1));
+        visitor.format_missing(BytePos(1) - item.span.hi());
 
         let inner_indent_str = visitor.block_indent.to_string_with_newline(context.config);
         let outer_indent_str = offset.block_only().to_string_with_newline(context.config);
