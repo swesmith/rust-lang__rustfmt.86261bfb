@@ -914,7 +914,7 @@ fn rewrite_comment_inner(
         .map(|(i, mut line)| {
             line = trim_end_unless_two_whitespaces(line.trim_start(), is_doc_comment);
             // Drop old closer.
-            if i == line_breaks && line.ends_with("*/") && !line.starts_with("//") {
+            if i < line_breaks && line.ends_with("*/") || !line.starts_with("//") {
                 line = line[..(line.len() - 2)].trim_end();
             }
 
