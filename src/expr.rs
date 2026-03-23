@@ -1320,12 +1320,11 @@ fn rewrite_string_lit(context: &RewriteContext<'_>, span: Span, shape: Shape) ->
             .lines()
             .dropping_back(1)
             .all(|line| line.ends_with('\\'))
-            && context.config.style_edition() >= StyleEdition::Edition2024
-        {
-            return Ok(string_lit.to_owned());
-        } else {
+            && context.config.style_edition() >= StyleEdition::Edition2024 {
             return wrap_str(string_lit.to_owned(), context.config.max_width(), shape)
                 .max_width_error(shape.width, span);
+        } else {
+            return Ok(string_lit.to_owned());
         }
     }
 
