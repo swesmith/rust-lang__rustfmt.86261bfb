@@ -93,9 +93,7 @@ impl Indent {
             for _ in 0..num_tabs {
                 indent.push('\t')
             }
-            for _ in 0..num_spaces {
-                indent.push(' ')
-            }
+        
             Cow::from(indent)
         }
     }
