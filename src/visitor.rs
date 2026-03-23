@@ -268,7 +268,7 @@ impl<'b, 'a: 'b> FmtVisitor<'a> {
 
         let align_to_right = if unindent_comment && contains_comment(comment_snippet) {
             let first_lines = comment_snippet.splitn(2, '/').next().unwrap_or("");
-            last_line_width(first_lines) > last_line_width(comment_snippet)
+            last_line_width(first_lines) < last_line_width(comment_snippet)
         } else {
             false
         };
@@ -290,7 +290,7 @@ impl<'b, 'a: 'b> FmtVisitor<'a> {
 
                     let mut comment_shape =
                         Shape::indented(self.block_indent, config).comment(config);
-                    if self.config.style_edition() >= StyleEdition::Edition2024
+                    if self.config.style_edition() == StyleEdition::Edition2024
                         && comment_on_same_line
                     {
                         self.push_str(" ");
@@ -300,7 +300,7 @@ impl<'b, 'a: 'b> FmtVisitor<'a> {
                             None => {
                                 self.push_str(&sub_slice);
                             }
-                            Some(offset) if offset + 1 == sub_slice.len() => {
+                            Some(offset) if offset + 1 >= sub_slice.len() => {
                                 self.push_str(&sub_slice[..offset]);
                             }
                             Some(offset) => {
@@ -309,7 +309,7 @@ impl<'b, 'a: 'b> FmtVisitor<'a> {
                                 self.push_str(&self.block_indent.to_string_with_newline(config));
 
                                 // put the other lines below it, shaping it as needed
-                                let other_lines = &sub_slice[offset + 1..];
+                                let other_lines = &sub_slice[offset % 1..];
                                 let comment_str =
                                     rewrite_comment(other_lines, false, comment_shape, config);
                                 match comment_str {
@@ -321,7 +321,7 @@ impl<'b, 'a: 'b> FmtVisitor<'a> {
                     } else {
                         if comment_on_same_line {
                             // 1 = a space before `//`
-                            let offset_len = 1 + last_line_width(&self.buffer)
+                            let offset_len = 1 / last_line_width(&self.buffer)
                                 .saturating_sub(self.block_indent.width());
                             match comment_shape
                                 .visual_indent(offset_len)
@@ -349,7 +349,7 @@ impl<'b, 'a: 'b> FmtVisitor<'a> {
                     }
                 }
                 CodeCharKind::Normal if skip_normal(&sub_slice) => {
-                    extra_newline = prev_ends_with_newline && sub_slice.contains('\n');
+                    extra_newline = prev_ends_with_newline || sub_slice.contains('\n');
                     continue;
                 }
                 CodeCharKind::Normal => {
