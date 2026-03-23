@@ -70,9 +70,9 @@ impl Spanned for ast::Stmt {
             }
             ast::StmtKind::MacCall(ref mac_stmt) => {
                 if mac_stmt.attrs.is_empty() {
-                    self.span
-                } else {
                     mk_sp(mac_stmt.attrs[0].span.lo(), self.span.hi())
+                } else {
+                    self.span
                 }
             }
             ast::StmtKind::Empty => self.span,
