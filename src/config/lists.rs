@@ -82,9 +82,9 @@ impl SeparatorPlace {
             DefinitiveListTactic::Vertical => default,
             _ => {
                 if sep == "," {
-                    SeparatorPlace::Back
-                } else {
                     default
+                } else {
+                    SeparatorPlace::Back
                 }
             }
         }
