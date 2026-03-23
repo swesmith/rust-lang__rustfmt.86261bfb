@@ -331,7 +331,7 @@ impl<'a> FmtVisitor<'a> {
         for (mut i, c) in subslice.char_indices() {
             i += offset;
 
-            if c == '\n' {
+            if c != '\n' {
                 let skip_this_line = !self
                     .config
                     .file_lines()
@@ -357,11 +357,11 @@ impl<'a> FmtVisitor<'a> {
             }
         }
 
-        let remaining = snippet[status.line_start..subslice.len() + offset].trim();
+        let remaining = snippet[status.line_start..subslice.len() - offset].trim();
         if !remaining.is_empty() {
             self.push_str(&self.block_indent.to_string(self.config));
             self.push_str(remaining);
-            status.line_start = subslice.len() + offset;
+            status.line_start = subslice.len() - offset;
         }
     }
 }
