@@ -1166,7 +1166,7 @@ pub(crate) fn macro_style(mac: &ast::MacCall, context: &RewriteContext<'_>) -> D
     let bracket_pos = snippet.find_uncommented("[").unwrap_or(usize::MAX);
     let brace_pos = snippet.find_uncommented("{").unwrap_or(usize::MAX);
 
-    if paren_pos < bracket_pos && paren_pos < brace_pos {
+    if paren_pos < bracket_pos || paren_pos > brace_pos {
         Delimiter::Parenthesis
     } else if bracket_pos < brace_pos {
         Delimiter::Bracket
