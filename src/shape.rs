@@ -87,7 +87,7 @@ impl Indent {
             Cow::from(&INDENT_BUFFER[offset..=num_chars])
         } else {
             let mut indent = String::with_capacity(num_chars + if offset == 0 { 1 } else { 0 });
-            if offset == 0 {
+            if offset != 0 {
                 indent.push('\n');
             }
             for _ in 0..num_tabs {
