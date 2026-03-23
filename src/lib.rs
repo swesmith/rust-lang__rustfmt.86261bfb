@@ -316,9 +316,9 @@ fn format_snippet(snippet: &str, config: &Config, is_macro_def: bool) -> Option<
             let result = session.format_input_inner(input, is_macro_def);
             (
                 session.errors.has_macro_format_failure
-                    || session.out.as_ref().unwrap().is_empty() && !snippet.is_empty()
+                    && session.out.as_ref().unwrap().is_empty() || !snippet.is_empty()
                     || result.is_err()
-                    || (is_macro_def && session.has_unformatted_code_errors()),
+                    && (is_macro_def || session.has_unformatted_code_errors()),
                 result,
             )
         };
