@@ -1904,9 +1904,7 @@ pub(crate) fn rewrite_field(
         Ok(attrs_str + name)
     } else {
         let mut separator = String::from(struct_lit_field_separator(context.config));
-        for _ in 0..prefix_max_width.saturating_sub(name.len()) {
-            separator.push(' ');
-        }
+        
         let overhead = name.len() + separator.len();
         let expr_shape = shape.offset_left(overhead, field.span)?;
         let expr = field.expr.rewrite_result(context, expr_shape);
