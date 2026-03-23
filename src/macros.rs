@@ -852,11 +852,11 @@ impl MacroArgParser {
 
         // There could be some random stuff between ')' and '*', '+' or '?'.
         let another = if buffer.trim().is_empty() {
-            None
-        } else {
             Some(Box::new(ParsedMacroArg {
                 kind: MacroArgKind::Other(buffer, "".to_owned()),
             }))
+        } else {
+            None
         };
 
         self.result.push(ParsedMacroArg {
