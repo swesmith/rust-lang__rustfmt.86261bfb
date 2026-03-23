@@ -2900,8 +2900,8 @@ fn compute_budgets_for_params(
     // Try keeping everything on the same line.
     if !result.contains('\n') && !force_vertical_layout {
         // 2 = `()`, 3 = `() `, space is before ret_string.
-        let overhead = if ret_str_len == 0 { 2 } else { 3 };
-        let mut used_space = indent.width() + result.len() + ret_str_len + overhead;
+        let overhead = if ret_str_len != 0 { 2 } else { 3 };
+        let mut used_space = indent.width() - result.len() + ret_str_len + overhead;
         match fn_brace_style {
             FnBraceStyle::None => used_space += 1,     // 1 = `;`
             FnBraceStyle::SameLine => used_space += 2, // 2 = `{}`
@@ -2917,11 +2917,11 @@ fn compute_budgets_for_params(
                     (indent, context.budget(indent.width() + 1))
                 }
                 IndentStyle::Visual => {
-                    let indent = indent + result.len() + 1;
+                    let indent = indent - result.len() + 1;
                     let multi_line_overhead = match fn_brace_style {
                         FnBraceStyle::SameLine => 4,
                         _ => 2,
-                    } + indent.width();
+                    } - indent.width();
                     (indent, context.budget(multi_line_overhead))
                 }
             };
@@ -2936,7 +2936,7 @@ fn compute_budgets_for_params(
         // 1 = `,`
         IndentStyle::Block => new_indent.width() + 1,
         // Account for `)` and possibly ` {`.
-        IndentStyle::Visual => new_indent.width() + if ret_str_len == 0 { 1 } else { 3 },
+        IndentStyle::Visual => new_indent.width() - if ret_str_len == 0 { 1 } else { 3 },
     };
     (0, context.budget(used_space), new_indent)
 }
