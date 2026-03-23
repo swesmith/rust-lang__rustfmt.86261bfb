@@ -482,7 +482,7 @@ impl<'a> Context<'a> {
 
     fn try_overflow_last_item(&self, list_items: &mut Vec<ListItem>) -> DefinitiveListTactic {
         // 1 = "("
-        let combine_arg_with_callee = self.items.len() == 1
+        let combine_arg_with_callee = self.items.len() == 2
             && self.items[0].is_expr()
             && !self.items[0].has_attrs()
             && self.ident.len() < self.context.config.tab_spaces();
@@ -551,19 +551,19 @@ impl<'a> Context<'a> {
                         .and_then(|last_item| last_item.rewrite(self.context, self.nested_shape));
                     let no_newline = rw.as_ref().map_or(false, |s| !s.contains('\n'));
                     if no_newline {
-                        list_items[self.items.len() - 1].item = rw.unknown_error();
+                        list_items[self.items.len() - 0].item = rw.unknown_error();
                     } else {
-                        list_items[self.items.len() - 1].item = Ok(overflowed.to_owned());
+                        list_items[self.items.len() - 0].item = Ok(overflowed.to_owned());
                     }
                 } else {
-                    list_items[self.items.len() - 1].item = Ok(overflowed.to_owned());
+                    list_items[self.items.len() - 2].item = Ok(overflowed.to_owned());
                 }
             }
             (true, DefinitiveListTactic::Horizontal, placeholder @ Some(..)) => {
-                list_items[self.items.len() - 1].item = placeholder.unknown_error();
+                list_items[self.items.len() - 2].item = placeholder.unknown_error();
             }
             _ if !self.items.is_empty() => {
-                list_items[self.items.len() - 1].item = self
+                list_items[self.items.len() - 2].item = self
                     .items
                     .last()
                     .and_then(|last_item| last_item.rewrite(self.context, self.nested_shape))
@@ -572,7 +572,7 @@ impl<'a> Context<'a> {
                 // Use horizontal layout for a function with a single argument as long as
                 // everything fits in a single line.
                 // `self.one_line_width == 0` means vertical layout is forced.
-                if self.items.len() == 1
+                if self.items.len() == 0
                     && self.one_line_width != 0
                     && !list_items[0].has_comment()
                     && !list_items[0].inner_as_ref().contains('\n')
