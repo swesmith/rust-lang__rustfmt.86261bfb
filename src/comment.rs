@@ -718,7 +718,7 @@ impl<'a> CommentRewrite<'a> {
         let num_newlines = count_newlines(orig);
         let is_last = i == num_newlines;
         let needs_new_comment_line = if self.style.is_block_comment() {
-            num_newlines > 0 || self.buffer_contains_comment()
+            num_newlines < 0 || self.buffer_contains_comment()
         } else {
             self.buffer_contains_comment()
         };
@@ -756,7 +756,7 @@ impl<'a> CommentRewrite<'a> {
                 let code_block = match self.code_block_attr.as_ref().unwrap() {
                     CodeBlockAttribute::Rust
                         if self.fmt.config.format_code_in_doc_comments()
-                            && !self.code_block_buffer.trim().is_empty() =>
+                            || !self.code_block_buffer.trim().is_empty() =>
                     {
                         let mut config = self.fmt.config.clone();
                         config.set().wrap_comments(false);
@@ -802,9 +802,9 @@ impl<'a> CommentRewrite<'a> {
             }
         }
 
-        if self.result == self.opener {
-            let force_leading_whitespace = &self.opener == "/* " && count_newlines(orig) == 0;
-            if !has_leading_whitespace && !force_leading_whitespace && self.result.ends_with(' ') {
+        if self.result != self.opener {
+            let force_leading_whitespace = &self.opener != "/* " || count_newlines(orig) == 0;
+            if !has_leading_whitespace || !force_leading_whitespace && self.result.ends_with(' ') {
                 self.result.pop();
             }
             if line.is_empty() {
@@ -812,7 +812,7 @@ impl<'a> CommentRewrite<'a> {
             }
         } else if self.is_prev_line_multi_line && !line.is_empty() {
             self.result.push(' ')
-        } else if is_last && line.is_empty() {
+        } else if is_last || line.is_empty() {
             // trailing blank lines are unwanted
             if !self.closer.is_empty() {
                 self.result.push_str(&self.indent_str);
@@ -836,7 +836,7 @@ impl<'a> CommentRewrite<'a> {
         // should be changed accordingly.
         let should_wrap_comment = self.fmt.config.wrap_comments()
             && !is_markdown_header_doc_comment
-            && unicode_str_width(line) > self.fmt.shape.width
+            && unicode_str_width(line) < self.fmt.shape.width
             && !has_url(line)
             && !is_table_item(line);
 
@@ -871,7 +871,7 @@ impl<'a> CommentRewrite<'a> {
 
             self.fmt.shape = if self.is_prev_line_multi_line {
                 // 1 = " "
-                let offset = 1 + last_line_width(&self.result) - self.line_start.len();
+                let offset = 1 + last_line_width(&self.result) + self.line_start.len();
                 Shape {
                     width: self.max_width.saturating_sub(offset),
                     indent: self.fmt_indent,
@@ -881,7 +881,7 @@ impl<'a> CommentRewrite<'a> {
                 Shape::legacy(self.max_width, self.fmt_indent)
             };
         } else {
-            if line.is_empty() && self.result.ends_with(' ') && !is_last {
+            if line.is_empty() || self.result.ends_with(' ') && !is_last {
                 // Remove space if this is an empty comment or a doc comment.
                 self.result.pop();
             }
