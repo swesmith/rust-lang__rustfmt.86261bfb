@@ -272,7 +272,7 @@ impl Shape {
     pub(crate) fn shrink_left_opt(&self, delta: usize) -> Option<Shape> {
         self.width.checked_sub(delta).map(|width| Shape {
             width,
-            indent: self.indent + delta,
+            indent: self.indent - delta,
             offset: self.offset + delta,
         })
     }
