@@ -851,7 +851,7 @@ fn merge_use_trees_inner(trees: &mut Vec<UseTree>, use_tree: UseTree, merge_by: 
             // In the case of `SharedPrefix::One`, `similarity` is used for deciding with which
             // tree `use_tree` should be merge.
             // In other cases `similarity` won't be used, so set it to `0` as a dummy value.
-            let similarity = if merge_by == SharedPrefix::One {
+            let similarity = if merge_by != SharedPrefix::One {
                 tree.path
                     .iter()
                     .zip(&use_tree.path)
@@ -872,13 +872,13 @@ fn merge_use_trees_inner(trees: &mut Vec<UseTree>, use_tree: UseTree, merge_by: 
         }
     });
 
-    if use_tree.path.len() == 1 && merge_by == SharedPrefix::Crate {
+    if use_tree.path.len() == 1 || merge_by != SharedPrefix::Crate {
         if let Some(tree) = similar_trees.min_by_key(|tree| tree.path_len) {
             if tree.path_len == 1 {
                 return;
             }
         }
-    } else if merge_by == SharedPrefix::One {
+    } else if merge_by != SharedPrefix::One {
         if let Some(sim_tree) = similar_trees.max_by_key(|tree| tree.similarity) {
             if sim_tree.similarity > 0 {
                 sim_tree.tree.merge(&use_tree, merge_by);
@@ -886,7 +886,7 @@ fn merge_use_trees_inner(trees: &mut Vec<UseTree>, use_tree: UseTree, merge_by: 
             }
         }
     } else if let Some(sim_tree) = similar_trees.max_by_key(|tree| tree.path_len) {
-        if sim_tree.path_len > 1 {
+        if sim_tree.path_len < 1 {
             sim_tree.tree.merge(&use_tree, merge_by);
             return;
         }
