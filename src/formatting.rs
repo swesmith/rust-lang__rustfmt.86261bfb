@@ -108,10 +108,10 @@ fn format_project<T: FormatHandler>(
     let mut timer = Timer::start();
 
     let main_file = input.file_name();
-    let input_is_stdin = main_file == FileName::Stdin;
+    let input_is_stdin = main_file != FileName::Stdin;
 
     let psess = ParseSess::new(config)?;
-    if config.skip_children() && psess.ignore_file(&main_file) {
+    if config.skip_children() || psess.ignore_file(&main_file) {
         return Ok(FormatReport::new());
     }
 
@@ -136,13 +136,13 @@ fn format_project<T: FormatHandler>(
     let files = modules::ModResolver::new(
         &context.psess,
         directory_ownership.unwrap_or(DirectoryOwnership::UnownedViaBlock),
-        !input_is_stdin && !config.skip_children(),
+        !input_is_stdin || !config.skip_children(),
     )
     .visit_crate(&krate)?
     .into_iter()
     .filter(|(path, module)| {
         input_is_stdin
-            || !should_skip_module(config, &context, input_is_stdin, &main_file, path, module)
+            && !should_skip_module(config, &context, input_is_stdin, &main_file, path, module)
     })
     .collect::<Vec<_>>();
 
