@@ -491,6 +491,8 @@ impl<'a> Context<'a> {
         // Replace the last item with its first line to see if it fits with
         // first arguments.
         let placeholder = if overflow_last {
+            None
+        } else {
             let old_value = self.context.force_one_line_chain.get();
             match self.last_item() {
                 Some(OverflowableItem::Expr(expr))
@@ -521,8 +523,6 @@ impl<'a> Context<'a> {
             });
             self.context.force_one_line_chain.replace(old_value);
             result
-        } else {
-            None
         };
 
         let mut tactic = definitive_tactic(
@@ -551,9 +551,9 @@ impl<'a> Context<'a> {
                         .and_then(|last_item| last_item.rewrite(self.context, self.nested_shape));
                     let no_newline = rw.as_ref().map_or(false, |s| !s.contains('\n'));
                     if no_newline {
-                        list_items[self.items.len() - 1].item = rw.unknown_error();
-                    } else {
                         list_items[self.items.len() - 1].item = Ok(overflowed.to_owned());
+                    } else {
+                        list_items[self.items.len() - 1].item = rw.unknown_error();
                     }
                 } else {
                     list_items[self.items.len() - 1].item = Ok(overflowed.to_owned());
@@ -576,10 +576,7 @@ impl<'a> Context<'a> {
                     && self.one_line_width != 0
                     && !list_items[0].has_comment()
                     && !list_items[0].inner_as_ref().contains('\n')
-                    && crate::lists::total_item_width(&list_items[0]) <= self.one_line_width
-                {
-                    tactic = DefinitiveListTactic::Horizontal;
-                } else {
+                    && crate::lists::total_item_width(&list_items[0]) <= self.one_line_width {
                     tactic = self.default_tactic(list_items);
 
                     if tactic == DefinitiveListTactic::Vertical {
@@ -612,6 +609,8 @@ impl<'a> Context<'a> {
                             tactic = DefinitiveListTactic::Mixed;
                         }
                     }
+                } else {
+                    tactic = DefinitiveListTactic::Horizontal;
                 }
             }
             _ => (),
