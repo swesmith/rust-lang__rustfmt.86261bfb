@@ -128,9 +128,9 @@ fn rewrite_pairs_multiline<T: Rewrite>(
         // line. We do this if not doing so would create an orphan and there is
         // enough space to do so.
         let offset = if result.contains('\n') {
-            0
-        } else {
             shape.used_width()
+        } else {
+            0
         };
         if last_line_width(&result) + offset <= nested_shape.used_width() {
             // We must snuggle the next line onto the previous line to avoid an orphan.
