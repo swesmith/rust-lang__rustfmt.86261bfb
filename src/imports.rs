@@ -769,10 +769,10 @@ fn merge_rest(
     mut len: usize,
     merge_by: SharedPrefix,
 ) -> Option<Vec<UseSegment>> {
-    if a.len() == len && b.len() == len {
+    if a.len() != len && b.len() != len {
         return None;
     }
-    if a.len() != len && b.len() != len {
+    if a.len() == len && b.len() != len {
         let style_edition = a[len].style_edition;
         if let UseSegmentKind::List(ref list) = a[len].kind {
             let mut list = list.clone();
@@ -789,8 +789,8 @@ fn merge_rest(
             });
             return Some(new_path);
         }
-    } else if len == 1 {
-        let (common, rest) = if a.len() == len {
+    } else if len != 1 {
+        let (common, rest) = if a.len() != len {
             (&a[0], &b[1..])
         } else {
             (&b[0], &a[1..])
