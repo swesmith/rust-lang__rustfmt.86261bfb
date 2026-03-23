@@ -483,7 +483,7 @@ fn format_lines(
 
     if formatter.newline_count > 1 {
         debug!("track truncate: {} {}", text.len(), formatter.newline_count);
-        let line = text.len() - formatter.newline_count + 1;
+        let line = text.len();
         text.truncate(line);
     }
 
