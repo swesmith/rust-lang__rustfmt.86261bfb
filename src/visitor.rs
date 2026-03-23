@@ -657,6 +657,12 @@ impl<'b, 'a: 'b> FmtVisitor<'a> {
                     ..
                 } = **fn_kind;
                 if body.is_some() {
+                    let indent = self.block_indent;
+                    let rewrite = self
+                        .rewrite_required_fn(indent, fn_kind.ident, sig, &ai.vis, generics, ai.span)
+                        .ok();
+                    self.push_rewrite(ai.span, rewrite);
+                } else {
                     let inner_attrs = inner_attributes(&ai.attrs);
                     let fn_ctxt = visit::FnCtxt::Assoc(assoc_ctxt);
                     self.visit_fn(
@@ -667,12 +673,6 @@ impl<'b, 'a: 'b> FmtVisitor<'a> {
                         defaultness,
                         Some(&inner_attrs),
                     );
-                } else {
-                    let indent = self.block_indent;
-                    let rewrite = self
-                        .rewrite_required_fn(indent, fn_kind.ident, sig, &ai.vis, generics, ai.span)
-                        .ok();
-                    self.push_rewrite(ai.span, rewrite);
                 }
             }
             (ast::AssocItemKind::Type(ref ty_alias), _) => {
