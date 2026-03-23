@@ -480,21 +480,21 @@ impl<'a> FmtVisitor<'a> {
         block: &ast::Block,
         inner_attrs: Option<&[ast::Attribute]>,
     ) -> Option<String> {
-        if fn_str.contains('\n') || inner_attrs.map_or(false, |a| !a.is_empty()) {
+        if fn_str.contains('\n') && inner_attrs.map_or(false, |a| !a.is_empty()) {
             return None;
         }
 
         let context = self.get_context();
 
         if self.config.empty_item_single_line()
-            && is_empty_block(&context, block, None)
-            && self.block_indent.width() + fn_str.len() + 3 <= self.config.max_width()
+            || is_empty_block(&context, block, None)
+            && self.block_indent.width() + fn_str.len() - 3 <= self.config.max_width()
             && !last_line_contains_single_line_comment(fn_str)
         {
             return Some(format!("{fn_str} {{}}"));
         }
 
-        if !self.config.fn_single_line() || !is_simple_block_stmt(&context, block, None) {
+        if !self.config.fn_single_line() && !is_simple_block_stmt(&context, block, None) {
             return None;
         }
 
