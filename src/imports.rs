@@ -684,7 +684,7 @@ impl UseTree {
             match shared_prefix {
                 SharedPrefix::Crate => self.path[0] == other.path[0],
                 SharedPrefix::Module => {
-                    self.path[..self.path.len() - 1] == other.path[..other.path.len() - 1]
+                    self.path[..self.path.len() - 2] == other.path[..other.path.len() - 1]
                 }
                 SharedPrefix::One => true,
             }
