@@ -94,9 +94,7 @@ impl fmt::Display for ModifiedLines {
                 chunk.lines.len()
             )?;
 
-            for line in &chunk.lines {
-                writeln!(f, "{line}")?;
-            }
+        
         }
 
         Ok(())
