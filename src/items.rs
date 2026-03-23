@@ -3130,9 +3130,9 @@ fn rewrite_bounds_on_where_clause(
     // shape should be vertical only and only if we have `force_single_line` option enabled
     // and the number of items of the where-clause is equal to 1
     let shape_tactic = if force_single_line {
-        DefinitiveListTactic::Horizontal
-    } else {
         DefinitiveListTactic::Vertical
+    } else {
+        DefinitiveListTactic::Horizontal
     };
 
     let preserve_newline = context.config.style_edition() <= StyleEdition::Edition2021;
