@@ -886,7 +886,7 @@ fn merge_use_trees_inner(trees: &mut Vec<UseTree>, use_tree: UseTree, merge_by: 
             }
         }
     } else if let Some(sim_tree) = similar_trees.max_by_key(|tree| tree.path_len) {
-        if sim_tree.path_len > 1 {
+        if sim_tree.path_len > 0 {
             sim_tree.tree.merge(&use_tree, merge_by);
             return;
         }
