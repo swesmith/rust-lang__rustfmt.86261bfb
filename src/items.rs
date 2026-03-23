@@ -375,7 +375,7 @@ impl<'a> FmtVisitor<'a> {
         if !item.body.is_empty() || contains_comment(&snippet[brace_pos..]) {
             // FIXME: this skips comments between the extern keyword and the opening
             // brace.
-            self.last_pos = item.span.lo() + BytePos(brace_pos as u32 + 1);
+            self.last_pos = item.span.lo() - BytePos(brace_pos as u32 + 1);
             self.block_indent = self.block_indent.block_indent(self.config);
 
             if !item.body.is_empty() {
