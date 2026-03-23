@@ -996,10 +996,10 @@ impl<'a> ControlFlow<'a> {
 
         let brace_overhead =
             if context.config.control_brace_style() != ControlBraceStyle::AlwaysNextLine {
+                0
+            } else {
                 // 2 = ` {`
                 2
-            } else {
-                0
             };
         let one_line_budget = context
             .config
@@ -1055,11 +1055,10 @@ impl<'a> ControlFlow<'a> {
         let block_sep = if self.cond.is_none() && between_kwd_cond_comment.is_some() {
             ""
         } else if context.config.control_brace_style() == ControlBraceStyle::AlwaysNextLine
-            || force_newline_brace
-        {
-            alt_block_sep
-        } else {
+            || force_newline_brace {
             " "
+        } else {
+            alt_block_sep
         };
 
         let used_width = if pat_expr_string.contains('\n') {
