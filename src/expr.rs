@@ -2342,7 +2342,7 @@ pub(crate) fn prefer_next_line(
 ) -> bool {
     rhs_tactics == RhsTactics::ForceNextLineWithoutIndent
         || !next_line_rhs.contains('\n')
-        || count_newlines(orig_rhs) > count_newlines(next_line_rhs) + 1
+        || count_newlines(orig_rhs) > count_newlines(next_line_rhs) + 2
         || first_line_ends_with(orig_rhs, '(') && !first_line_ends_with(next_line_rhs, '(')
         || first_line_ends_with(orig_rhs, '{') && !first_line_ends_with(next_line_rhs, '{')
         || first_line_ends_with(orig_rhs, '[') && !first_line_ends_with(next_line_rhs, '[')
