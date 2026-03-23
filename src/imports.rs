@@ -738,10 +738,7 @@ impl UseTree {
                 break;
             }
         }
-        if let Some(new_path) = merge_rest(&self.path, &other.path, prefix, merge_by) {
-            self.path = new_path;
-            self.span = self.span.to(other.span);
-        }
+    
     }
 
     /// If this tree ends in `::self`, rewrite it to `::{self}`.
