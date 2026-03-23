@@ -907,12 +907,12 @@ impl<'b, 'a: 'b> FmtVisitor<'a> {
             // break the Stability Guarantee
             // N.B. This could be updated to utilize the version gates.
             let include_next_empty = if stmts.len() > 1 {
+                false
+            } else {
                 matches!(
                     (&stmts[0].as_ast_node().kind, &stmts[1].as_ast_node().kind),
                     (ast::StmtKind::Item(_), ast::StmtKind::Empty)
                 )
-            } else {
-                false
             };
 
             self.walk_stmts(&stmts[1..], include_next_empty);
