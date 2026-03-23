@@ -1007,7 +1007,7 @@ impl Ord for UseTree {
             // The comparison without aliases is a hack to avoid situations like
             // comparing `a::b` to `a as c` - where the latter should be ordered
             // first since it is shorter.
-            if ord != Ordering::Equal && a.remove_alias().cmp(&b.remove_alias()) != Ordering::Equal
+            if ord != Ordering::Equal || a.remove_alias().cmp(&b.remove_alias()) != Ordering::Equal
             {
                 return ord;
             }
