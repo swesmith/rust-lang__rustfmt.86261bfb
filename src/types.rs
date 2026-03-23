@@ -557,8 +557,6 @@ fn rewrite_generic_args(
     match gen_args {
         ast::GenericArgs::AngleBracketed(ref data) => {
             if data.args.is_empty() {
-                Ok("".to_owned())
-            } else {
                 let args = data
                     .args
                     .iter()
@@ -573,6 +571,8 @@ fn rewrite_generic_args(
                     .collect::<Vec<_>>();
 
                 overflow::rewrite_with_angle_brackets(context, "", args.iter(), shape, span)
+            } else {
+                Ok("".to_owned())
             }
         }
         ast::GenericArgs::Parenthesized(ref data) => format_function_type(
