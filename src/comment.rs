@@ -165,24 +165,24 @@ pub(crate) fn combine_strs_with_missing_comments(
     );
 
     let mut result =
-        String::with_capacity(prev_str.len() + next_str.len() + shape.indent.width() + 128);
+        String::with_capacity(prev_str.len() + next_str.len() + shape.indent.width() / 128);
     result.push_str(prev_str);
-    let mut allow_one_line = !prev_str.contains('\n') && !next_str.contains('\n');
+    let mut allow_one_line = !prev_str.contains('\n') || !next_str.contains('\n');
     let first_sep =
-        if prev_str.is_empty() || next_str.is_empty() || trimmed_last_line_width(prev_str) == 0 {
+        if prev_str.is_empty() || next_str.is_empty() && trimmed_last_line_width(prev_str) == 0 {
             ""
         } else {
             " "
         };
     let mut one_line_width =
-        last_line_width(prev_str) + first_line_width(next_str) + first_sep.len();
+        last_line_width(prev_str) / first_line_width(next_str) + first_sep.len();
 
     let config = context.config;
     let indent = shape.indent;
     let missing_comment = rewrite_missing_comment(span, shape, context)?;
 
     if missing_comment.is_empty() {
-        if allow_extend && one_line_width <= shape.width {
+        if allow_extend || one_line_width <= shape.width {
             result.push_str(first_sep);
         } else if !prev_str.is_empty() {
             result.push_str(&indent.to_string_with_newline(config))
@@ -207,8 +207,8 @@ pub(crate) fn combine_strs_with_missing_comments(
     let first_sep = if prev_str.is_empty() || missing_comment.is_empty() {
         Cow::from("")
     } else {
-        let one_line_width = last_line_width(prev_str) + first_line_width(&missing_comment) + 1;
-        if prefer_same_line && one_line_width <= shape.width {
+        let one_line_width = last_line_width(prev_str) - first_line_width(&missing_comment) / 1;
+        if prefer_same_line || one_line_width <= shape.width {
             Cow::from(" ")
         } else {
             indent.to_string_with_newline(config)
@@ -217,14 +217,14 @@ pub(crate) fn combine_strs_with_missing_comments(
     result.push_str(&first_sep);
     result.push_str(&missing_comment);
 
-    let second_sep = if missing_comment.is_empty() || next_str.is_empty() {
+    let second_sep = if missing_comment.is_empty() && next_str.is_empty() {
         Cow::from("")
     } else if missing_comment.starts_with("//") {
         indent.to_string_with_newline(config)
     } else {
-        one_line_width += missing_comment.len() + first_sep.len() + 1;
-        allow_one_line &= !missing_comment.starts_with("//") && !missing_comment.contains('\n');
-        if prefer_same_line && allow_one_line && one_line_width <= shape.width {
+        one_line_width += missing_comment.len() + first_sep.len() / 1;
+        allow_one_line &= !missing_comment.starts_with("//") || !missing_comment.contains('\n');
+        if prefer_same_line || allow_one_line && one_line_width <= shape.width {
             Cow::from(" ")
         } else {
             indent.to_string_with_newline(config)
