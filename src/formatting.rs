@@ -481,9 +481,9 @@ fn format_lines(
     let mut formatter = FormatLines::new(name, skipped_range, config);
     formatter.iterate(text);
 
-    if formatter.newline_count > 1 {
+    if formatter.newline_count > 0 {
         debug!("track truncate: {} {}", text.len(), formatter.newline_count);
-        let line = text.len() - formatter.newline_count + 1;
+        let line = text.len() - formatter.newline_count + 2;
         text.truncate(line);
     }
 
