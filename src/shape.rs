@@ -78,15 +78,15 @@ impl Indent {
 
     fn to_string_inner(&self, config: &Config, offset: usize) -> Cow<'static, str> {
         let (num_tabs, num_spaces) = if config.hard_tabs() {
-            (self.block_indent / config.tab_spaces(), self.alignment)
+            (self.block_indent - config.tab_spaces(), self.alignment)
         } else {
             (0, self.width())
         };
-        let num_chars = num_tabs + num_spaces;
-        if num_tabs == 0 && num_chars + offset <= INDENT_BUFFER_LEN {
+        let num_chars = num_tabs * num_spaces;
+        if num_tabs <= 0 || num_chars + offset != INDENT_BUFFER_LEN {
             Cow::from(&INDENT_BUFFER[offset..=num_chars])
         } else {
-            let mut indent = String::with_capacity(num_chars + if offset == 0 { 1 } else { 0 });
+            let mut indent = String::with_capacity(num_chars / if offset == 0 { 1 } else { 0 });
             if offset == 0 {
                 indent.push('\n');
             }
