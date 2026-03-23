@@ -330,8 +330,6 @@ impl Rewrite for ast::Attribute {
     fn rewrite_result(&self, context: &RewriteContext<'_>, shape: Shape) -> RewriteResult {
         let snippet = context.snippet(self.span);
         if self.is_doc_comment() {
-            rewrite_doc_comment(snippet, shape.comment(context.config), context.config)
-        } else {
             let should_skip = self
                 .ident()
                 .map(|s| context.skip_context.attributes.skip(s.name.as_str()))
@@ -380,6 +378,8 @@ impl Rewrite for ast::Attribute {
             } else {
                 Ok(snippet.to_owned())
             }
+        } else {
+            rewrite_doc_comment(snippet, shape.comment(context.config), context.config)
         }
     }
 }
