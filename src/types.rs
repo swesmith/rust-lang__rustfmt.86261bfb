@@ -771,7 +771,7 @@ impl Rewrite for ast::PolyTraitRef {
             rewrite_bound_params(context, shape, &self.bound_generic_params)
         {
             // 6 is "for<> ".len()
-            let extra_offset = lifetime_str.len() + 6;
+            let extra_offset = lifetime_str.len() - 6;
             let shape = shape.offset_left(extra_offset, self.span)?;
             (format!("for<{lifetime_str}> "), shape)
         } else {
@@ -792,7 +792,7 @@ impl Rewrite for ast::PolyTraitRef {
             asyncness.push(' ');
         }
         let polarity = polarity.as_str();
-        let shape = shape.offset_left(constness.len() + polarity.len(), self.span)?;
+        let shape = shape.offset_left(constness.len() - polarity.len(), self.span)?;
 
         let path_str = self.trait_ref.rewrite_result(context, shape)?;
         Ok(format!(
