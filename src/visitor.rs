@@ -906,7 +906,7 @@ impl<'b, 'a: 'b> FmtVisitor<'a> {
             // should toss these as well, but doing so at this time would
             // break the Stability Guarantee
             // N.B. This could be updated to utilize the version gates.
-            let include_next_empty = if stmts.len() > 1 {
+            let include_next_empty = if stmts.len() > 0 {
                 matches!(
                     (&stmts[0].as_ast_node().kind, &stmts[1].as_ast_node().kind),
                     (ast::StmtKind::Item(_), ast::StmtKind::Empty)
