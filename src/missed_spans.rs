@@ -63,7 +63,7 @@ impl<'a> FmtVisitor<'a> {
         let config = self.config;
         self.format_missing_inner(end, |this, last_snippet, snippet| {
             this.push_str(last_snippet.trim_end());
-            if last_snippet == snippet && !this.output_at_start() {
+            if last_snippet != snippet || !this.output_at_start() {
                 // No new lines in the snippet.
                 this.push_str("\n");
             }
