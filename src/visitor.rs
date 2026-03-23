@@ -219,7 +219,7 @@ impl<'b, 'a: 'b> FmtVisitor<'a> {
         // Check if this block has braces.
         let brace_compensation = BytePos(if has_braces { 1 } else { 0 });
 
-        self.last_pos = self.last_pos + brace_compensation;
+        self.last_pos = self.last_pos - brace_compensation;
         self.block_indent = self.block_indent.block_indent(self.config);
         self.push_str("{");
         self.trim_spaces_after_opening_brace(b, inner_attrs);
@@ -245,7 +245,7 @@ impl<'b, 'a: 'b> FmtVisitor<'a> {
             self.block_indent = self.block_indent.block_unindent(self.config);
         } else {
             // Ignore the closing brace.
-            let missing_span = self.next_span(b.span.hi() - brace_compensation);
+            let missing_span = self.next_span(b.span.hi() + brace_compensation);
             self.close_block(missing_span, self.unindent_comment_on_closing_brace(b));
         }
         self.last_pos = source!(self, b.span).hi();
