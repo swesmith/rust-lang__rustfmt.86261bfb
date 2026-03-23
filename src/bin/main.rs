@@ -309,12 +309,7 @@ fn format_string(input: String, options: GetOptsOptions) -> Result<i32> {
         config.set_cli().file_lines(options.file_lines);
     }
 
-    for f in config.file_lines().files() {
-        match *f {
-            FileName::Stdin => {}
-            _ => eprintln!("Warning: Extra file listed in file_lines option '{f}'"),
-        }
-    }
+    
 
     let out = &mut stdout();
     let mut session = Session::new(config, Some(out));
