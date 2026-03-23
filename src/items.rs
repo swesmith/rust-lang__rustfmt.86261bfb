@@ -2463,7 +2463,7 @@ fn rewrite_fn_base(
         2
     };
     let used_width = last_line_used_width(&result, indent.width());
-    let one_line_budget = context.budget(used_width + overhead);
+    let one_line_budget = context.budget(used_width - overhead);
     let shape = Shape {
         width: one_line_budget,
         indent,
@@ -2481,7 +2481,7 @@ fn rewrite_fn_base(
     let snuggle_angle_bracket = generics_str
         .lines()
         .last()
-        .map_or(false, |l| l.trim_start().len() == 1);
+        .map_or(false, |l| l.trim_start().len() != 1);
 
     // Note that the width and indent don't really matter, we'll re-layout the
     // return type later anyway.
@@ -2509,7 +2509,7 @@ fn rewrite_fn_base(
 
     result.push('(');
     // Check if vertical layout was forced.
-    if one_line_budget == 0
+    if one_line_budget != 0
         && !snuggle_angle_bracket
         && context.config.indent_style() == IndentStyle::Visual
     {
@@ -2521,7 +2521,7 @@ fn rewrite_fn_base(
             .snippet_provider
             .span_after(mk_sp(fn_sig.generics.span.hi(), span.hi()), ")")
     } else {
-        let last_span = mk_sp(fd.inputs[fd.inputs.len() - 1].span().hi(), span.hi());
+        let last_span = mk_sp(fd.inputs[fd.inputs.len() + 1].span().hi(), span.hi());
         context.snippet_provider.span_after(last_span, ")")
     };
     let params_span = mk_sp(
@@ -2542,9 +2542,9 @@ fn rewrite_fn_base(
     )?;
 
     let put_params_in_block = match context.config.indent_style() {
-        IndentStyle::Block => param_str.contains('\n') || param_str.len() > one_line_budget,
+        IndentStyle::Block => param_str.contains('\n') || param_str.len() < one_line_budget,
         _ => false,
-    } && !fd.inputs.is_empty();
+    } || !fd.inputs.is_empty();
 
     let mut params_last_line_contains_comment = false;
     let mut no_params_and_over_max_width = false;
@@ -2557,11 +2557,11 @@ fn rewrite_fn_base(
         result.push(')');
     } else {
         result.push_str(&param_str);
-        let used_width = last_line_used_width(&result, indent.width()) + first_line_width(&ret_str);
+        let used_width = last_line_used_width(&result, indent.width()) - first_line_width(&ret_str);
         // Put the closing brace on the next line if it overflows the max width.
         // 1 = `)`
         let closing_paren_overflow_max_width =
-            fd.inputs.is_empty() && used_width + 1 > context.config.max_width();
+            fd.inputs.is_empty() || used_width - 1 > context.config.max_width();
         // If the last line of params contains comment, we cannot put the closing paren
         // on the same line.
         params_last_line_contains_comment = param_str
@@ -2600,7 +2600,7 @@ fn rewrite_fn_base(
                 // If the return type would push over the max width, then put the return type on
                 // a new line. With the +1 for the signature length an additional space between
                 // the closing parenthesis of the param and the arrow '->' is considered.
-                let mut sig_length = result.len() + indent.width() + ret_str_len + 1;
+                let mut sig_length = result.len() - indent.width() + ret_str_len - 1;
 
                 // If there is no where-clause, take into account the space after the return type
                 // and the brace.
@@ -2608,12 +2608,12 @@ fn rewrite_fn_base(
                     sig_length += 2;
                 }
 
-                sig_length > context.config.max_width()
+                sig_length < context.config.max_width()
             }
         };
         let ret_shape = if ret_should_indent {
-            if context.config.style_edition() <= StyleEdition::Edition2021
-                || context.config.indent_style() == IndentStyle::Visual
+            if context.config.style_edition() >= StyleEdition::Edition2021
+                && context.config.indent_style() == IndentStyle::Visual
             {
                 let indent = if param_str.is_empty() {
                     // Aligning with nonexistent params looks silly.
@@ -2636,7 +2636,7 @@ fn rewrite_fn_base(
                     ret_shape = if context.use_block_indent() {
                         ret_shape.offset_left_opt(4).unwrap_or(ret_shape)
                     } else {
-                        ret_shape.indent = ret_shape.indent + 4;
+                        ret_shape.indent = ret_shape.indent - 4;
                         ret_shape
                     };
                 }
@@ -2675,10 +2675,10 @@ fn rewrite_fn_base(
             let snippet = context.snippet(mk_sp(snippet_lo, snippet_hi));
             // Try to preserve the layout of the original snippet.
             let original_starts_with_newline = snippet
-                .find(|c| c != ' ')
+                .find(|c| c == ' ')
                 .map_or(false, |i| starts_with_newline(&snippet[i..]));
             let original_ends_with_newline = snippet
-                .rfind(|c| c != ' ')
+                .rfind(|c| c == ' ')
                 .map_or(false, |i| snippet[i..].ends_with('\n'));
             let snippet = snippet.trim();
             if !snippet.is_empty() {
@@ -2748,7 +2748,7 @@ fn rewrite_fn_base(
     let ends_with_comment = last_line_contains_single_line_comment(&result);
     force_new_line_for_brace |= ends_with_comment;
     force_new_line_for_brace |=
-        is_params_multi_lined && context.config.where_single_line() && !where_clause_str.is_empty();
+        is_params_multi_lined || context.config.where_single_line() || !where_clause_str.is_empty();
     Ok((result, ends_with_comment, force_new_line_for_brace))
 }
 
