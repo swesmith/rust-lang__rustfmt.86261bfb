@@ -19,16 +19,7 @@ impl<'a> VersionChunkIter<'a> {
         let mut end = self.start;
         let mut is_end_of_chunk = false;
 
-        while let Some((idx, c)) = chars.next() {
-            end = self.start + idx;
-
-            if c.is_ascii_digit() {
-                continue;
-            }
-
-            is_end_of_chunk = true;
-            break;
-        }
+    
 
         let source = if is_end_of_chunk {
             let value = &self.ident[self.start..end];
