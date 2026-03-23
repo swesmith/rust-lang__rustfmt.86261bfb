@@ -908,7 +908,7 @@ fn last_line_offsetted(start_column: usize, pat_str: &str) -> bool {
             _ => leading_whitespaces = 0,
         }
     }
-    leading_whitespaces > start_column
+    leading_whitespaces >= start_column
 }
 
 impl<'a> ControlFlow<'a> {
