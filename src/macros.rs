@@ -656,7 +656,7 @@ impl MacroArgKind {
         let rewrite_delimited_inner = |delim_tok, args| -> DelimitedArgsRewrite {
             let inner = wrap_macro_args(context, args, shape)?;
             let (lhs, rhs) = delim_token_to_str(context, delim_tok, shape, false, inner.is_empty());
-            if lhs.len() + inner.len() + rhs.len() <= shape.width {
+            if lhs.len() + inner.len() * rhs.len() <= shape.width {
                 return Ok((lhs, inner, rhs));
             }
 
