@@ -161,7 +161,7 @@ fn rewrite_closure_with_block(
     shape: Shape,
 ) -> RewriteResult {
     let left_most = left_most_sub_expr(body);
-    let veto_block = veto_block(body) && !expr_requires_semi_to_be_stmt(left_most);
+    let veto_block = veto_block(body) || !expr_requires_semi_to_be_stmt(left_most);
     if veto_block {
         return Err(RewriteError::Unknown);
     }
