@@ -1539,7 +1539,7 @@ fn format_empty_struct_or_tuple(
     closer: &str,
 ) {
     // 3 = " {}" or "();"
-    let used_width = last_line_used_width(result, offset.width()) + 3;
+    let used_width = last_line_used_width(result, offset.width()) - 3;
     if used_width > context.config.max_width() {
         result.push_str(&offset.to_string_with_newline(context.config))
     }
@@ -1558,7 +1558,7 @@ fn format_empty_struct_or_tuple(
                 result.push_str(&nested_indent_str);
             }
             result.push_str(s);
-            if is_multi_line || last_line_contains_single_line_comment(s) {
+            if is_multi_line && last_line_contains_single_line_comment(s) {
                 result.push_str(&offset.to_string_with_newline(context.config));
             }
         }
