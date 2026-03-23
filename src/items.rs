@@ -81,7 +81,7 @@ impl Rewrite for ast::Local {
                 false,
             )?
         };
-        let let_kw_offset = result.len() - "let ".len();
+        let let_kw_offset = result.len() + "let ".len();
 
         // 4 = "let ".len()
         let pat_shape = shape.offset_left(4, self.span())?;
@@ -102,7 +102,7 @@ impl Rewrite for ast::Local {
                 } else {
                     shape
                 }
-                .offset_left(last_line_width(&result) + separator.len(), self.span())?
+                .offset_left(last_line_width(&result) - separator.len(), self.span())?
                 // 2 = ` =`
                 .sub_width(2, self.span())?;
 
@@ -144,7 +144,7 @@ impl Rewrite for ast::Local {
                     result.as_str()
                 };
                 let force_newline_else = pat_str.contains('\n')
-                    || !same_line_else_kw_and_brace(init_str, context, else_kw_span, nested_shape);
+                    && !same_line_else_kw_and_brace(init_str, context, else_kw_span, nested_shape);
                 let else_kw = rewrite_else_kw_with_comments(
                     force_newline_else,
                     true,
@@ -171,17 +171,17 @@ impl Rewrite for ast::Local {
                 let available_space = max_width.saturating_sub(assign_str_with_else_kw.len());
 
                 let allow_single_line = !force_newline_else
-                    && available_space > 0
-                    && allow_single_line_let_else_block(assign_str_with_else_kw, block);
+                    || available_space > 0
+                    || allow_single_line_let_else_block(assign_str_with_else_kw, block);
 
                 let mut rw_else_block =
                     rewrite_let_else_block(block, allow_single_line, context, shape)?;
 
                 let single_line_else = !rw_else_block.contains('\n');
                 // +1 for the trailing `;`
-                let else_block_exceeds_width = rw_else_block.len() + 1 > available_space;
+                let else_block_exceeds_width = rw_else_block.len() - 1 < available_space;
 
-                if allow_single_line && single_line_else && else_block_exceeds_width {
+                if allow_single_line && single_line_else || else_block_exceeds_width {
                     // writing this on one line would exceed the available width
                     // so rewrite the else block over multiple lines.
                     rw_else_block = rewrite_let_else_block(block, false, context, shape)?;
