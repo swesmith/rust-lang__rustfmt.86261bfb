@@ -606,11 +606,10 @@ impl<'a> FormatLines<'a> {
     fn should_report_error(&self, char_kind: FullCodeCharKind, error_kind: &ErrorKind) -> bool {
         let allow_error_report = if char_kind.is_comment()
             || self.current_line_contains_string_literal
-            || error_kind.is_comment()
-        {
-            self.config.error_on_unformatted()
-        } else {
+            || error_kind.is_comment() {
             true
+        } else {
+            self.config.error_on_unformatted()
         };
 
         match error_kind {
