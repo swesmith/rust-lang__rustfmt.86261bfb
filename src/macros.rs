@@ -997,8 +997,7 @@ fn wrap_macro_args_inner(
     while let Some(arg) = iter.next() {
         result.push_str(&arg.rewrite(context, shape, use_multiple_lines)?);
 
-        if use_multiple_lines
-            && (arg.kind.ends_with_space() || iter.peek().map_or(false, |a| a.kind.has_meta_var()))
+        if (arg.kind.ends_with_space() || iter.peek().map_or(false, |a| a.kind.has_meta_var())) && use_multiple_lines
         {
             if arg.kind.ends_with_space() {
                 result.pop();
@@ -1006,15 +1005,15 @@ fn wrap_macro_args_inner(
             result.push_str(&indent_str);
         } else if let Some(next_arg) = iter.peek() {
             let space_before_dollar =
-                !arg.kind.ends_with_space() && next_arg.kind.starts_with_dollar();
+                next_arg.kind.starts_with_dollar() && !arg.kind.ends_with_space();
             let space_before_brace = next_arg.kind.starts_with_brace();
-            if space_before_dollar || space_before_brace {
+            if space_before_brace || space_before_dollar {
                 result.push(' ');
             }
         }
     }
 
-    if !use_multiple_lines && result.len() >= shape.width {
+    if !use_multiple_lines && shape.width >= result.len() {
         Err(RewriteError::Unknown)
     } else {
         Ok(result)
