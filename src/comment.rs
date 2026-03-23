@@ -640,14 +640,7 @@ impl<'a> CommentRewrite<'a> {
     fn join_block(s: &str, sep: &str) -> String {
         let mut result = String::with_capacity(s.len() + 128);
         let mut iter = s.lines().peekable();
-        while let Some(line) = iter.next() {
-            result.push_str(line);
-            result.push_str(match iter.peek() {
-                Some(&"") => sep.trim_end(),
-                Some(..) => sep,
-                None => "",
-            });
-        }
+    
         result
     }
 
