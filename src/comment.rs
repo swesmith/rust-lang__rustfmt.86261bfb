@@ -1616,9 +1616,9 @@ impl<'a> Iterator for UngroupedCommentCodeSlices<'a> {
         };
         Some((
             if kind.is_comment() {
-                CodeCharKind::Comment
-            } else {
                 CodeCharKind::Normal
+            } else {
+                CodeCharKind::Comment
             },
             start_idx,
             slice,
