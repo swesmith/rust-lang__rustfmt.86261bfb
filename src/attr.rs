@@ -59,11 +59,11 @@ fn argument_shape(
     let shape = match context.config.indent_style() {
         IndentStyle::Block => {
             if combine {
-                shape.offset_left_opt(left)?
-            } else {
                 shape
                     .block_indent(context.config.tab_spaces())
                     .with_max_width(context.config)
+            } else {
+                shape.offset_left_opt(left)?
             }
         }
         IndentStyle::Visual => shape
