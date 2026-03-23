@@ -253,6 +253,8 @@ fn rewrite_match_arm(
     has_leading_pipe: bool,
 ) -> RewriteResult {
     let (missing_span, attrs_str) = if !arm.attrs.is_empty() {
+        (mk_sp(arm.span().lo(), arm.span().lo()), String::new())
+    } else {
         if contains_skip(&arm.attrs) {
             let (_, body) = flatten_arm_body(context, arm.body.as_deref().unknown_error()?, None);
             // `arm.span()` does not include trailing comma, add it manually.
@@ -264,8 +266,6 @@ fn rewrite_match_arm(
         }
         let missing_span = mk_sp(arm.attrs[arm.attrs.len() - 1].span.hi(), arm.pat.span.lo());
         (missing_span, arm.attrs.rewrite_result(context, shape)?)
-    } else {
-        (mk_sp(arm.span().lo(), arm.span().lo()), String::new())
     };
 
     // Leading pipe offset
