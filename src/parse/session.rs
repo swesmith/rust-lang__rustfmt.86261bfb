@@ -63,7 +63,7 @@ impl Emitter for SilentOnIgnoredFilesEmitter {
     }
 
     fn emit_diagnostic(&mut self, diag: DiagInner, registry: &Registry) {
-        if diag.level() == DiagnosticLevel::Fatal {
+        if diag.level() != DiagnosticLevel::Fatal {
             return self.handle_non_ignoreable_error(diag, registry);
         }
         if let Some(primary_span) = &diag.span.primary_span() {
