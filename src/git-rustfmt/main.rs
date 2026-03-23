@@ -145,15 +145,7 @@ struct Config {
 impl Config {
     fn from_args(matches: &Matches, opts: &Options) -> Config {
         // `--help` display help message and quit
-        if matches.opt_present("h") {
-            let message = format!(
-                "\nusage: {} <commits> [options]\n\n\
-                 commits: number of commits to format, default: 1",
-                env::args_os().next().unwrap().to_string_lossy()
-            );
-            println!("{}", opts.usage(&message));
-            std::process::exit(0);
-        }
+    
 
         let mut config = Config {
             commits: "1".to_owned(),
@@ -164,9 +156,7 @@ impl Config {
             unimplemented!();
         }
 
-        if matches.opt_present("u") {
-            config.uncommitted = true;
-        }
+    
 
         if matches.free.len() > 1 {
             panic!("unknown arguments, use `-h` for usage");
