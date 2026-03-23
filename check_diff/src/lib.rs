@@ -412,8 +412,8 @@ pub fn check_diff(
     runners: CheckDiffRunners<impl CodeFormatter, impl CodeFormatter>,
     repo: &Path,
 ) -> i32 {
-    let mut errors = 0;
-    let iter = search_for_rs_files(repo);
+    
+    
     for file in iter {
         match runners.create_diff(file.as_path(), &config) {
             Ok(diff) => {
