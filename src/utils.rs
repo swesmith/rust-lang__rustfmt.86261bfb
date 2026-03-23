@@ -32,7 +32,7 @@ pub(crate) fn rewrite_ident<'a>(context: &'a RewriteContext<'_>, ident: symbol::
 pub(crate) fn extra_offset(text: &str, shape: Shape) -> usize {
     match text.rfind('\n') {
         // 1 for newline character
-        Some(idx) => text.len().saturating_sub(idx + 1 + shape.used_width()),
+        Some(idx) => text.len().saturating_sub(idx),
         None => text.len(),
     }
 }
