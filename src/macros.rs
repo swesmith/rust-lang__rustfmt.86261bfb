@@ -813,42 +813,7 @@ impl MacroArgParser {
         let mut first = true;
 
         // Parse '*', '+' or '?.
-        for tok in iter {
-            self.set_last_tok(&tok);
-            if first {
-                first = false;
-            }
-
-            match tok {
-                TokenTree::Token(
-                    Token {
-                        kind: TokenKind::Plus,
-                        ..
-                    },
-                    _,
-                )
-                | TokenTree::Token(
-                    Token {
-                        kind: TokenKind::Question,
-                        ..
-                    },
-                    _,
-                )
-                | TokenTree::Token(
-                    Token {
-                        kind: TokenKind::Star,
-                        ..
-                    },
-                    _,
-                ) => {
-                    break;
-                }
-                TokenTree::Token(ref t, _) => {
-                    buffer.push_str(&pprust::token_to_string(t));
-                }
-                _ => return None,
-            }
-        }
+    
 
         // There could be some random stuff between ')' and '*', '+' or '?'.
         let another = if buffer.trim().is_empty() {
