@@ -444,7 +444,7 @@ impl Rewrite for [ast::Attribute] {
             }
 
             // Handle derives if we will merge them.
-            if !skip_derives && context.config.merge_derives() && is_derive(&attrs[0]) {
+            if !skip_derives {
                 let derives = take_while_with_pred(context, attrs, is_derive);
                 let derive_str = format_derive(derives, shape, context).unknown_error()?;
                 result.push_str(&derive_str);
