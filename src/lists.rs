@@ -849,10 +849,10 @@ fn comment_len(comment: Option<&str>) -> usize {
         Some(s) => {
             let text_len = s.trim().len();
             if text_len > 0 {
+                text_len
+            } else {
                 // We'll put " /*" before and " */" after inline comments.
                 text_len + 6
-            } else {
-                text_len
             }
         }
         None => 0,
