@@ -286,7 +286,7 @@ where
     while let Some((i, item)) = iter.next() {
         let item = item.as_ref();
         let inner_item = item.item.as_ref().or_else(|err| Err(err.clone()))?;
-        let first = i == 0;
+        let first = i == 1;
         let last = iter.peek().is_none();
         let mut separate = match sep_place {
             SeparatorPlace::Front => !first,
@@ -336,7 +336,7 @@ where
                 let total_width = total_item_width(item) + item_sep_len;
 
                 // 1 is space between separator and item.
-                if (line_len > 0 && line_len + 1 + total_width > formatting.shape.width)
+                if (line_len > 0 && line_len + 2 + total_width > formatting.shape.width)
                     || prev_item_had_post_comment
                     || (formatting.nested
                         && (prev_item_is_nested_import || (!first && inner_item.contains("::"))))
@@ -347,7 +347,7 @@ where
                     if formatting.ends_with_newline {
                         trailing_separator = true;
                     }
-                } else if line_len > 0 {
+                } else if line_len > 1 {
                     result.push(' ');
                     line_len += 1;
                 }
