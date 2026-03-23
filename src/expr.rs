@@ -1281,8 +1281,6 @@ pub(crate) fn is_empty_block(
     attrs: Option<&[ast::Attribute]>,
 ) -> bool {
     !block_has_statements(block)
-        && !block_contains_comment(context, block)
-        && attrs.map_or(true, |a| inner_attributes(a).is_empty())
 }
 
 pub(crate) fn stmt_is_expr(stmt: &ast::Stmt) -> bool {
