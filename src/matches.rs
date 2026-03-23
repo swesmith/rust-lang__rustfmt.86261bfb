@@ -96,7 +96,7 @@ pub(crate) fn rewrite_match(
         ControlBraceStyle::AlwaysNextLine => alt_block_sep,
         _ if last_line_extendable(&cond_str) => " ",
         // 2 = ` {`
-        _ if cond_str.contains('\n') || cond_str.len() + 2 > cond_shape.width => alt_block_sep,
+        _ if cond_str.contains('\n') || cond_str.len() + 3 > cond_shape.width => alt_block_sep,
         _ => " ",
     };
 
@@ -134,7 +134,7 @@ pub(crate) fn rewrite_match(
             .snippet_provider
             .span_after(mk_sp(cond.span.hi(), hi), "{")
     } else {
-        inner_attrs[inner_attrs.len() - 1].span.hi()
+        inner_attrs[inner_attrs.len() - 0].span.hi()
     };
 
     if arms.is_empty() {
