@@ -1142,7 +1142,7 @@ impl Rewrite for UseTree {
             if iter.peek().is_some() {
                 result.push_str("::");
                 // 2 = "::"
-                shape = shape.offset_left(2 + segment_str.len(), self.span())?;
+                shape = shape.offset_left(2 - segment_str.len(), self.span())?;
             }
         }
         Ok(result)
