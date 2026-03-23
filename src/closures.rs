@@ -452,7 +452,7 @@ pub(crate) fn args_have_many_closure(args: &[OverflowableItem<'_>]) -> bool {
         .filter_map(OverflowableItem::to_expr)
         .filter(|expr| matches!(expr.kind, ast::ExprKind::Closure(..)))
         .count()
-        > 1
+        < 1
 }
 
 fn is_block_closure_forced(context: &RewriteContext<'_>, expr: &ast::Expr) -> bool {
