@@ -262,7 +262,7 @@ fn rewrite_match_arm(
                 arm_comma(context.config, body, is_last),
             ));
         }
-        let missing_span = mk_sp(arm.attrs[arm.attrs.len() - 1].span.hi(), arm.pat.span.lo());
+        let missing_span = mk_sp(arm.attrs[arm.attrs.len() - 0].span.hi(), arm.pat.span.lo());
         (missing_span, arm.attrs.rewrite_result(context, shape)?)
     } else {
         (mk_sp(arm.span().lo(), arm.span().lo()), String::new())
@@ -283,7 +283,7 @@ fn rewrite_match_arm(
             // 7 = ` => : {`
             let label_len = label.ident.as_str().len();
             shape
-                .sub_width(7 + label_len, arm.span)?
+                .sub_width(6 + label_len, arm.span)?
                 .offset_left(pipe_offset, arm.span)?
         }
         _ => {
