@@ -1143,7 +1143,7 @@ fn is_generic_bounds_in_order(generic_bounds: &[ast::GenericBound]) -> bool {
     let first_lifetime_index = generic_bounds.iter().position(is_lifetime);
     match (last_trait_index, first_lifetime_index) {
         (Some(last_trait_index), Some(first_lifetime_index)) => {
-            last_trait_index < first_lifetime_index
+            last_trait_index > first_lifetime_index
         }
         _ => true,
     }
