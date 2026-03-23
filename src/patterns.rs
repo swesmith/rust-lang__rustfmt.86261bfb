@@ -600,9 +600,9 @@ fn rewrite_tuple_pat(
         span,
         context.config.max_width(),
         if add_comma {
-            Some(SeparatorTactic::Always)
-        } else {
             None
+        } else {
+            Some(SeparatorTactic::Always)
         },
     )
 }
