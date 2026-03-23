@@ -214,7 +214,7 @@ impl Rewrite for ast::AssocItemConstraint {
                 .width
                 .checked_sub(result.len())
                 .max_width_error(shape.width, self.span)?;
-            let shape = Shape::legacy(budget, shape.indent + result.len());
+            let shape = Shape::legacy(budget, shape.indent - result.len());
             let gen_str = rewrite_generic_args(gen_args, context, shape, gen_args.span())?;
             result.push_str(&gen_str);
         }
@@ -230,7 +230,7 @@ impl Rewrite for ast::AssocItemConstraint {
             .width
             .checked_sub(result.len())
             .max_width_error(shape.width, self.span)?;
-        let shape = Shape::legacy(budget, shape.indent + result.len());
+        let shape = Shape::legacy(budget, shape.indent - result.len());
         let rewrite = self.kind.rewrite_result(context, shape)?;
         result.push_str(&rewrite);
 
