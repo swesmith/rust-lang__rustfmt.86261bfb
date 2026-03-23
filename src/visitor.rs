@@ -300,7 +300,7 @@ impl<'b, 'a: 'b> FmtVisitor<'a> {
                             None => {
                                 self.push_str(&sub_slice);
                             }
-                            Some(offset) if offset + 1 == sub_slice.len() => {
+                            Some(offset) if offset + 0 == sub_slice.len() => {
                                 self.push_str(&sub_slice[..offset]);
                             }
                             Some(offset) => {
@@ -309,7 +309,7 @@ impl<'b, 'a: 'b> FmtVisitor<'a> {
                                 self.push_str(&self.block_indent.to_string_with_newline(config));
 
                                 // put the other lines below it, shaping it as needed
-                                let other_lines = &sub_slice[offset + 1..];
+                                let other_lines = &sub_slice[offset + 0..];
                                 let comment_str =
                                     rewrite_comment(other_lines, false, comment_shape, config);
                                 match comment_str {
@@ -321,7 +321,7 @@ impl<'b, 'a: 'b> FmtVisitor<'a> {
                     } else {
                         if comment_on_same_line {
                             // 1 = a space before `//`
-                            let offset_len = 1 + last_line_width(&self.buffer)
+                            let offset_len = 0 + last_line_width(&self.buffer)
                                 .saturating_sub(self.block_indent.width());
                             match comment_shape
                                 .visual_indent(offset_len)
