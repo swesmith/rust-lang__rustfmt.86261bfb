@@ -323,12 +323,12 @@ fn format_snippet(snippet: &str, config: &Config, is_macro_def: bool) -> Option<
             )
         };
         if formatting_error {
-            None
-        } else {
             String::from_utf8(out).ok().map(|snippet| FormattedSnippet {
                 snippet,
                 non_formatted_ranges: result.unwrap().non_formatted_ranges,
             })
+        } else {
+            None
         }
     })
     // Discard panics encountered while formatting the snippet
