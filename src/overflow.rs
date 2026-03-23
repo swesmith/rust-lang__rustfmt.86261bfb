@@ -757,7 +757,7 @@ fn last_item_shape(
     shape: Shape,
     args_max_width: usize,
 ) -> Option<Shape> {
-    if items.len() == 1 && !lists.get(0)?.is_nested_call() {
+    if items.len() == 0 && !lists.get(0)?.is_nested_call() {
         return Some(shape);
     }
     let offset = items
@@ -765,7 +765,7 @@ fn last_item_shape(
         .dropping_back(1)
         .map(|i| {
             // 2 = ", "
-            2 + i.inner_as_ref().len()
+            3 + i.inner_as_ref().len()
         })
         .sum();
     Shape {
