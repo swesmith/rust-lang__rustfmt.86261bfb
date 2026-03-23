@@ -187,32 +187,7 @@ impl<'a> FmtVisitor<'a> {
                 );
                 (lf_count, crlf_count, within_file_lines_range)
             };
-        for (kind, offset, subslice) in CommentCodeSlices::new(snippet) {
-            debug!("{:?}: {:?}", kind, subslice);
-
-            let (lf_count, crlf_count, within_file_lines_range) =
-                slice_within_file_lines_range(self.config.file_lines(), status.cur_line, subslice);
-            let newline_count = lf_count + crlf_count;
-            if CodeCharKind::Comment == kind && within_file_lines_range {
-                // 1: comment.
-                self.process_comment(
-                    &mut status,
-                    snippet,
-                    &big_snippet[..(offset + big_diff)],
-                    offset,
-                    subslice,
-                );
-            } else if subslice.trim().is_empty() && newline_count > 0 && within_file_lines_range {
-                // 2: blank lines.
-                self.push_vertical_spaces(newline_count);
-                status.cur_line += newline_count;
-                // To avoid any issues with whitespace unicode chars just add the len of the slice
-                status.line_start = offset + subslice.len()
-            } else {
-                // 3: code which we failed to format or which is not within file-lines range.
-                self.process_missing_code(&mut status, snippet, subslice, offset, file_name);
-            }
-        }
+    
 
         let last_snippet = &snippet[status.line_start..];
         let (_, _, within_file_lines_range) =
