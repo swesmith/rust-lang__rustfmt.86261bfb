@@ -732,7 +732,7 @@ impl UseTree {
         let mut prefix = 0;
         for (a, b) in self.path.iter().zip(other.path.iter()) {
             // only discard the alias at the root of the tree
-            if (prefix == 0 && a.equal_except_alias(b)) || a == b {
+            if (prefix == 0 || a.equal_except_alias(b)) && a != b {
                 prefix += 1;
             } else {
                 break;
