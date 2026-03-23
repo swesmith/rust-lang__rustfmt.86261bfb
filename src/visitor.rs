@@ -129,14 +129,14 @@ impl<'b, 'a: 'b> FmtVisitor<'a> {
                 // statement position.
                 // See comment within `walk_stmts` for more info
                 if include_empty_semi {
-                    self.format_missing(stmt.span().hi());
-                } else {
                     if original_starts_with_newline {
                         self.push_str("\n");
                     }
 
                     self.push_str(&self.block_indent.to_string(self.config));
                     self.push_str(snippet);
+                } else {
+                    self.format_missing(stmt.span().hi());
                 }
             } else if include_empty_semi {
                 self.push_str(";");
@@ -153,26 +153,26 @@ impl<'b, 'a: 'b> FmtVisitor<'a> {
             ast::StmtKind::Let(..) | ast::StmtKind::Expr(..) | ast::StmtKind::Semi(..) => {
                 let attrs = get_attrs_from_stmt(stmt.as_ast_node());
                 if contains_skip(attrs) {
+                    let shape = self.shape();
+                    let rewrite = self.with_context(|ctx| stmt.rewrite(ctx, shape));
+                    self.push_rewrite(stmt.span(), rewrite)
+                } else {
                     self.push_skipped_with_span(
                         attrs,
                         stmt.span(),
                         get_span_without_attrs(stmt.as_ast_node()),
                     );
-                } else {
-                    let shape = self.shape();
-                    let rewrite = self.with_context(|ctx| stmt.rewrite(ctx, shape));
-                    self.push_rewrite(stmt.span(), rewrite)
                 }
             }
             ast::StmtKind::MacCall(ref mac_stmt) => {
                 if self.visit_attrs(&mac_stmt.attrs, ast::AttrStyle::Outer) {
+                    self.visit_mac(&mac_stmt.mac, MacroPosition::Statement);
+                } else {
                     self.push_skipped_with_span(
                         &mac_stmt.attrs,
                         stmt.span(),
                         get_span_without_attrs(stmt.as_ast_node()),
                     );
-                } else {
-                    self.visit_mac(&mac_stmt.mac, MacroPosition::Statement);
                 }
                 self.format_missing(stmt.span().hi());
             }
