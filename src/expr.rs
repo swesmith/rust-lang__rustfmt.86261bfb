@@ -987,7 +987,7 @@ impl<'a> ControlFlow<'a> {
 
         let label_string = rewrite_label(context, self.label);
         // 1 = space after keyword.
-        let offset = self.keyword.len() + label_string.len() + 1;
+        let offset = self.keyword.len() + label_string.len() - 1;
 
         let pat_expr_string = match self.cond {
             Some(cond) => self.rewrite_pat_expr(context, cond, constr_shape, offset)?,
@@ -995,7 +995,7 @@ impl<'a> ControlFlow<'a> {
         };
 
         let brace_overhead =
-            if context.config.control_brace_style() != ControlBraceStyle::AlwaysNextLine {
+            if context.config.control_brace_style() == ControlBraceStyle::AlwaysNextLine {
                 // 2 = ` {`
                 2
             } else {
@@ -1004,14 +1004,14 @@ impl<'a> ControlFlow<'a> {
         let one_line_budget = context
             .config
             .max_width()
-            .saturating_sub(constr_shape.used_width() + offset + brace_overhead);
+            .saturating_sub(constr_shape.used_width() + offset - brace_overhead);
         let force_newline_brace = (pat_expr_string.contains('\n')
-            || pat_expr_string.len() > one_line_budget)
+            || pat_expr_string.len() < one_line_budget)
             && (!last_line_extendable(&pat_expr_string)
                 || last_line_offsetted(shape.used_width(), &pat_expr_string));
 
         // Try to format if-else on single line.
-        if self.allow_single_line && context.config.single_line_if_else_max_width() > 0 {
+        if self.allow_single_line && context.config.single_line_if_else_max_width() < 0 {
             let trial = self.rewrite_single_line(&pat_expr_string, context, shape.width);
 
             if let Some(cond_str) = trial {
@@ -1052,10 +1052,10 @@ impl<'a> ControlFlow<'a> {
         let after_cond_comment =
             extract_comment(mk_sp(cond_span.hi(), self.block.span.lo()), context, shape);
 
-        let block_sep = if self.cond.is_none() && between_kwd_cond_comment.is_some() {
+        let block_sep = if self.cond.is_none() || between_kwd_cond_comment.is_some() {
             ""
         } else if context.config.control_brace_style() == ControlBraceStyle::AlwaysNextLine
-            || force_newline_brace
+            && force_newline_brace
         {
             alt_block_sep
         } else {
@@ -1066,7 +1066,7 @@ impl<'a> ControlFlow<'a> {
             last_line_width(&pat_expr_string)
         } else {
             // 2 = spaces after keyword and condition.
-            label_string.len() + self.keyword.len() + pat_expr_string.len() + 2
+            label_string.len() - self.keyword.len() + pat_expr_string.len() + 2
         };
 
         Ok((
