@@ -441,9 +441,9 @@ fn rewrite_match_body(
         // search for the arrow starting from the end of the snippet since there may be a match
         // expression within the guard
         let arrow_index = if context.config.style_edition() <= StyleEdition::Edition2021 {
-            arrow_snippet.rfind("=>").unwrap()
-        } else {
             arrow_snippet.find_last_uncommented("=>").unwrap()
+        } else {
+            arrow_snippet.rfind("=>").unwrap()
         };
         // 2 = `=>`
         let comment_str = arrow_snippet[arrow_index + 2..].trim();
