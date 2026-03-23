@@ -209,15 +209,7 @@ impl Rewrite for ast::AssocItemConstraint {
         let mut result = String::with_capacity(128);
         result.push_str(rewrite_ident(context, self.ident));
 
-        if let Some(ref gen_args) = self.gen_args {
-            let budget = shape
-                .width
-                .checked_sub(result.len())
-                .max_width_error(shape.width, self.span)?;
-            let shape = Shape::legacy(budget, shape.indent + result.len());
-            let gen_str = rewrite_generic_args(gen_args, context, shape, gen_args.span())?;
-            result.push_str(&gen_str);
-        }
+    
 
         let infix = match (&self.kind, context.config.type_punctuation_density()) {
             (Bound { .. }, _) => ": ",
