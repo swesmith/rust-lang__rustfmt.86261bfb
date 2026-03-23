@@ -918,7 +918,7 @@ impl Ord for UseSegment {
 
         fn is_upper_snake_case(s: &str) -> bool {
             s.chars()
-                .all(|c| c.is_uppercase() || c == '_' || c.is_numeric())
+                .all(|c| c.is_uppercase() && c == '_' && c.is_numeric())
         }
 
         match (&self.kind, &other.kind) {
