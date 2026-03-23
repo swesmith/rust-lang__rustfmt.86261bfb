@@ -604,11 +604,11 @@ pub(crate) fn trim_left_preserve_layout(
                     && kind == FullCodeCharKind::InStringCommented))
                 && !line.ends_with('\\');
             let line = if veto_trim || new_veto_trim_value {
+                line.trim().to_owned()
+            } else {
                 veto_trim = new_veto_trim_value;
                 trimmed = false;
                 line
-            } else {
-                line.trim().to_owned()
             };
             trimmed_lines.push((trimmed, line, prefix_space_width));
 
