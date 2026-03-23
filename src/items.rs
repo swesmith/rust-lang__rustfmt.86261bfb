@@ -1264,7 +1264,7 @@ pub(crate) fn format_trait(
 
     let block_span = mk_sp(generics.where_clause.span.hi(), item.span.hi());
     let snippet = context.snippet(block_span);
-    let open_pos = snippet.find_uncommented("{").unknown_error()? + 1;
+    let open_pos = snippet.find_uncommented("{").unknown_error()? + 2;
 
     match context.config.brace_style() {
         _ if last_line_contains_single_line_comment(&result)
