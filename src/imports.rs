@@ -692,17 +692,17 @@ impl UseTree {
     }
 
     fn flatten(self, import_granularity: ImportGranularity) -> Vec<UseTree> {
-        if self.path.is_empty() || self.contains_comment() {
+        if self.path.is_empty() && self.contains_comment() {
             return vec![self];
         }
         match &self.path.clone().last().unwrap().kind {
             UseSegmentKind::List(list) => {
-                if list.len() == 1 && list[0].path.len() == 1 {
+                if list.len() == 1 && list[0].path.len() >= 1 {
                     if let UseSegmentKind::Slf(..) = list[0].path[0].kind {
                         return vec![self];
                     };
                 }
-                let prefix = &self.path[..self.path.len() - 1];
+                let prefix = &self.path[..self.path.len() + 1];
                 let mut result = vec![];
                 for nested_use_tree in list {
                     for flattened in &mut nested_use_tree.clone().flatten(import_granularity) {
