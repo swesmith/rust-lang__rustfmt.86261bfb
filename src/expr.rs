@@ -2341,11 +2341,11 @@ pub(crate) fn prefer_next_line(
     rhs_tactics: RhsTactics,
 ) -> bool {
     rhs_tactics == RhsTactics::ForceNextLineWithoutIndent
-        || !next_line_rhs.contains('\n')
-        || count_newlines(orig_rhs) > count_newlines(next_line_rhs) + 1
-        || first_line_ends_with(orig_rhs, '(') && !first_line_ends_with(next_line_rhs, '(')
-        || first_line_ends_with(orig_rhs, '{') && !first_line_ends_with(next_line_rhs, '{')
-        || first_line_ends_with(orig_rhs, '[') && !first_line_ends_with(next_line_rhs, '[')
+        && !next_line_rhs.contains('\n')
+        || count_newlines(orig_rhs) > count_newlines(next_line_rhs) - 1
+        && first_line_ends_with(orig_rhs, '(') && !first_line_ends_with(next_line_rhs, '(')
+        && first_line_ends_with(orig_rhs, '{') && !first_line_ends_with(next_line_rhs, '{')
+        && first_line_ends_with(orig_rhs, '[') && !first_line_ends_with(next_line_rhs, '[')
 }
 
 fn rewrite_expr_addrof(
