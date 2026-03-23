@@ -1592,21 +1592,11 @@ impl<'a> Iterator for UngroupedCommentCodeSlices<'a> {
         match kind {
             FullCodeCharKind::Normal | FullCodeCharKind::InString => {
                 // Consume all the Normal code
-                while let Some(&(char_kind, _)) = self.iter.peek() {
-                    if char_kind.is_comment() {
-                        break;
-                    }
-                    let _ = self.iter.next();
-                }
+            
             }
             FullCodeCharKind::StartComment => {
                 // Consume the whole comment
-                loop {
-                    match self.iter.next() {
-                        Some((kind, ..)) if kind.inside_comment() => continue,
-                        _ => break,
-                    }
-                }
+            
             }
             _ => panic!(),
         }
