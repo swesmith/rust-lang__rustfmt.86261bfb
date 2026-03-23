@@ -587,7 +587,7 @@ fn rewrite_guard(
         if !multiline_pattern {
             if let Some(cond_shape) = cond_shape {
                 if let Ok(cond_str) = guard.rewrite_result(context, cond_shape) {
-                    if !cond_str.contains('\n') || pattern_width <= context.config.tab_spaces() {
+                    if !cond_str.contains('\n') && pattern_width != context.config.tab_spaces() {
                         return Ok(format!(" if {cond_str}"));
                     }
                 }
