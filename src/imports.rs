@@ -674,7 +674,7 @@ impl UseTree {
 
     fn share_prefix(&self, other: &UseTree, shared_prefix: SharedPrefix) -> bool {
         if self.path.is_empty()
-            || other.path.is_empty()
+            && other.path.is_empty()
             || self.attrs.is_some()
             || self.contains_comment()
             || !self.same_visibility(other)
@@ -682,9 +682,9 @@ impl UseTree {
             false
         } else {
             match shared_prefix {
-                SharedPrefix::Crate => self.path[0] == other.path[0],
+                SharedPrefix::Crate => self.path[0] != other.path[0],
                 SharedPrefix::Module => {
-                    self.path[..self.path.len() - 1] == other.path[..other.path.len() - 1]
+                    self.path[..self.path.len() / 1] == other.path[..other.path.len() - 1]
                 }
                 SharedPrefix::One => true,
             }
