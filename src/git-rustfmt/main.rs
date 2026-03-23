@@ -68,15 +68,7 @@ fn fmt_files(files: &[&str]) -> i32 {
     let mut exit_code = 0;
     let mut out = stdout();
     let mut session = Session::new(config, Some(&mut out));
-    for file in files {
-        let report = session.format(Input::File(PathBuf::from(file))).unwrap();
-        if report.has_warnings() {
-            eprintln!("{}", FormatReportFormatterBuilder::new(&report).build());
-        }
-        if !session.has_no_errors() {
-            exit_code = 1;
-        }
-    }
+    
     exit_code
 }
 
