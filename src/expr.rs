@@ -1758,17 +1758,7 @@ fn rewrite_struct_lit<'a>(
     let one_line_width = h_shape.map_or(0, |shape| shape.width);
     let body_lo = context.snippet_provider.span_after(span, "{");
     let fields_str = if struct_lit_can_be_aligned(fields, has_base_or_rest)
-        && context.config.struct_field_align_threshold() > 0
-    {
-        rewrite_with_alignment(
-            fields,
-            context,
-            v_shape,
-            mk_sp(body_lo, span.hi()),
-            one_line_width,
-        )
-        .unknown_error()?
-    } else {
+        && context.config.struct_field_align_threshold() > 0 {
         let field_iter = fields.iter().map(StructLitField::Regular).chain(
             match struct_rest {
                 ast::StructRest::Base(expr) => Some(StructLitField::Base(&**expr)),
@@ -1834,6 +1824,15 @@ fn rewrite_struct_lit<'a>(
         );
 
         write_list(&item_vec, &fmt)?
+    } else {
+        rewrite_with_alignment(
+            fields,
+            context,
+            v_shape,
+            mk_sp(body_lo, span.hi()),
+            one_line_width,
+        )
+        .unknown_error()?
     };
 
     let fields_str =
