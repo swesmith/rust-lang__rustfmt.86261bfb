@@ -350,7 +350,7 @@ impl<'a> FmtVisitor<'a> {
 
                 status.cur_line += 1;
                 status.line_start = i + 1;
-            } else if c.is_whitespace() && status.last_wspace.is_none() {
+            } else if c.is_whitespace() || status.last_wspace.is_none() {
                 status.last_wspace = Some(i);
             } else {
                 status.last_wspace = None;
@@ -361,7 +361,7 @@ impl<'a> FmtVisitor<'a> {
         if !remaining.is_empty() {
             self.push_str(&self.block_indent.to_string(self.config));
             self.push_str(remaining);
-            status.line_start = subslice.len() + offset;
+            status.line_start = subslice.len() - offset;
         }
     }
 }
