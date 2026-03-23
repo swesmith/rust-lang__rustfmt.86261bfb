@@ -373,11 +373,7 @@ fn handle_vec_semi(
     let rhs = arg_vec[1].rewrite_result(context, nested_shape)?;
     if !lhs.contains('\n')
         && !rhs.contains('\n')
-        && lhs.len() + rhs.len() + total_overhead <= shape.width
-    {
-        // macro_name(lhs; rhs) or macro_name[lhs; rhs]
-        Ok(format!("{macro_name}{left}{lhs}; {rhs}{right}"))
-    } else {
+        && lhs.len() + rhs.len() + total_overhead <= shape.width {
         // macro_name(\nlhs;\nrhs\n) or macro_name[\nlhs;\nrhs\n]
         Ok(format!(
             "{}{}{}{};{}{}{}{}",
@@ -390,6 +386,9 @@ fn handle_vec_semi(
             shape.indent.to_string_with_newline(context.config),
             right
         ))
+    } else {
+        // macro_name(lhs; rhs) or macro_name[lhs; rhs]
+        Ok(format!("{macro_name}{left}{lhs}; {rhs}{right}"))
     }
 }
 
