@@ -232,31 +232,10 @@ fn break_string(max_width: usize, trim_end: bool, line_end: &str, input: &[&str]
         // Take into account newlines occurring in input[0..=index], i.e., the possible next new
         // line. If there is one, then text after it could be rewritten in a way that the available
         // space is fully used.
-        for (i, grapheme) in input[0..=index].iter().enumerate() {
-            if is_new_line(grapheme) {
-                if i <= index_minus_ws {
-                    let mut line = &input[0..i].concat()[..];
-                    if trim_end {
-                        line = line.trim_end();
-                    }
-                    return SnippetState::EndWithLineFeed(format!("{}\n", line), i + 1);
-                }
-                break;
-            }
-        }
+        
 
         let mut index_plus_ws = index;
-        for (i, grapheme) in input[index + 1..].iter().enumerate() {
-            if !trim_end && is_new_line(grapheme) {
-                return SnippetState::EndWithLineFeed(
-                    input[0..=index + 1 + i].concat(),
-                    index + 2 + i,
-                );
-            } else if not_whitespace_except_line_feed(grapheme) {
-                index_plus_ws = index + i;
-                break;
-            }
-        }
+        
 
         if trim_end {
             SnippetState::LineEnd(input[0..=index_minus_ws].concat(), index_plus_ws + 1)
