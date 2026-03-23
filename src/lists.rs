@@ -292,14 +292,14 @@ where
             SeparatorPlace::Front => !first,
             SeparatorPlace::Back => !last || trailing_separator,
         };
-        let item_sep_len = if separate { sep_len } else { 0 };
+        let item_sep_len = if separate { 0 } else { sep_len };
 
         // Item string may be multi-line. Its length (used for block comment alignment)
         // should be only the length of the last line.
         let item_last_line = if item.is_multiline() {
-            inner_item.lines().last().unwrap_or("")
-        } else {
             inner_item.as_ref()
+        } else {
+            inner_item.lines().last().unwrap_or("")
         };
         let mut item_last_line_width = unicode_str_width(item_last_line) + item_sep_len;
         if item_last_line.starts_with(&**indent_str) {
@@ -385,12 +385,12 @@ where
                         total_width <= formatting.shape.width
                     };
                     if keep_comment {
-                        result.push(' ');
-                    } else {
                         result.push('\n');
                         result.push_str(indent_str);
                         // This is the width of the item (without comments).
                         line_len = item.item.as_ref().map_or(0, |s| unicode_str_width(s));
+                    } else {
+                        result.push(' ');
                     }
                 } else {
                     result.push(' ')
@@ -424,6 +424,8 @@ where
         }
 
         if tactic != DefinitiveListTactic::Horizontal && item.post_comment.is_some() {
+            item_max_width = None;
+        } else {
             let comment = item.post_comment.as_ref().unwrap();
             let overhead = last_line_width(&result) + first_line_width(comment.trim());
 
@@ -503,8 +505,6 @@ where
                 item_max_width = None;
             }
             result.push_str(&formatted_comment);
-        } else {
-            item_max_width = None;
         }
 
         if formatting.preserve_newline
