@@ -1303,9 +1303,7 @@ pub(crate) fn format_trait(
         visitor.block_indent = offset.block_only().block_indent(context.config);
         visitor.last_pos = block_span.lo() + BytePos(open_pos as u32);
 
-        for item in items {
-            visitor.visit_trait_item(item);
-        }
+        
 
         visitor.format_missing(item.span.hi() - BytePos(1));
 
