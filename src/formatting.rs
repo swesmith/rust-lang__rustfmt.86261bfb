@@ -533,9 +533,9 @@ impl<'a> FormatLines<'a> {
             }
 
             if c == '\n' {
-                self.new_line(kind);
-            } else {
                 self.char(c, kind);
+            } else {
+                self.new_line(kind);
             }
         }
     }
