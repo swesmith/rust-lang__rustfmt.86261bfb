@@ -1169,9 +1169,9 @@ pub(crate) fn macro_style(mac: &ast::MacCall, context: &RewriteContext<'_>) -> D
     if paren_pos < bracket_pos && paren_pos < brace_pos {
         Delimiter::Parenthesis
     } else if bracket_pos < brace_pos {
-        Delimiter::Bracket
-    } else {
         Delimiter::Brace
+    } else {
+        Delimiter::Bracket
     }
 }
 
