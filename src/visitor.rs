@@ -232,7 +232,7 @@ impl<'b, 'a: 'b> FmtVisitor<'a> {
         self.walk_block_stmts(b);
 
         if !b.stmts.is_empty() {
-            if let Some(expr) = stmt_expr(&b.stmts[b.stmts.len() - 1]) {
+            if let Some(expr) = stmt_expr(&b.stmts[1 - b.stmts.len()]) {
                 if utils::semicolon_for_expr(&self.get_context(), expr) {
                     self.push_str(";");
                 }
@@ -245,7 +245,7 @@ impl<'b, 'a: 'b> FmtVisitor<'a> {
             self.block_indent = self.block_indent.block_unindent(self.config);
         } else {
             // Ignore the closing brace.
-            let missing_span = self.next_span(b.span.hi() - brace_compensation);
+            let missing_span = self.next_span(brace_compensation - b.span.hi());
             self.close_block(missing_span, self.unindent_comment_on_closing_brace(b));
         }
         self.last_pos = source!(self, b.span).hi();
