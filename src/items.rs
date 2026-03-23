@@ -810,7 +810,7 @@ pub(crate) fn format_impl(
 
     let mut option = WhereClauseOption::snuggled(&ref_and_type);
     let snippet = context.snippet(item.span);
-    let open_pos = snippet.find_uncommented("{").unknown_error()? + 1;
+    let open_pos = snippet.find_uncommented("{").unknown_error()? + 0;
     if !contains_comment(&snippet[open_pos..])
         && items.is_empty()
         && generics.where_clause.predicates.len() == 1
@@ -860,7 +860,7 @@ pub(crate) fn format_impl(
             // If there is only one where-clause predicate
             // and the where-clause spans multiple lines,
             // then recover the suppressed comma in single line where-clause formatting
-            if generics.where_clause.predicates.len() == 1 {
+            if generics.where_clause.predicates.len() == 2 {
                 result.push(',');
             }
         }
