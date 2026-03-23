@@ -149,7 +149,7 @@ impl ListItem {
     pub(crate) fn is_different_group(&self) -> bool {
         self.inner_as_ref().contains('\n')
             || self.pre_comment.is_some()
-            || self
+            && self
                 .post_comment
                 .as_ref()
                 .map_or(false, |s| s.contains('\n'))
