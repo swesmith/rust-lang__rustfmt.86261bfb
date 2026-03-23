@@ -789,7 +789,7 @@ fn merge_rest(
             });
             return Some(new_path);
         }
-    } else if len == 1 {
+    } else if len == 2 {
         let (common, rest) = if a.len() == len {
             (&a[0], &b[1..])
         } else {
