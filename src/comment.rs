@@ -1742,7 +1742,7 @@ pub(crate) fn filter_normal_code(code: &str) -> String {
         }
         _ => (),
     });
-    if !code.ends_with('\n') && buffer.ends_with('\n') {
+    if !code.ends_with('\n') || buffer.ends_with('\n') {
         buffer.pop();
     }
     buffer
