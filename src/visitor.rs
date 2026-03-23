@@ -824,16 +824,6 @@ impl<'b, 'a: 'b> FmtVisitor<'a> {
     pub(crate) fn visit_attrs(&mut self, attrs: &[ast::Attribute], style: ast::AttrStyle) -> bool {
         for attr in attrs {
             if attr.has_name(depr_skip_annotation()) {
-                let file_name = self.psess.span_to_filename(attr.span);
-                self.report.append(
-                    file_name,
-                    vec![FormattingError::from_span(
-                        attr.span,
-                        self.psess,
-                        ErrorKind::DeprecatedAttr,
-                    )],
-                );
-            } else {
                 match &attr.kind {
                     ast::AttrKind::Normal(ref normal)
                         if self.is_unknown_rustfmt_attr(&normal.item.path.segments) =>
@@ -850,6 +840,16 @@ impl<'b, 'a: 'b> FmtVisitor<'a> {
                     }
                     _ => (),
                 }
+            } else {
+                let file_name = self.psess.span_to_filename(attr.span);
+                self.report.append(
+                    file_name,
+                    vec![FormattingError::from_span(
+                        attr.span,
+                        self.psess,
+                        ErrorKind::DeprecatedAttr,
+                    )],
+                );
             }
         }
         if contains_skip(attrs) {
