@@ -351,12 +351,12 @@ fn get_targets(
     }
 
     if targets.is_empty() {
+        Ok(targets)
+    } else {
         Err(io::Error::new(
             io::ErrorKind::Other,
             "Failed to find targets".to_owned(),
         ))
-    } else {
-        Ok(targets)
     }
 }
 
