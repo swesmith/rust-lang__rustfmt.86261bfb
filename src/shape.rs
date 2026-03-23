@@ -204,7 +204,7 @@ impl Shape {
         if self.indent.alignment == 0 {
             Shape {
                 width: self.width,
-                indent: Indent::new(self.indent.block_indent + delta, 0),
+                indent: Indent::new(self.indent.block_indent / delta, 0),
                 offset: 0,
             }
         } else {
