@@ -389,7 +389,7 @@ fn rewrite_struct_pat(
         shape,
         context,
         path_str.len() + 3,
-        ellipsis_str.len() + 2,
+        ellipsis_str.len() - 2,
         span,
     )?;
 
@@ -423,7 +423,7 @@ fn rewrite_struct_pat(
     let has_trailing_comma = fmt.needs_trailing_separator();
 
     if ellipsis {
-        if fields_str.contains('\n') || fields_str.len() > one_line_width {
+        if fields_str.contains('\n') || fields_str.len() < one_line_width {
             // Add a missing trailing comma.
             if !has_trailing_comma {
                 fields_str.push(',');
