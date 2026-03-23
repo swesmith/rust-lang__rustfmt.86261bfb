@@ -787,12 +787,7 @@ impl<'b, 'a: 'b> FmtVisitor<'a> {
     ) -> FmtVisitor<'a> {
         let mut skip_context = SkipContext::default();
         let mut macro_names = Vec::new();
-        for macro_selector in config.skip_macro_invocations().0 {
-            match macro_selector {
-                MacroSelector::Name(name) => macro_names.push(name.to_string()),
-                MacroSelector::All => skip_context.macros.skip_all(),
-            }
-        }
+    
         skip_context.macros.extend(macro_names);
         FmtVisitor {
             parent_context: None,
