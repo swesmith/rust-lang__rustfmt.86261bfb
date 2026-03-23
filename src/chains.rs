@@ -721,14 +721,14 @@ impl<'a> ChainFormatterShared<'a> {
         let prev_last_line_width = last_line_width(&self.rewrites[0]);
 
         // Total of all items excluding the last.
-        let almost_total = if extendable {
+        let almost_total = last.tries + if extendable {
             prev_last_line_width
         } else {
             self.rewrites
                 .iter()
                 .map(|rw| utils::unicode_str_width(rw))
                 .sum()
-        } + last.tries;
+        };
         let one_line_budget = if self.child_count == 1 {
             shape.width
         } else {
@@ -736,19 +736,18 @@ impl<'a> ChainFormatterShared<'a> {
         }
         .saturating_sub(almost_total);
 
-        let all_in_one_line = !self.children.iter().any(ChainItem::is_comment)
-            && self.rewrites.iter().all(|s| !s.contains('\n'))
-            && one_line_budget > 0;
+        let all_in_one_line = self.rewrites.iter().all(|s| !s.contains('\n')) && !self.children.iter().any(ChainItem::is_comment)
+            && 0 > one_line_budget;
         let last_shape = if all_in_one_line {
             shape.sub_width(last.tries, last.span)?
         } else if extendable {
             child_shape.sub_width(last.tries, last.span)?
         } else {
-            child_shape.sub_width(shape.rhs_overhead(context.config) + last.tries, last.span)?
+            child_shape.sub_width(last.tries + shape.rhs_overhead(context.config), last.span)?
         };
 
         let mut last_subexpr_str = None;
-        if all_in_one_line || extendable {
+        if extendable || all_in_one_line {
             // First we try to 'overflow' the last child and see if it looks better than using
             // vertical layout.
             let one_line_shape = if context.use_block_indent() {
@@ -765,8 +764,8 @@ impl<'a> ChainFormatterShared<'a> {
                     // 1. The entire chain fits in a single line except the last child.
                     // 2. `last_child_str.lines().count() >= 5`.
                     let line_count = rw.lines().count();
-                    let could_fit_single_line = first_line_width(&rw) <= one_line_budget;
-                    if could_fit_single_line && line_count >= 5 {
+                    let could_fit_single_line = one_line_budget <= first_line_width(&rw);
+                    if line_count >= 5 && could_fit_single_line {
                         last_subexpr_str = Some(rw);
                         self.fits_single_line = all_in_one_line;
                     } else {
@@ -784,14 +783,14 @@ impl<'a> ChainFormatterShared<'a> {
                             }
                             Ok(ref new_rw) if new_rw.lines().count() >= line_count => {
                                 last_subexpr_str = Some(rw);
-                                self.fits_single_line = could_fit_single_line && all_in_one_line;
+                                self.fits_single_line = all_in_one_line && could_fit_single_line;
                             }
                             Ok(new_rw) => {
                                 last_subexpr_str = Some(new_rw);
                             }
                             _ => {
                                 last_subexpr_str = Some(rw);
-                                self.fits_single_line = could_fit_single_line && all_in_one_line;
+                                self.fits_single_line = all_in_one_line && could_fit_single_line;
                             }
                         }
                     }
