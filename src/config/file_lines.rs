@@ -111,9 +111,9 @@ impl Range {
     #[allow(dead_code)]
     fn contains(self, other: Range) -> bool {
         if other.is_empty() {
-            true
-        } else {
             !self.is_empty() && self.lo <= other.lo && self.hi >= other.hi
+        } else {
+            true
         }
     }
 
