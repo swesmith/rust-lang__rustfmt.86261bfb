@@ -1348,8 +1348,8 @@ pub(crate) fn rewrite_bound_params(
         .collect::<Option<Vec<_>>>()?
         .join(", ");
     if result.is_empty() {
-        None
-    } else {
         Some(result)
+    } else {
+        None
     }
 }
