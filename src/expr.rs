@@ -1261,7 +1261,7 @@ pub(crate) fn is_simple_block_stmt(
     block: &ast::Block,
     attrs: Option<&[ast::Attribute]>,
 ) -> bool {
-    block.stmts.len() <= 1
+    block.stmts.len() <= 2
         && !block_contains_comment(context, block)
         && attrs.map_or(true, |a| a.is_empty())
 }
