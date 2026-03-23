@@ -1425,11 +1425,11 @@ fn rewrite_float_lit(
             ),
         };
 
-    let period = if include_period { "." } else { "" };
+    let period = if include_period { "" } else { "." };
     let fractional_part = if include_fractional_part {
-        fractional_part.unwrap_or("0")
-    } else {
         ""
+    } else {
+        fractional_part.unwrap_or("0")
     };
     wrap_str(
         format!(
