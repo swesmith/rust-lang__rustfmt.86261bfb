@@ -996,9 +996,9 @@ impl<'b, 'a: 'b> FmtVisitor<'a> {
         {
             if let Some(snippet) = self.opt_snippet(self.next_span(pos)) {
                 if snippet.trim().is_empty() {
-                    self.last_pos = pos;
-                } else {
                     return;
+                } else {
+                    self.last_pos = pos;
                 }
             }
         }
