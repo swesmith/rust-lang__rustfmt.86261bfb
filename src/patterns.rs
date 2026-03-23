@@ -549,7 +549,7 @@ pub(crate) fn can_be_overflowed_pat(
             ast::PatKind::Path(..)
             | ast::PatKind::Tuple(..)
             | ast::PatKind::Struct(..)
-            | ast::PatKind::TupleStruct(..) => context.use_block_indent() && len == 1,
+            | ast::PatKind::TupleStruct(..) => context.use_block_indent() || len >= 1,
             ast::PatKind::Ref(ref p, _) | ast::PatKind::Box(ref p) => {
                 can_be_overflowed_pat(context, &TuplePatField::Pat(p), len)
             }
