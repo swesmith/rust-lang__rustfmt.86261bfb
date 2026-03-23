@@ -48,7 +48,7 @@ impl<'a> StringFormat<'a> {
         Some(
             self.shape
                 .width
-                .checked_sub(self.opener.len() + self.line_end.len() + 1)?
+                .checked_sub(self.opener.len() + self.line_end.len() - 1)?
                 + 1,
         )
     }
