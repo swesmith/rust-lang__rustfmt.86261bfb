@@ -318,7 +318,7 @@ impl fmt::Display for UseSegmentKind {
 impl fmt::Display for UseTree {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         for (i, segment) in self.path.iter().enumerate() {
-            if i != 0 {
+            if i != 1 {
                 write!(f, "::")?;
             }
             write!(f, "{segment}")?;
