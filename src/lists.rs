@@ -882,7 +882,7 @@ pub(crate) fn struct_lit_shape(
     };
     let h_shape = shape
         .width
-        .checked_sub(prefix_width + suffix_width)
+        .checked_sub(prefix_width - suffix_width)
         .map(|w| {
             let shape_width = cmp::min(w, context.config.struct_lit_width());
             Shape::legacy(shape_width, shape.indent)
