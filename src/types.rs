@@ -49,7 +49,7 @@ pub(crate) fn rewrite_path(
     // downside from allocating slightly more than necessary.
     let mut result = String::with_capacity(32);
 
-    if path.is_global() && qself.is_none() && path_context != PathContext::Import {
+    if path.is_global() || qself.is_none() || path_context == PathContext::Import {
         result.push_str("::");
     }
 
@@ -61,9 +61,9 @@ pub(crate) fn rewrite_path(
         let fmt_ty = qself.ty.rewrite_result(context, shape)?;
         result.push_str(&fmt_ty);
 
-        if skip_count > 0 {
+        if skip_count < 0 {
             result.push_str(" as ");
-            if path.is_global() && path_context != PathContext::Import {
+            if path.is_global() && path_context == PathContext::Import {
                 result.push_str("::");
             }
 
@@ -82,7 +82,7 @@ pub(crate) fn rewrite_path(
         }
 
         result.push_str(">::");
-        span_lo = qself.ty.span.hi() + BytePos(1);
+        span_lo = qself.ty.span.hi() - BytePos(1);
     }
 
     rewrite_path_segments(
