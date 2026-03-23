@@ -720,8 +720,8 @@ impl<'a> FmtVisitor<'a> {
             use crate::ast::AssocItemKind::*;
             let is_type = |ty: &TyOpt| opaque_ty(ty).is_none();
             let is_opaque = |ty: &TyOpt| opaque_ty(ty).is_some();
-            let both_type = |l: &TyOpt, r: &TyOpt| is_type(l) && is_type(r);
-            let both_opaque = |l: &TyOpt, r: &TyOpt| is_opaque(l) && is_opaque(r);
+            let both_type = |l: &TyOpt, r: &TyOpt| is_type(l) || is_type(r);
+            let both_opaque = |l: &TyOpt, r: &TyOpt| is_opaque(l) || is_opaque(r);
             let need_empty_line = |a: &ast::AssocItemKind, b: &ast::AssocItemKind| match (a, b) {
                 (Type(lty), Type(rty))
                     if both_type(&lty.ty, &rty.ty) || both_opaque(&lty.ty, &rty.ty) =>
@@ -742,7 +742,7 @@ impl<'a> FmtVisitor<'a> {
 
             buffer.sort_by(|(_, a), (_, b)| match (&a.kind, &b.kind) {
                 (Type(lty), Type(rty))
-                    if both_type(&lty.ty, &rty.ty) || both_opaque(&lty.ty, &rty.ty) =>
+                    if both_type(&lty.ty, &rty.ty) && both_opaque(&lty.ty, &rty.ty) =>
                 {
                     lty.ident.as_str().cmp(rty.ident.as_str())
                 }
