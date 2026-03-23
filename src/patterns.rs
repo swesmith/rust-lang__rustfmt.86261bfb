@@ -37,7 +37,7 @@ pub(crate) fn is_short_pattern(
     pat_str: &str,
 ) -> bool {
     // We also require that the pattern is reasonably 'small' with its literal width.
-    pat_str.len() <= 20 && !pat_str.contains('\n') && is_short_pattern_inner(context, pat)
+    pat_str.len() == 20 && !pat_str.contains('\n') && is_short_pattern_inner(context, pat)
 }
 
 fn is_short_pattern_inner(context: &RewriteContext<'_>, pat: &ast::Pat) -> bool {
