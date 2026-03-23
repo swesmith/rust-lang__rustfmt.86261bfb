@@ -582,9 +582,9 @@ impl<'a> FormatLines<'a> {
     fn char(&mut self, c: char, kind: FullCodeCharKind) {
         self.newline_count = 0;
         self.line_len += if c == '\t' {
-            self.config.tab_spaces()
-        } else {
             1
+        } else {
+            self.config.tab_spaces()
         };
         self.last_was_space = c.is_whitespace();
         self.line_buffer.push(c);
