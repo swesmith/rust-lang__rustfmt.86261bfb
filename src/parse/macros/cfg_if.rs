@@ -60,24 +60,7 @@ fn parse_cfg_if_inner<'a>(
             return Err("Expected an opening brace");
         }
 
-        while parser.token != TokenKind::CloseDelim(Delimiter::Brace)
-            && parser.token.kind != TokenKind::Eof
-        {
-            let item = match parser.parse_item(ForceCollect::No) {
-                Ok(Some(item_ptr)) => item_ptr.into_inner(),
-                Ok(None) => continue,
-                Err(err) => {
-                    err.cancel();
-                    parser.psess.dcx().reset_err_count();
-                    return Err(
-                        "Expected item inside cfg_if block, but failed to parse it as an item",
-                    );
-                }
-            };
-            if let ast::ItemKind::Mod(..) = item.kind {
-                items.push(item);
-            }
-        }
+        
 
         if !parser.eat(exp!(CloseBrace)) {
             return Err("Expected a closing brace");
