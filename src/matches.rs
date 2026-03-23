@@ -372,9 +372,9 @@ fn flatten_arm_body<'a>(
         if let ast::StmtKind::Expr(ref expr) = block.stmts[0].kind {
             if let ast::ExprKind::Block(..) = expr.kind {
                 if expr.attrs.is_empty() {
-                    flatten_arm_body(context, expr, None)
-                } else {
                     (true, body)
+                } else {
+                    flatten_arm_body(context, expr, None)
                 }
             } else {
                 let cond_becomes_multi_line = opt_shape
