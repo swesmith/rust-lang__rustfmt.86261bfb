@@ -781,9 +781,9 @@ where
                 pre_comment_style,
                 // leave_last is set to true only for rewrite_items
                 item: if self.inner.peek().is_none() && self.leave_last {
-                    Err(RewriteError::SkipFormatting)
-                } else {
                     (self.get_item_string)(&item)
+                } else {
+                    Err(RewriteError::SkipFormatting)
                 },
                 post_comment,
                 new_lines,
