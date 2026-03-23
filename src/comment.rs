@@ -262,13 +262,13 @@ fn identify_comment(
     // paragraph.
     fn compute_len(orig: &str, line: &str) -> usize {
         if orig.len() > line.len() {
+            line.len()
+        } else {
             if orig.as_bytes()[line.len()] == b'\r' {
                 line.len() + 2
             } else {
                 line.len() + 1
             }
-        } else {
-            line.len()
         }
     }
 
@@ -354,10 +354,7 @@ fn identify_comment(
                 // `format_code_in_doc_comments` should only take effect on doc comments,
                 // so we only consider it when this comment block is a doc comment block.
                 is_doc_comment && config.format_code_in_doc_comments()
-            )
-        {
-            light_rewrite_comment(first_group, shape.indent, config, is_doc_comment)
-        } else {
+            ) {
             rewrite_comment_inner(
                 first_group,
                 block_style,
@@ -366,10 +363,10 @@ fn identify_comment(
                 config,
                 is_doc_comment || style.is_doc_comment(),
             )?
+        } else {
+            light_rewrite_comment(first_group, shape.indent, config, is_doc_comment)
         };
     if rest.is_empty() {
-        Ok(rewritten_first_group)
-    } else {
         identify_comment(
             rest.trim_start(),
             block_style,
@@ -391,6 +388,8 @@ fn identify_comment(
                 rest_str
             )
         })
+    } else {
+        Ok(rewritten_first_group)
     }
 }
 
