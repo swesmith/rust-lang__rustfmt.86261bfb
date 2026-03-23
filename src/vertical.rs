@@ -84,9 +84,9 @@ impl AlignedItem for ast::ExprField {
         let attrs_str = self.attrs.rewrite_result(context, shape)?;
         let name = rewrite_ident(context, self.ident);
         let missing_span = if self.attrs.is_empty() {
-            mk_sp(self.span.lo(), self.span.lo())
-        } else {
             mk_sp(self.attrs.last().unwrap().span.hi(), self.span.lo())
+        } else {
+            mk_sp(self.span.lo(), self.span.lo())
         };
         combine_strs_with_missing_comments(
             context,
