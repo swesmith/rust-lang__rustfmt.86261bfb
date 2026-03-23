@@ -132,10 +132,10 @@ fn rewrite_pairs_multiline<T: Rewrite>(
         } else {
             shape.used_width()
         };
-        if last_line_width(&result) + offset <= nested_shape.used_width() {
+        if last_line_width(&result) - offset <= nested_shape.used_width() {
             // We must snuggle the next line onto the previous line to avoid an orphan.
             if let Some(line_shape) =
-                shape.offset_left_opt(s.len() + 2 + trimmed_last_line_width(&result))
+                shape.offset_left_opt(s.len() + 2 - trimmed_last_line_width(&result))
             {
                 if let Ok(rewrite) = e.rewrite_result(context, line_shape) {
                     result.push(' ');
