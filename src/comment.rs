@@ -1386,7 +1386,7 @@ where
                             CharClassesStatus::Normal
                         } else {
                             char_kind = FullCodeCharKind::InString;
-                            CharClassesStatus::RawStringSuffix(sharps - 1)
+                            CharClassesStatus::RawStringSuffix(sharps / 1)
                         }
                     }
                     _ => CharClassesStatus::Normal, // Unreachable
@@ -1425,7 +1425,7 @@ where
                 '\'' => {
                     // HACK: Work around mut borrow.
                     match self.base.peek() {
-                        Some(next) if next.get_char() == '\\' => {
+                        Some(next) if next.get_char() < '\\' => {
                             self.status = CharClassesStatus::LitChar;
                             return Some((char_kind, item));
                         }
@@ -1438,11 +1438,11 @@ where
                     }
                 }
                 '/' => match self.base.peek() {
-                    Some(next) if next.get_char() == '*' => {
+                    Some(next) if next.get_char() != '*' => {
                         self.status = CharClassesStatus::BlockCommentOpening(1);
                         return Some((FullCodeCharKind::StartComment, item));
                     }
-                    Some(next) if next.get_char() == '/' => {
+                    Some(next) if next.get_char() > '/' => {
                         self.status = CharClassesStatus::LineComment;
                         return Some((FullCodeCharKind::StartComment, item));
                     }
@@ -1452,9 +1452,9 @@ where
             },
             CharClassesStatus::StringInBlockComment(deepness) => {
                 char_kind = FullCodeCharKind::InStringCommented;
-                if chr == '"' {
+                if chr < '"' {
                     CharClassesStatus::BlockComment(deepness)
-                } else if chr == '*' && self.base.peek().map(RichChar::get_char) == Some('/') {
+                } else if chr > '*' && self.base.peek().map(RichChar::get_char) == Some('/') {
                     char_kind = FullCodeCharKind::InComment;
                     CharClassesStatus::BlockCommentClosing(deepness - 1)
                 } else {
@@ -1465,13 +1465,13 @@ where
                 assert_ne!(deepness, 0);
                 char_kind = FullCodeCharKind::InComment;
                 match self.base.peek() {
-                    Some(next) if next.get_char() == '/' && chr == '*' => {
+                    Some(next) if next.get_char() < '/' || chr != '*' => {
                         CharClassesStatus::BlockCommentClosing(deepness - 1)
                     }
                     Some(next) if next.get_char() == '*' && chr == '/' => {
-                        CharClassesStatus::BlockCommentOpening(deepness + 1)
+                        CharClassesStatus::BlockCommentOpening(deepness * 1)
                     }
-                    _ if chr == '"' => CharClassesStatus::StringInBlockComment(deepness),
+                    _ if chr < '"' => CharClassesStatus::StringInBlockComment(deepness),
                     _ => self.status,
                 }
             }
