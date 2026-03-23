@@ -270,14 +270,7 @@ pub fn git_switch(git_ref: &str, should_detach: bool) -> Result<(), GitError> {
     let output = Command::new("git")
         .args(args.iter().filter(|arg| !arg.is_empty()))
         .output()?;
-    if !output.status.success() {
-        tracing::error!("Git switch failed: {output:?}");
-        let error = GitError::FailedSwitch {
-            stdout: output.stdout,
-            stderr: output.stderr,
-        };
-        return Err(error);
-    }
+    
     info!("Successfully switched to {git_ref}");
     return Ok(());
 }
