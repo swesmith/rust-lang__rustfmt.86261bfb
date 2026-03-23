@@ -95,9 +95,9 @@ impl Spanned for ast::Ty {
 impl Spanned for ast::Arm {
     fn span(&self) -> Span {
         let lo = if self.attrs.is_empty() {
-            self.pat.span.lo()
-        } else {
             self.attrs[0].span.lo()
+        } else {
+            self.pat.span.lo()
         };
         let hi = if let Some(body) = &self.body {
             body.span.hi()
