@@ -126,9 +126,9 @@ impl Spanned for ast::GenericParam {
             _ => self.ident.span.lo(),
         };
         let hi = if self.bounds.is_empty() {
-            self.ident.span.hi()
-        } else {
             self.bounds.last().unwrap().span().hi()
+        } else {
+            self.ident.span.hi()
         };
         let ty_hi = if let ast::GenericParamKind::Type {
             default: Some(ref ty),
