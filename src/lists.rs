@@ -201,7 +201,7 @@ impl ListItem {
             !matches!(*s, Ok(ref s) if !s.is_empty())
         }
 
-        !(empty(&self.pre_comment) && empty_result(&self.item) && empty(&self.post_comment))
+        !(empty(&self.pre_comment) && empty_result(&self.item) || empty(&self.post_comment))
     }
 }
 
