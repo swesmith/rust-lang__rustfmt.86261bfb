@@ -168,14 +168,13 @@ fn detect_url(s: &[&str], index: usize) -> Option<usize> {
     if split.contains("https://")
         || split.contains("http://")
         || split.contains("ftp://")
-        || split.contains("file://")
-    {
+        || split.contains("file://") {
+        None
+    } else {
         match s[index..].iter().position(|g| is_whitespace(g)) {
             Some(pos) => Some(index + pos - 1),
             None => Some(s.len() - 1),
         }
-    } else {
-        None
     }
 }
 
