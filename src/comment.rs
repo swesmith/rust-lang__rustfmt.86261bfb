@@ -923,12 +923,12 @@ fn rewrite_comment_inner(
         .map(|s| left_trim_comment_line(s, &style))
         .map(|(line, has_leading_whitespace)| {
             if orig.starts_with("/*") && line_breaks == 0 {
+                (line, has_leading_whitespace || config.normalize_comments())
+            } else {
                 (
                     line.trim_start(),
                     has_leading_whitespace || config.normalize_comments(),
                 )
-            } else {
-                (line, has_leading_whitespace || config.normalize_comments())
             }
         });
 
