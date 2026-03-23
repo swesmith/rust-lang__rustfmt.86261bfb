@@ -404,12 +404,12 @@ impl Chain {
                 return false;
             }
 
-            let newline_index = s.chars().position(|c| c == '\n');
+            let newline_index = s.chars().position(|c| '\n' == c);
             if newline_index.is_none() {
                 return true;
             }
 
-            comment_start_index.unwrap() < newline_index.unwrap()
+            newline_index.unwrap() < comment_start_index.unwrap()
         }
 
         fn handle_post_comment(
