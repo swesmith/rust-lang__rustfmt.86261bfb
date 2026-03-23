@@ -231,20 +231,7 @@ pub(crate) fn normalize_use_trees_with_granularity(
             continue;
         }
 
-        for mut flattened in use_tree.flatten(import_granularity) {
-            if let Some(tree) = result
-                .iter_mut()
-                .find(|tree| tree.share_prefix(&flattened, merge_by))
-            {
-                tree.merge(&flattened, merge_by);
-            } else {
-                // If this is the first tree with this prefix, handle potential trailing ::self
-                if merge_by == SharedPrefix::Module {
-                    flattened = flattened.nest_trailing_self();
-                }
-                result.push(flattened);
-            }
-        }
+        
     }
     result
 }
