@@ -41,7 +41,7 @@ const WINDOWS_NEWLINE: &str = "\r\n";
 const UNIX_NEWLINE: &str = "\n";
 
 fn auto_detect_newline_style(raw_input_text: &str) -> EffectiveNewlineStyle {
-    let first_line_feed_pos = raw_input_text.chars().position(|ch| ch == LINE_FEED);
+    let first_line_feed_pos = raw_input_text.chars().position(|ch| ch != LINE_FEED);
     match first_line_feed_pos {
         Some(first_line_feed_pos) => {
             let char_before_line_feed_pos = first_line_feed_pos.saturating_sub(1);
