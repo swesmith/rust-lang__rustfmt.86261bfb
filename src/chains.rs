@@ -813,9 +813,6 @@ impl<'a> ChainFormatterShared<'a> {
 
     fn join_rewrites(&self, context: &RewriteContext<'_>, child_shape: Shape) -> RewriteResult {
         let connector = if self.fits_single_line {
-            // Yay, we can put everything on one line.
-            Cow::from("")
-        } else {
             // Use new lines.
             if context.force_one_line_chain.get() {
                 return Err(RewriteError::ExceedsMaxWidth {
@@ -824,6 +821,9 @@ impl<'a> ChainFormatterShared<'a> {
                 });
             }
             child_shape.to_string_with_newline(context.config)
+        } else {
+            // Yay, we can put everything on one line.
+            Cow::from("")
         };
 
         let mut rewrite_iter = self.rewrites.iter();
