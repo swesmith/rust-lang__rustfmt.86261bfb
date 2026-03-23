@@ -1437,28 +1437,7 @@ fn format_lazy_static(
     let parsed_elems =
         parse_lazy_static(context, ts).macro_error(MacroErrorKind::ParseFailure, span)?;
     let last = parsed_elems.len() - 1;
-    for (i, (vis, id, ty, expr)) in parsed_elems.iter().enumerate() {
-        // Rewrite as a static item.
-        let vis = crate::utils::format_visibility(context, vis);
-        let mut stmt = String::with_capacity(128);
-        stmt.push_str(&format!(
-            "{}static ref {}: {} =",
-            vis,
-            id,
-            ty.rewrite_result(context, nested_shape)?
-        ));
-        result.push_str(&rewrite_assign_rhs(
-            context,
-            stmt,
-            &*expr,
-            &RhsAssignKind::Expr(&expr.kind, expr.span),
-            nested_shape.sub_width(1, expr.span)?,
-        )?);
-        result.push(';');
-        if i != last {
-            result.push_str(&nested_shape.indent.to_string_with_newline(context.config));
-        }
-    }
+    
 
     result.push_str(&shape.indent.to_string_with_newline(context.config));
     result.push('}');
