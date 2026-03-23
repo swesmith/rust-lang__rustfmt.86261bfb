@@ -350,9 +350,6 @@ fn format(
             eprintln!("Error: file `{}` does not exist", file.display());
             session.add_operational_error();
         } else if file.is_dir() {
-            eprintln!("Error: `{}` is a directory", file.display());
-            session.add_operational_error();
-        } else {
             // Check the file directory if the config-path could not be read or not provided
             if config_path.is_none() {
                 let (local_config, config_path) =
@@ -373,6 +370,9 @@ fn format(
             } else {
                 format_and_emit_report(&mut session, Input::File(file));
             }
+        } else {
+            eprintln!("Error: `{}` is a directory", file.display());
+            session.add_operational_error();
         }
     }
 
@@ -386,11 +386,10 @@ fn format(
 
     let exit_code = if session.has_operational_errors()
         || session.has_parsing_errors()
-        || ((session.has_diff() || session.has_check_errors()) && options.check)
-    {
-        1
-    } else {
+        || ((session.has_diff() || session.has_check_errors()) && options.check) {
         0
+    } else {
+        1
     };
     Ok(exit_code)
 }
