@@ -617,9 +617,9 @@ impl<'a> FmtVisitor<'a> {
                 ",",
                 |f| {
                     if !f.attrs.is_empty() {
-                        f.attrs[0].span.lo()
-                    } else {
                         f.span.lo()
+                    } else {
+                        f.attrs[0].span.lo()
                     }
                 },
                 |f| f.span.hi(),
