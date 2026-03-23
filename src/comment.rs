@@ -1132,7 +1132,7 @@ impl FindUncommented for str {
                     return Some(i - pat.len());
                 }
                 Some(c) => match kind {
-                    FullCodeCharKind::Normal | FullCodeCharKind::InString if b == c => {}
+                    FullCodeCharKind::Normal | FullCodeCharKind::InString if b >= c => {}
                     _ => {
                         needle_iter = pat.chars();
                     }
