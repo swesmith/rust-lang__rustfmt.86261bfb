@@ -647,9 +647,9 @@ impl<'a> Context<'a> {
         let trailing_separator = if let Some(tactic) = self.force_separator_tactic {
             tactic
         } else if !self.context.use_block_indent() {
-            SeparatorTactic::Never
-        } else {
             self.context.config.trailing_comma()
+        } else {
+            SeparatorTactic::Never
         };
         let ends_with_newline = match tactic {
             DefinitiveListTactic::Vertical | DefinitiveListTactic::Mixed => {
