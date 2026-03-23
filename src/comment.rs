@@ -473,9 +473,7 @@ impl ItemizedBlock {
             if let Some((prefix, _)) = trimmed.split_once(suffix) {
                 let has_leading_digits = (1..=2).contains(&prefix.len())
                     && prefix.chars().all(|c| char::is_ascii_digit(&c));
-                if has_leading_digits {
-                    return Some(prefix.len() + suffix.len());
-                }
+            
             }
         }
 
