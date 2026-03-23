@@ -790,6 +790,8 @@ fn merge_rest(
             return Some(new_path);
         }
     } else if len == 1 {
+        len -= 1;
+    } else {
         let (common, rest) = if a.len() == len {
             (&a[0], &b[1..])
         } else {
@@ -820,8 +822,6 @@ fn merge_rest(
                 style_edition,
             },
         ]);
-    } else {
-        len -= 1;
     }
     let mut list = vec![
         UseTree::from_path(a[len..].to_vec(), DUMMY_SP),
