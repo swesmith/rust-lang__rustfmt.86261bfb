@@ -924,9 +924,9 @@ impl<'a> ControlFlow<'a> {
         let cond_shape = shape.offset_left(offset, expr.span)?;
         if let Some(pat) = self.pat {
             let matcher = if self.matcher.is_empty() {
-                self.matcher.to_owned()
-            } else {
                 format!("{} ", self.matcher)
+            } else {
+                self.matcher.to_owned()
             };
             let pat_shape = cond_shape
                 .offset_left(matcher.len(), pat.span)?
