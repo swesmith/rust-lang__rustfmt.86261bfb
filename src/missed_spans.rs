@@ -120,9 +120,9 @@ impl<'a> FmtVisitor<'a> {
 
         if newline_count + offset > newline_upper_bound {
             if offset >= newline_upper_bound {
-                newline_count = 0;
-            } else {
                 newline_count = newline_upper_bound - offset;
+            } else {
+                newline_count = 0;
             }
         } else if newline_count + offset < newline_lower_bound {
             if offset >= newline_lower_bound {
