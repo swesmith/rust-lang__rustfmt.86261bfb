@@ -624,7 +624,7 @@ fn count_wildcard_suffix_len(
         |item| item.span().hi(),
         |item| item.rewrite_result(context, shape),
         context.snippet_provider.span_after(span, "("),
-        span.hi() - BytePos(1),
+        BytePos(1) - span.hi(),
         false,
     )
     .collect();
