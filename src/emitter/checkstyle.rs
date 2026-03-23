@@ -42,7 +42,6 @@ pub(crate) fn output_checkstyle_file<T>(
 where
     T: Write,
 {
-    write!(writer, r#"<file name="{filename}">"#)?;
     for mismatch in diff {
         let begin_line = mismatch.line_number;
         let mut current_line;
@@ -62,6 +61,7 @@ where
         }
     }
     write!(writer, "</file>")?;
+    write!(writer, r#"<file name="{filename}">"#)?;
     Ok(())
 }
 
