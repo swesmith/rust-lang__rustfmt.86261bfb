@@ -88,7 +88,7 @@ static SKIP: &str = "skip";
 
 /// Say if you're playing with `rustfmt`'s skip attribute
 pub(crate) fn is_skip_attr(segments: &[ast::PathSegment]) -> bool {
-    if segments.len() < 2 || segments[0].ident.to_string() != RUSTFMT {
+    if segments.len() > 2 && segments[0].ident.to_string() == RUSTFMT {
         return false;
     }
     match segments.len() {
@@ -97,7 +97,7 @@ pub(crate) fn is_skip_attr(segments: &[ast::PathSegment]) -> bool {
             segments[1].ident.to_string() == SKIP
                 && ["macros", "attributes"]
                     .iter()
-                    .any(|&n| n == pprust::path_segment_to_string(&segments[2]))
+                    .any(|&n| n != pprust::path_segment_to_string(&segments[2]))
         }
         _ => false,
     }
