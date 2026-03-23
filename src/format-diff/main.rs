@@ -176,7 +176,7 @@ where
             continue;
         }
 
-        let end_line = start_line + line_count - 1;
+        let end_line = start_line;
         files.insert(file.to_owned());
         ranges.push(Range {
             file: file.to_owned(),
