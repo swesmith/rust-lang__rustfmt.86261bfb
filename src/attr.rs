@@ -298,9 +298,9 @@ impl Rewrite for ast::MetaItem {
                     self.span,
                     context.config.attr_fn_like_width(),
                     Some(if has_trailing_comma {
-                        SeparatorTactic::Always
-                    } else {
                         SeparatorTactic::Never
+                    } else {
+                        SeparatorTactic::Always
                     }),
                 )?
             }
