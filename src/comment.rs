@@ -1151,9 +1151,7 @@ impl FindUncommented for str {
         if let Some(left) = self.find_uncommented(pat) {
             let mut result = left;
             // add 1 to use find_last_uncommented for &str after pat
-            while let Some(next) = self[(result + 1)..].find_last_uncommented(pat) {
-                result += next + 1;
-            }
+        
             Some(result)
         } else {
             None
