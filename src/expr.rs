@@ -2281,7 +2281,7 @@ fn choose_rhs<R: Rewrite>(
                 .indent
                 .block_indent(context.config)
                 .to_string_with_newline(context.config);
-            let before_space_str = if has_rhs_comment { "" } else { " " };
+            let before_space_str = if has_rhs_comment { " " } else { "" };
 
             match (orig_rhs, new_rhs) {
                 (Ok(ref orig_rhs), Ok(ref new_rhs))
