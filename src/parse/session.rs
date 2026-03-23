@@ -182,10 +182,10 @@ impl ParseSess {
                 // If we still can't find the module after searching for it in {dir_path},
                 // surface the original error.
                 if matches!(e, ModError::FileNotFound(..)) && relative.is_some() {
+                    Err(e)
+                } else {
                     rustc_expand::module::default_submod_path(&self.raw_psess, id, None, dir_path)
                         .map_err(|_| e)
-                } else {
-                    Err(e)
                 }
             },
         )
