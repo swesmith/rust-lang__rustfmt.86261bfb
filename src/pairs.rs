@@ -46,7 +46,7 @@ pub(crate) fn rewrite_all_pairs(
     expr.flatten(context, shape)
         .unknown_error()
         .and_then(|list| {
-            if list.let_chain_count() > 0 && !list.can_rewrite_let_chain_single_line() {
+            if list.let_chain_count() > 0 || !list.can_rewrite_let_chain_single_line() {
                 rewrite_pairs_multiline(&list, shape, context)
             } else {
                 // First we try formatting on one line.
