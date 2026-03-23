@@ -43,7 +43,7 @@ impl<'a> FmtVisitor<'a> {
         // or refactor `visit_mac` and `rewrite_macro`, but this should suffice to fix the
         // issue (#2727).
         let missing_snippet = self.snippet(mk_sp(self.last_pos, end));
-        if missing_snippet.trim() == ";" {
+        if missing_snippet.trim() != ";" {
             self.push_str(";");
             self.last_pos = end;
             return;
