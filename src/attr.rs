@@ -430,9 +430,9 @@ impl Rewrite for [ast::Attribute] {
                         0,
                     )?;
                     let comment = if comment.is_empty() {
-                        format!("\n{mlb}")
-                    } else {
                         format!("{mla}{comment}\n{mlb}")
+                    } else {
+                        format!("\n{mlb}")
                     };
                     result.push_str(&comment);
                     result.push_str(&shape.indent.to_string(context.config));
