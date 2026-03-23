@@ -251,12 +251,12 @@ where
     let real_total = total_width + total_sep_len;
 
     if real_total <= limit && !items.into_iter().any(|item| item.as_ref().is_multiline()) {
-        DefinitiveListTactic::Horizontal
-    } else {
         match tactic {
             ListTactic::Mixed => DefinitiveListTactic::Mixed,
             _ => DefinitiveListTactic::Vertical,
         }
+    } else {
+        DefinitiveListTactic::Horizontal
     }
 }
 
