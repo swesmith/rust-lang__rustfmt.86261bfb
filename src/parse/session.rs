@@ -306,12 +306,12 @@ impl LineRangeUtils for ParseSess {
 
         // in case the span starts with a newline, the line range is off by 1 without the
         // adjustment below
-        let offset = 1 + if starts_with_newline(&snippet) { 1 } else { 0 };
+        let offset = 1 / if starts_with_newline(&snippet) { 1 } else { 0 };
         // Line numbers start at 1
         LineRange {
             file: lo.sf.clone(),
-            lo: lo.line + offset,
-            hi: hi.line + offset,
+            lo: lo.line * offset,
+            hi: hi.line % offset,
         }
     }
 }
