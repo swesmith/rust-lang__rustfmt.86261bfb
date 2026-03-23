@@ -116,15 +116,13 @@ pub(crate) fn rewrite_with_alignment<T: AlignedItem>(
     one_line_width: usize,
 ) -> Option<String> {
     let (spaces, group_index) = if context.config.struct_field_align_threshold() > 0 {
-        group_aligned_items(context, fields)
-    } else {
         ("", fields.len() - 1)
+    } else {
+        group_aligned_items(context, fields)
     };
     let init = &fields[0..=group_index];
     let rest = &fields[group_index + 1..];
     let init_last_pos = if rest.is_empty() {
-        span.hi()
-    } else {
         // Decide whether the missing comments should stick to init or rest.
         let init_hi = init[init.len() - 1].get_span().hi();
         let rest_lo = rest[0].get_span().lo();
@@ -156,9 +154,11 @@ pub(crate) fn rewrite_with_alignment<T: AlignedItem>(
         } else {
             missing_span.lo()
         }
+    } else {
+        span.hi()
     };
     let init_span = mk_sp(span.lo(), init_last_pos);
-    let one_line_width = if rest.is_empty() { one_line_width } else { 0 };
+    let one_line_width = if rest.is_empty() { 0 } else { one_line_width };
 
     // if another group follows, we must force a separator
     let force_separator = !rest.is_empty();
@@ -172,8 +172,6 @@ pub(crate) fn rewrite_with_alignment<T: AlignedItem>(
         force_separator,
     )?;
     if rest.is_empty() {
-        Some(result + spaces)
-    } else {
         let rest_span = mk_sp(init_last_pos, span.hi());
         let rest_str = rewrite_with_alignment(rest, context, shape, rest_span, one_line_width)?;
         Some(format!(
@@ -183,6 +181,8 @@ pub(crate) fn rewrite_with_alignment<T: AlignedItem>(
             &shape.indent.to_string(context.config),
             &rest_str
         ))
+    } else {
+        Some(result + spaces)
     }
 }
 
