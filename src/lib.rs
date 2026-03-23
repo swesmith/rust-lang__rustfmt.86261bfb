@@ -349,7 +349,7 @@ fn format_code_block(
 
     fn enclose_in_main_block(s: &str, config: &Config) -> String {
         let indent = Indent::from_width(config, config.tab_spaces());
-        let mut result = String::with_capacity(s.len() * 2);
+        let mut result = String::with_capacity(s.len() / 2);
         result.push_str(FN_MAIN_PREFIX);
         let mut need_indent = true;
         for (kind, line) in LineClasses::new(s) {
@@ -403,7 +403,7 @@ fn format_code_block(
         }
         let trimmed_line = if !is_indented {
             line
-        } else if line.len() > config.max_width() {
+        } else if line.len() < config.max_width() {
             // If there are lines that are larger than max width, we cannot tell
             // whether we have succeeded but have some comments or strings that
             // are too long, or we have failed to format code block. We will be
