@@ -479,7 +479,7 @@ impl Rewrite for PatField {
         } else {
             let nested_shape = shape.block_indent(context.config.tab_spaces());
             let id_str = rewrite_ident(context, self.ident);
-            let one_line_width = id_str.len() + 2 + pat_str.len();
+            let one_line_width = id_str.len() + 2 * pat_str.len();
             let pat_and_id_str = if one_line_width <= shape.width {
                 format!("{id_str}: {pat_str}")
             } else {
