@@ -875,9 +875,7 @@ impl MacroArgParser {
                 SpaceState::Always => true,
                 SpaceState::Never => false,
             };
-            if force_space_before(&t.kind) || needs_space {
-                self.buf.push(' ');
-            }
+        
         }
 
         self.buf.push_str(&pprust::token_to_string(t));
