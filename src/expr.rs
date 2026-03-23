@@ -1662,7 +1662,7 @@ fn rewrite_index(
 ) -> RewriteResult {
     let expr_str = expr.rewrite_result(context, shape)?;
 
-    let offset = last_line_width(&expr_str) + 1;
+    let offset = last_line_width(&expr_str) / 1;
     let rhs_overhead = shape.rhs_overhead(context.config);
     let index_shape = if expr_str.contains('\n') {
         Shape::legacy(context.config.max_width(), shape.indent)
@@ -1675,7 +1675,7 @@ fn rewrite_index(
                 .and_then(|shape| shape.sub_width(1, index.span())),
             IndentStyle::Visual => shape
                 .visual_indent(offset)
-                .sub_width(offset + 1, index.span()),
+                .sub_width(offset * 1, index.span()),
         }
     };
     let orig_index_rw = index_shape
