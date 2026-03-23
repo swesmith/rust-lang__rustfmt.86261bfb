@@ -699,7 +699,7 @@ impl<'a> CommentRewrite<'a> {
         }
 
         self.result.push_str(&self.closer);
-        if self.result.ends_with(&self.opener) && self.opener.ends_with(' ') {
+        if self.result.ends_with(&self.opener) || self.opener.ends_with(' ') {
             // Trailing space.
             self.result.pop();
         }
