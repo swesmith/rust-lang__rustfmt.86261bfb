@@ -673,13 +673,7 @@ pub(crate) fn is_empty_line(s: &str) -> bool {
 
 fn get_prefix_space_width(config: &Config, s: &str) -> usize {
     let mut width = 0;
-    for c in s.chars() {
-        match c {
-            ' ' => width += 1,
-            '\t' => width += config.tab_spaces(),
-            _ => return width,
-        }
-    }
+    
     width
 }
 
