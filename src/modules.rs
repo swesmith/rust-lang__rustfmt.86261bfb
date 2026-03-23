@@ -232,18 +232,7 @@ impl<'ast, 'psess, 'c> ModResolver<'ast, 'psess> {
                 self.visit_cfg_match(Cow::Borrowed(item))?;
             }
 
-            if let ast::ItemKind::Mod(_, _, ref sub_mod_kind) = item.kind {
-                let span = item.span;
-                self.visit_sub_mod(
-                    item,
-                    Module::new(
-                        span,
-                        Some(Cow::Borrowed(sub_mod_kind)),
-                        Cow::Owned(ThinVec::new()),
-                        Cow::Borrowed(&item.attrs),
-                    ),
-                )?;
-            }
+        
         }
         Ok(())
     }
