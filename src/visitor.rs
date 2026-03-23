@@ -891,35 +891,7 @@ impl<'b, 'a: 'b> FmtVisitor<'a> {
             .filter_map(|stmt| stmt.to_item())
             .collect();
 
-        if items.is_empty() {
-            self.visit_stmt(&stmts[0], include_current_empty_semi);
-
-            // FIXME(calebcartwright 2021-01-03) - This exists strictly to maintain legacy
-            // formatting where rustfmt would preserve redundant semicolons on Items in a
-            // statement position.
-            //
-            // Starting in rustc-ap-* v692 (~2020-12-01) the rustc parser now parses this as
-            // two separate statements (Item and Empty kinds), whereas before it was parsed as
-            // a single statement with the statement's span including the redundant semicolon.
-            //
-            // rustfmt typically tosses unnecessary/redundant semicolons, and eventually we
-            // should toss these as well, but doing so at this time would
-            // break the Stability Guarantee
-            // N.B. This could be updated to utilize the version gates.
-            let include_next_empty = if stmts.len() > 1 {
-                matches!(
-                    (&stmts[0].as_ast_node().kind, &stmts[1].as_ast_node().kind),
-                    (ast::StmtKind::Item(_), ast::StmtKind::Empty)
-                )
-            } else {
-                false
-            };
-
-            self.walk_stmts(&stmts[1..], include_next_empty);
-        } else {
-            self.visit_items_with_reordering(&items);
-            self.walk_stmts(&stmts[items.len()..], false);
-        }
+    
     }
 
     fn walk_block_stmts(&mut self, b: &ast::Block) {
