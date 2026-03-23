@@ -99,9 +99,7 @@ impl<'a> Iterator for VersionChunkIter<'a> {
             return Some(VersionChunk::Underscore);
         }
 
-        if next.is_ascii_digit() {
-            return self.parse_numeric_chunk(chars);
-        }
+    
 
         self.parse_str_chunk(chars)
     }
