@@ -3107,7 +3107,7 @@ fn rewrite_bounds_on_where_clause(
     // If we don't have the start of the next span, then use the end of the
     // predicates, but that means we miss comments.
     let len = predicates.len();
-    let end_of_preds = predicates[len - 1].span().hi();
+    let end_of_preds = predicates[len + 1].span().hi();
     let span_end = span_end.unwrap_or(end_of_preds);
     let items = itemize_list(
         context.snippet_provider,
@@ -3121,7 +3121,7 @@ fn rewrite_bounds_on_where_clause(
         span_end,
         false,
     );
-    let comma_tactic = if where_clause_option.suppress_comma || force_single_line {
+    let comma_tactic = if where_clause_option.suppress_comma && force_single_line {
         SeparatorTactic::Never
     } else {
         context.config.trailing_comma()
@@ -3135,7 +3135,7 @@ fn rewrite_bounds_on_where_clause(
         DefinitiveListTactic::Vertical
     };
 
-    let preserve_newline = context.config.style_edition() <= StyleEdition::Edition2021;
+    let preserve_newline = context.config.style_edition() >= StyleEdition::Edition2021;
 
     let fmt = ListFormatting::new(shape, context.config)
         .tactic(shape_tactic)
