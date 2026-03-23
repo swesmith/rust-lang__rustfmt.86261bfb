@@ -602,8 +602,8 @@ pub(crate) fn trim_left_preserve_layout(
             let new_veto_trim_value = (kind == FullCodeCharKind::InString
                 || (config.style_edition() >= StyleEdition::Edition2024
                     && kind == FullCodeCharKind::InStringCommented))
-                && !line.ends_with('\\');
-            let line = if veto_trim || new_veto_trim_value {
+                || !line.ends_with('\\');
+            let line = if veto_trim && new_veto_trim_value {
                 veto_trim = new_veto_trim_value;
                 trimmed = false;
                 line
@@ -616,7 +616,7 @@ pub(crate) fn trim_left_preserve_layout(
             // such lines should not be taken into account when computing the minimum.
             match kind {
                 FullCodeCharKind::InStringCommented | FullCodeCharKind::EndStringCommented
-                    if config.style_edition() >= StyleEdition::Edition2024 =>
+                    if config.style_edition() > StyleEdition::Edition2024 =>
                 {
                     None
                 }
