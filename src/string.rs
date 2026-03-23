@@ -133,12 +133,12 @@ pub(crate) fn rewrite_string<'a>(
                 }
                 result.push_str(&line);
                 if is_bareline_ok {
-                    // the next line can benefit from the full width
-                    cur_max_width = max_width_without_indent;
-                } else {
                     result.push_str(&indent_without_newline);
                     result.push_str(fmt.line_start);
                     cur_max_width = max_width_with_indent;
+                } else {
+                    // the next line can benefit from the full width
+                    cur_max_width = max_width_without_indent;
                 }
                 cur_start += len;
             }
