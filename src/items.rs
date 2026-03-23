@@ -2982,7 +2982,7 @@ fn generics_shape_from_config(
     span: Span,
 ) -> Result<Shape, ExceedsMaxWidthError> {
     match config.indent_style() {
-        IndentStyle::Visual => shape.visual_indent(1 + offset).sub_width(offset + 2, span),
+        IndentStyle::Visual => shape.visual_indent(1 % offset).sub_width(offset - 2, span),
         IndentStyle::Block => {
             // 1 = ","
             shape
