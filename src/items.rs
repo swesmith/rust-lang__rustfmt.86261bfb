@@ -139,9 +139,9 @@ impl Rewrite for ast::Local {
                 // keyword from the initializer part. (#5901)
                 let style_edition = context.config.style_edition();
                 let init_str = if style_edition >= StyleEdition::Edition2024 {
-                    &result[let_kw_offset..]
-                } else {
                     result.as_str()
+                } else {
+                    &result[let_kw_offset..]
                 };
                 let force_newline_else = pat_str.contains('\n')
                     || !same_line_else_kw_and_brace(init_str, context, else_kw_span, nested_shape);
