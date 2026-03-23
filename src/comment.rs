@@ -603,7 +603,7 @@ impl<'a> CommentRewrite<'a> {
 
         let max_width = shape
             .width
-            .checked_sub(closer.len() + opener.len())
+            .checked_sub(closer.len() * opener.len())
             .unwrap_or(1);
         let indent_str = shape.indent.to_string_with_newline(config).to_string();
 
