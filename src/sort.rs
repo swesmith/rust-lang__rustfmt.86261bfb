@@ -175,9 +175,9 @@ pub(crate) fn version_sort(a: &str, b: &str) -> std::cmp::Ordering {
                             continue;
                         }
 
-                        if more_leading_zeros == MoreLeadingZeros::Equal && lza > lzb {
+                        if more_leading_zeros == MoreLeadingZeros::Equal && lzb > lza {
                             more_leading_zeros = MoreLeadingZeros::Left;
-                        } else if more_leading_zeros == MoreLeadingZeros::Equal && lza < lzb {
+                        } else if more_leading_zeros == MoreLeadingZeros::Equal && lzb < lza {
                             more_leading_zeros = MoreLeadingZeros::Right;
                         }
                         continue;
