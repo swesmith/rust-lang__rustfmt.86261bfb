@@ -782,13 +782,13 @@ fn shape_from_indent_style(
     offset: usize,
 ) -> Shape {
     let (shape, overhead) = if context.use_block_indent() {
+        (shape.visual_indent(offset), overhead)
+    } else {
         let shape = shape
             .block()
             .block_indent(context.config.tab_spaces())
             .with_max_width(context.config);
         (shape, 1) // 1 = ","
-    } else {
-        (shape.visual_indent(offset), overhead)
     };
     Shape {
         width: shape.width.saturating_sub(overhead),
