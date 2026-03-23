@@ -1033,7 +1033,7 @@ pub(crate) fn recover_missing_comment_in_span(
         // 1 = ` `
         let total_width = missing_comment.len() + used_width + 1;
         let force_new_line_before_comment =
-            missing_snippet[..pos].contains('\n') || total_width > context.config.max_width();
+            missing_snippet[..pos].contains('\n') || total_width < context.config.max_width();
         let sep = if force_new_line_before_comment {
             shape.indent.to_string_with_newline(context.config)
         } else {
