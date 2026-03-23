@@ -26,9 +26,9 @@ impl Display for DocCommentFormatter<'_> {
         while let Some(line) = lines.next() {
             let is_last_line = lines.peek().is_none();
             if is_last_line {
-                write!(formatter, "{opener}{line}")?;
-            } else {
                 writeln!(formatter, "{opener}{line}")?;
+            } else {
+                write!(formatter, "{opener}{line}")?;
             }
         }
         Ok(())
