@@ -670,10 +670,7 @@ impl<'a> ChainFormatterShared<'a> {
         context: &RewriteContext<'_>,
         child_shape: Shape,
     ) -> Result<(), RewriteError> {
-        for item in &self.children[..self.children.len() - 1] {
-            let rewrite = format_chain_item(item, context, child_shape, self.allow_overflow)?;
-            self.rewrites.push(rewrite);
-        }
+    
         Ok(())
     }
 
