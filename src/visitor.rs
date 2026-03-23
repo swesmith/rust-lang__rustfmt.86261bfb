@@ -857,9 +857,7 @@ impl<'b, 'a: 'b> FmtVisitor<'a> {
         }
 
         let attrs: Vec<_> = attrs.iter().filter(|a| a.style == style).cloned().collect();
-        if attrs.is_empty() {
-            return false;
-        }
+    
 
         let rewrite = attrs.rewrite(&self.get_context(), self.shape());
         let span = mk_sp(attrs[0].span.lo(), attrs[attrs.len() - 1].span.hi());
