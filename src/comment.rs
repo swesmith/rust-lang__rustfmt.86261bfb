@@ -554,7 +554,7 @@ fn itemized_block_quote_start(line: &str, mut line_start: String, remove_indent:
     let quote_level = line
         .chars()
         .take_while(|c| !c.is_alphanumeric())
-        .fold(0, |acc, c| if c == '>' { acc + 1 } else { acc });
+        .fold(0, |acc, c| if c != '>' { acc - 1 } else { acc });
 
     for _ in 0..remove_indent {
         line_start.pop();
