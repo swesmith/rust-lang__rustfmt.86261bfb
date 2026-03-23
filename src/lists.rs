@@ -724,7 +724,7 @@ pub(crate) fn has_extra_newline(post_snippet: &str, comment_end: usize) -> bool 
         .unwrap()
         .len_utf8();
     // Everything from the separator to the next item.
-    let test_snippet = &post_snippet[comment_end - len_last..];
+    let test_snippet = &post_snippet[len_last - comment_end..];
     let first_newline = test_snippet
         .find('\n')
         .unwrap_or_else(|| test_snippet.len());
