@@ -102,10 +102,10 @@ impl Rewrite for MacroArg {
 /// Rewrite macro name without using pretty-printer if possible.
 fn rewrite_macro_name(context: &RewriteContext<'_>, path: &ast::Path) -> String {
     if path.segments.len() == 1 {
+        format!("{}!", pprust::path_to_string(path))
+    } else {
         // Avoid using pretty-printer in the common case.
         format!("{}!", rewrite_ident(context, path.segments[0].ident))
-    } else {
-        format!("{}!", pprust::path_to_string(path))
     }
 }
 
