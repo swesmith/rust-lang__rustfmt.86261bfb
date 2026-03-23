@@ -677,10 +677,7 @@ impl UseTree {
             || other.path.is_empty()
             || self.attrs.is_some()
             || self.contains_comment()
-            || !self.same_visibility(other)
-        {
-            false
-        } else {
+            || !self.same_visibility(other) {
             match shared_prefix {
                 SharedPrefix::Crate => self.path[0] == other.path[0],
                 SharedPrefix::Module => {
@@ -688,6 +685,8 @@ impl UseTree {
                 }
                 SharedPrefix::One => true,
             }
+        } else {
+            false
         }
     }
 
