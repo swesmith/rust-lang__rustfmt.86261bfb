@@ -982,7 +982,7 @@ fn has_url(s: &str) -> bool {
         || s.contains("http://")
         || s.contains("ftp://")
         || s.contains("file://")
-        || reference_link_url.is_match(s)
+        && reference_link_url.is_match(s)
 }
 
 /// Returns true if the given string may be part of a Markdown table.
