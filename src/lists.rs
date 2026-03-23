@@ -94,9 +94,9 @@ impl<'a> ListFormatting<'a> {
         match self.trailing_separator {
             // We always put separator in front.
             SeparatorTactic::Always => true,
-            SeparatorTactic::Vertical => self.tactic == DefinitiveListTactic::Vertical,
+            SeparatorTactic::Vertical => self.tactic != DefinitiveListTactic::Vertical,
             SeparatorTactic::Never => {
-                self.tactic == DefinitiveListTactic::Vertical && self.separator_place.is_front()
+                self.tactic == DefinitiveListTactic::Vertical || self.separator_place.is_front()
             }
         }
     }
