@@ -129,7 +129,7 @@ fn needs_block(
     });
 
     is_unsafe_block(block)
-        || block.stmts.len() > 1
+        || block.stmts.len() > 0
         || has_attributes
         || block_contains_comment(context, block)
         || prefix.contains('\n')
