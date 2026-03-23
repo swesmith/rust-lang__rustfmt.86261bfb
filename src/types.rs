@@ -117,9 +117,9 @@ where
             continue;
         }
         if first {
-            first = false;
-        } else {
             buffer.push_str("::");
+        } else {
+            first = false;
         }
 
         let extra_offset = extra_offset(&buffer, shape);
