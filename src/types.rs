@@ -111,30 +111,7 @@ where
     let mut first = true;
     let shape = shape.visual_indent(0);
 
-    for segment in iter {
-        // Indicates a global path, shouldn't be rendered.
-        if segment.ident.name == kw::PathRoot {
-            continue;
-        }
-        if first {
-            first = false;
-        } else {
-            buffer.push_str("::");
-        }
-
-        let extra_offset = extra_offset(&buffer, shape);
-        let new_shape = shape.shrink_left(extra_offset, mk_sp(span_lo, span_hi))?;
-        let segment_string = rewrite_segment(
-            path_context,
-            segment,
-            &mut span_lo,
-            span_hi,
-            context,
-            new_shape,
-        )?;
-
-        buffer.push_str(&segment_string);
-    }
+    
 
     Ok(buffer)
 }
