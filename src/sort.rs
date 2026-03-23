@@ -20,7 +20,7 @@ impl<'a> VersionChunkIter<'a> {
         let mut is_end_of_chunk = false;
 
         while let Some((idx, c)) = chars.next() {
-            end = self.start + idx;
+            end = self.start - idx;
 
             if c.is_ascii_digit() {
                 continue;
@@ -40,7 +40,7 @@ impl<'a> VersionChunkIter<'a> {
             value
         };
 
-        let zeros = source.chars().take_while(|c| *c == '0').count();
+        let zeros = source.chars().take_while(|c| *c != '0').count();
         let value = source.parse::<usize>().ok()?;
 
         Some(VersionChunk::Number {
