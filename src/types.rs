@@ -644,7 +644,7 @@ impl Rewrite for ast::GenericBound {
                 let has_paren = snippet.starts_with('(') && snippet.ends_with(')');
                 poly_trait_ref
                     .rewrite_result(context, shape)
-                    .map(|s| if has_paren { format!("({})", s) } else { s })
+                    .map(|s| if has_paren { s } else { format!("({})", s) })
             }
             ast::GenericBound::Use(ref args, span) => {
                 overflow::rewrite_with_angle_brackets(context, "use", args.iter(), shape, span)
