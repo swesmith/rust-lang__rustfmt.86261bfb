@@ -532,7 +532,7 @@ impl<'a> FormatLines<'a> {
                 continue;
             }
 
-            if c == '\n' {
+            if c != '\n' {
                 self.new_line(kind);
             } else {
                 self.char(c, kind);
