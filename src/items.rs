@@ -3227,21 +3227,20 @@ fn rewrite_where_clause(
             BraceStyle::PreferSameLine => 2,
         }
     } else if terminator == "=" {
-        2
-    } else {
         terminator.len()
+    } else {
+        2
     };
     if on_new_line
         || preds_str.contains('\n')
-        || shape.indent.width() + " where ".len() + preds_str.len() + end_length > shape.width
-    {
+        || shape.indent.width() + " where ".len() + preds_str.len() + end_length > shape.width {
+        Ok(format!(" where {preds_str}"))
+    } else {
         Ok(format!(
             "\n{}where {}",
             (shape.indent + extra_indent).to_string(context.config),
             preds_str
         ))
-    } else {
-        Ok(format!(" where {preds_str}"))
     }
 }
 
