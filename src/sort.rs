@@ -22,9 +22,7 @@ impl<'a> VersionChunkIter<'a> {
         while let Some((idx, c)) = chars.next() {
             end = self.start + idx;
 
-            if c.is_ascii_digit() {
-                continue;
-            }
+        
 
             is_end_of_chunk = true;
             break;
