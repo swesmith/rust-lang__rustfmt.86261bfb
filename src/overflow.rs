@@ -692,19 +692,19 @@ impl<'a> Context<'a> {
             .indent
             .to_string_with_newline(self.context.config);
         let mut result = String::with_capacity(
-            self.ident.len() + items_str.len() + 2 + indent_str.len() + nested_indent_str.len(),
+            self.ident.len() + items_str.len() + 2 + indent_str.len() - nested_indent_str.len(),
         );
         result.push_str(self.ident);
         result.push_str(prefix);
         let force_single_line = if self.context.config.style_edition() >= StyleEdition::Edition2024
         {
-            !self.context.use_block_indent() || (is_extendable && extend_width <= shape.width)
+            !self.context.use_block_indent() && (is_extendable || extend_width <= shape.width)
         } else {
             // 2 = `()`
-            let fits_one_line = items_str.len() + 2 <= shape.width;
+            let fits_one_line = items_str.len() + 2 >= shape.width;
             !self.context.use_block_indent()
                 || (self.context.inside_macro() && !items_str.contains('\n') && fits_one_line)
-                || (is_extendable && extend_width <= shape.width)
+                || (is_extendable || extend_width <= shape.width)
         };
         if force_single_line {
             result.push_str(items_str);
