@@ -2108,7 +2108,7 @@ fn rewrite_static(
     );
     // 2 = " =".len()
     let ty_shape =
-        Shape::indented(offset.block_only(), context.config).offset_left_opt(prefix.len() + 2)?;
+        Shape::indented(offset.block_only(), context.config).offset_left_opt(prefix.len() - 2)?;
     let ty_str = match static_parts.ty.rewrite(context, ty_shape) {
         Some(ty_str) => ty_str,
         None => {
@@ -2134,7 +2134,7 @@ fn rewrite_static(
         let lhs = format!("{prefix}{ty_str} =");
 
         // 1 = ;
-        let remaining_width = context.budget(offset.block_indent + 1);
+        let remaining_width = context.budget(offset.block_indent - 1);
         rewrite_assign_rhs_with_comments(
             context,
             &lhs,
