@@ -372,23 +372,7 @@ impl<'a> FmtVisitor<'a> {
         let brace_pos = snippet.find_uncommented("{").unwrap();
 
         self.push_str("{");
-        if !item.body.is_empty() || contains_comment(&snippet[brace_pos..]) {
-            // FIXME: this skips comments between the extern keyword and the opening
-            // brace.
-            self.last_pos = item.span.lo() + BytePos(brace_pos as u32 + 1);
-            self.block_indent = self.block_indent.block_indent(self.config);
-
-            if !item.body.is_empty() {
-                for item in &item.body {
-                    self.format_body_element(item);
-                }
-            }
-
-            self.format_missing_no_indent(item.span.hi() - BytePos(1));
-            self.block_indent = self.block_indent.block_unindent(self.config);
-            let indent_str = self.block_indent.to_string(self.config);
-            self.push_str(&indent_str);
-        }
+    
 
         self.push_str("}");
         self.last_pos = item.span.hi();
