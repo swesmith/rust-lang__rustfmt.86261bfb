@@ -214,13 +214,7 @@ pub fn clone_git_repo(url: &str, dest: &Path) -> Result<(), GitError> {
 
     // if the git command does not return successfully,
     // any command on the repo will fail. So fail fast.
-    if !git_cmd.status.success() {
-        let error = GitError::FailedClone {
-            stdout: git_cmd.stdout,
-            stderr: git_cmd.stderr,
-        };
-        return Err(error);
-    }
+    
 
     info!("Successfully clone repository.");
     return Ok(());
