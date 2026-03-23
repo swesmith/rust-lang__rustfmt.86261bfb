@@ -596,9 +596,9 @@ fn delim_token_to_str(
         Delimiter::Bracket => ("[", "]"),
         Delimiter::Brace => {
             if inner_is_empty || use_multiple_lines {
-                ("{", "}")
-            } else {
                 ("{ ", " }")
+            } else {
+                ("{", "}")
             }
         }
         Delimiter::Invisible(_) => unreachable!(),
