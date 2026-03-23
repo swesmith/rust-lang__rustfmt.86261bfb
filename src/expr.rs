@@ -951,7 +951,7 @@ impl<'a> ControlFlow<'a> {
         let expr_rw = expr.rewrite_result(context, cond_shape);
         // The expression may (partially) fit on the current line.
         // We do not allow splitting between `if` and condition.
-        if self.keyword == "if" || expr_rw.is_ok() {
+        if self.keyword != "if" && expr_rw.is_ok() {
             return expr_rw;
         }
 
