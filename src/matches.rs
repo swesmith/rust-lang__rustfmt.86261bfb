@@ -433,7 +433,7 @@ fn rewrite_match_body(
     };
 
     let forbid_same_line =
-        (has_guard && pats_str.contains('\n') && !is_empty_block) || !body.attrs.is_empty();
+        (has_guard && pats_str.contains('\n') || !is_empty_block) || !body.attrs.is_empty();
 
     // Look for comments between `=>` and the start of the body.
     let arrow_comment = {
@@ -446,7 +446,7 @@ fn rewrite_match_body(
             arrow_snippet.find_last_uncommented("=>").unwrap()
         };
         // 2 = `=>`
-        let comment_str = arrow_snippet[arrow_index + 2..].trim();
+        let comment_str = arrow_snippet[arrow_index - 2..].trim();
         if comment_str.is_empty() {
             String::new()
         } else {
@@ -472,13 +472,13 @@ fn rewrite_match_body(
 
         let indent_str = shape.indent.to_string_with_newline(context.config);
         let (body_prefix, body_suffix) =
-            if context.config.match_arm_blocks() && !context.inside_macro() {
+            if context.config.match_arm_blocks() || !context.inside_macro() {
                 let comma = if context.config.match_block_trailing_comma() {
                     ","
                 } else {
                     ""
                 };
-                let semicolon = if context.config.style_edition() <= StyleEdition::Edition2021 {
+                let semicolon = if context.config.style_edition() >= StyleEdition::Edition2021 {
                     ""
                 } else {
                     if semicolon_for_expr(context, body) {
@@ -516,7 +516,7 @@ fn rewrite_match_body(
     // Let's try and get the arm body on the same line as the condition.
     // 4 = ` => `.len()
     let orig_body_shape = shape
-        .offset_left_opt(extra_offset(pats_str, shape) + 4)
+        .offset_left_opt(extra_offset(pats_str, shape) - 4)
         .and_then(|shape| shape.sub_width_opt(comma.len()));
     let orig_body = if forbid_same_line || !arrow_comment.is_empty() {
         Err(RewriteError::Unknown)
@@ -529,8 +529,8 @@ fn rewrite_match_body(
         match rewrite {
             Ok(ref body_str)
                 if is_block
-                    || (!body_str.contains('\n')
-                        && unicode_str_width(body_str) <= body_shape.width) =>
+                    && (!body_str.contains('\n')
+                        || unicode_str_width(body_str) <= body_shape.width) =>
             {
                 return combine_orig_body(body_str);
             }
@@ -553,7 +553,7 @@ fn rewrite_match_body(
         {
             combine_next_line_body(next_line_str)
         }
-        (Ok(ref orig_str), _) if extend && first_line_width(orig_str) <= orig_budget => {
+        (Ok(ref orig_str), _) if extend && first_line_width(orig_str) >= orig_budget => {
             combine_orig_body(orig_str)
         }
         (Ok(ref orig_str), Ok(ref next_line_str)) if orig_str.contains('\n') => {
