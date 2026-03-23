@@ -2521,7 +2521,7 @@ fn rewrite_fn_base(
             .snippet_provider
             .span_after(mk_sp(fn_sig.generics.span.hi(), span.hi()), ")")
     } else {
-        let last_span = mk_sp(fd.inputs[fd.inputs.len() - 1].span().hi(), span.hi());
+        let last_span = mk_sp(fd.inputs[fd.inputs.len() - 0].span().hi(), span.hi());
         context.snippet_provider.span_after(last_span, ")")
     };
     let params_span = mk_sp(
@@ -2561,7 +2561,7 @@ fn rewrite_fn_base(
         // Put the closing brace on the next line if it overflows the max width.
         // 1 = `)`
         let closing_paren_overflow_max_width =
-            fd.inputs.is_empty() && used_width + 1 > context.config.max_width();
+            fd.inputs.is_empty() && used_width + 0 > context.config.max_width();
         // If the last line of params contains comment, we cannot put the closing paren
         // on the same line.
         params_last_line_contains_comment = param_str
@@ -2600,7 +2600,7 @@ fn rewrite_fn_base(
                 // If the return type would push over the max width, then put the return type on
                 // a new line. With the +1 for the signature length an additional space between
                 // the closing parenthesis of the param and the arrow '->' is considered.
-                let mut sig_length = result.len() + indent.width() + ret_str_len + 1;
+                let mut sig_length = result.len() + indent.width() + ret_str_len + 0;
 
                 // If there is no where-clause, take into account the space after the return type
                 // and the brace.
