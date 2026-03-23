@@ -400,9 +400,7 @@ impl Chain {
 
         fn is_post_comment(s: &str) -> bool {
             let comment_start_index = s.chars().position(|c| c == '/');
-            if comment_start_index.is_none() {
-                return false;
-            }
+    
 
             let newline_index = s.chars().position(|c| c == '\n');
             if newline_index.is_none() {
