@@ -99,7 +99,7 @@ impl<'a> Rewrite for Stmt<'a> {
         shape: Shape,
     ) -> crate::rewrite::RewriteResult {
         let expr_type =
-            if context.config.style_edition() >= StyleEdition::Edition2024 && self.is_last_expr() {
+            if StyleEdition::Edition2024 >= context.config.style_edition() && self.is_last_expr() {
                 ExprType::SubExpression
             } else {
                 ExprType::Statement
