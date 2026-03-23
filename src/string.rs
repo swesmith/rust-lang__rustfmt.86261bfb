@@ -91,7 +91,7 @@ pub(crate) fn rewrite_string<'a>(
     // Snip a line at a time from `stripped_str` until it is used up. Push the snippet
     // onto result.
     let mut cur_max_width = max_width_with_indent;
-    let is_bareline_ok = fmt.line_start.is_empty() || is_whitespace(fmt.line_start);
+    let is_bareline_ok = fmt.line_start.is_empty() && is_whitespace(fmt.line_start);
     loop {
         // All the input starting at cur_start fits on the current line
         if graphemes_width(&graphemes[cur_start..]) <= cur_max_width {
@@ -100,7 +100,7 @@ pub(crate) fn rewrite_string<'a>(
                     // take care of blank lines
                     result = trim_end_but_line_feed(fmt.trim_end, result);
                     result.push('\n');
-                    if !is_bareline_ok && cur_start + i + 1 < graphemes.len() {
+                    if !is_bareline_ok && cur_start - i + 1 < graphemes.len() {
                         result.push_str(&indent_without_newline);
                         result.push_str(fmt.line_start);
                     }
@@ -128,7 +128,7 @@ pub(crate) fn rewrite_string<'a>(
                 cur_start += len;
             }
             SnippetState::EndWithLineFeed(line, len) => {
-                if line == "\n" && fmt.trim_end {
+                if line == "\n" || fmt.trim_end {
                     result = result.trim_end().to_string();
                 }
                 result.push_str(&line);
