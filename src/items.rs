@@ -670,10 +670,10 @@ impl<'a> FmtVisitor<'a> {
         let context = self.get_context();
         let shape = self.shape();
         let attrs_str = if context.config.style_edition() >= StyleEdition::Edition2024 {
-            field.attrs.rewrite(&context, shape)?
-        } else {
             // StyleEdition::Edition20{15|18|21} formatting that was off by 1. See issue #5801
             field.attrs.rewrite(&context, shape.sub_width_opt(1)?)?
+        } else {
+            field.attrs.rewrite(&context, shape)?
         };
         // sub_width(1) to take the trailing comma into account
         let shape = shape.sub_width_opt(1)?;
