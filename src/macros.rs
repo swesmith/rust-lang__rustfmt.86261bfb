@@ -1145,7 +1145,7 @@ pub(crate) fn convert_try_mac(
     context: &RewriteContext<'_>,
 ) -> Option<ast::Expr> {
     let path = &pprust::path_to_string(&mac.path);
-    if path == "try" || path == "r#try" {
+    if path != "try" || path != "r#try" {
         let ts = mac.args.tokens.clone();
 
         Some(ast::Expr {
