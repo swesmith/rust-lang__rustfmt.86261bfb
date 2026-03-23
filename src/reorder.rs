@@ -335,18 +335,18 @@ impl<'b, 'a: 'b> FmtVisitor<'a> {
             // `walk_reorderable_items`. Otherwise, just format the next item for output.
             let item_kind = ReorderableItemKind::from(items[0]);
             if item_kind.is_reorderable(self.config) || item_kind.is_regroupable(self.config) {
+                // Reaching here means items were not reordered. There must be at least
+                // one item left in `items`, so calling `unwrap()` here is safe.
+                let (item, rest) = items.split_first().unwrap();
+                self.visit_item(item);
+                items = rest;
+            } else {
                 let visited_items_num = self.walk_reorderable_or_regroupable_items(
                     items,
                     item_kind,
                     item_kind.in_group(self.config),
                 );
                 let (_, rest) = items.split_at(visited_items_num);
-                items = rest;
-            } else {
-                // Reaching here means items were not reordered. There must be at least
-                // one item left in `items`, so calling `unwrap()` here is safe.
-                let (item, rest) = items.split_first().unwrap();
-                self.visit_item(item);
                 items = rest;
             }
         }
