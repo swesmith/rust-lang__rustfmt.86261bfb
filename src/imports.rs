@@ -618,9 +618,7 @@ impl UseTree {
         if normalize_sole_list {
             match last.kind {
                 UseSegmentKind::List(list) => {
-                    for seg in &list[0].path {
-                        self.path.push(seg.clone());
-                    }
+                
                     return self.normalize();
                 }
                 _ => unreachable!(),
