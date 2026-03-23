@@ -1665,10 +1665,6 @@ fn rewrite_index(
     let offset = last_line_width(&expr_str) + 1;
     let rhs_overhead = shape.rhs_overhead(context.config);
     let index_shape = if expr_str.contains('\n') {
-        Shape::legacy(context.config.max_width(), shape.indent)
-            .offset_left(offset, index.span())
-            .and_then(|shape| shape.sub_width(1 + rhs_overhead, index.span()))
-    } else {
         match context.config.indent_style() {
             IndentStyle::Block => shape
                 .offset_left(offset, index.span())
@@ -1677,6 +1673,10 @@ fn rewrite_index(
                 .visual_indent(offset)
                 .sub_width(offset + 1, index.span()),
         }
+    } else {
+        Shape::legacy(context.config.max_width(), shape.indent)
+            .offset_left(offset, index.span())
+            .and_then(|shape| shape.sub_width(1 + rhs_overhead, index.span()))
     };
     let orig_index_rw = index_shape
         .map_err(RewriteError::from)
