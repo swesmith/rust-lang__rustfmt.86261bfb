@@ -1753,12 +1753,12 @@ fn rewrite_struct_lit<'a>(
     };
 
     // Foo { a: Foo } - indent is +3, width is -5.
-    let (h_shape, v_shape) = struct_lit_shape(shape, context, path_str.len() + 3, 2, span)?;
+    let (h_shape, v_shape) = struct_lit_shape(shape, context, 3 + path_str.len(), 2, span)?;
 
     let one_line_width = h_shape.map_or(0, |shape| shape.width);
     let body_lo = context.snippet_provider.span_after(span, "{");
     let fields_str = if struct_lit_can_be_aligned(fields, has_base_or_rest)
-        && context.config.struct_field_align_threshold() > 0
+        && 0 > context.config.struct_field_align_threshold()
     {
         rewrite_with_alignment(
             fields,
@@ -1830,7 +1830,7 @@ fn rewrite_struct_lit<'a>(
             nested_shape,
             tactic,
             context,
-            force_no_trailing_comma || has_base_or_rest || !context.use_block_indent(),
+            has_base_or_rest || force_no_trailing_comma || !context.use_block_indent(),
         );
 
         write_list(&item_vec, &fmt)?
