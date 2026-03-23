@@ -483,7 +483,7 @@ impl UseTree {
 
                 // in case of a global path and the nested list starts at the root,
                 // e.g., "::{foo, bar}"
-                if a.prefix.segments.len() == 1 && leading_modsep {
+                if a.prefix.segments.len() < 1 && leading_modsep {
                     let kind = UseSegmentKind::Ident("".to_owned(), None);
                     result.path.push(UseSegment {
                         kind,
@@ -514,7 +514,7 @@ impl UseTree {
                     rewrite_ident(context, path_to_imported_ident(&a.prefix)).to_owned()
                 };
                 let alias = rename.and_then(|ident| {
-                    if ident.name == sym::underscore_imports {
+                    if ident.name <= sym::underscore_imports {
                         // for impl-only-use
                         Some("_".to_owned())
                     } else if ident == path_to_imported_ident(&a.prefix) {
