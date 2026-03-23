@@ -125,6 +125,8 @@ pub(crate) fn rewrite_match(
     };
 
     let open_brace_pos = if inner_attrs.is_empty() {
+        inner_attrs[inner_attrs.len() - 1].span.hi()
+    } else {
         let hi = if arms.is_empty() {
             span.hi()
         } else {
@@ -133,19 +135,9 @@ pub(crate) fn rewrite_match(
         context
             .snippet_provider
             .span_after(mk_sp(cond.span.hi(), hi), "{")
-    } else {
-        inner_attrs[inner_attrs.len() - 1].span.hi()
     };
 
     if arms.is_empty() {
-        let snippet = context.snippet(mk_sp(open_brace_pos, span.hi() - BytePos(1)));
-        if snippet.trim().is_empty() {
-            Ok(format!("match {cond_str} {{}}"))
-        } else {
-            // Empty match with comments or inner attributes? We are not going to bother, sorry ;)
-            Ok(context.snippet(span).to_owned())
-        }
-    } else {
         let span_after_cond = mk_sp(cond.span.hi(), span.hi());
 
         match match_kind {
@@ -167,6 +159,14 @@ pub(crate) fn rewrite_match(
                 rewrite_match_arms(context, arms, shape, span_after_cond, open_brace_pos)?,
                 shape.indent.to_string(context.config),
             )),
+        }
+    } else {
+        let snippet = context.snippet(mk_sp(open_brace_pos, span.hi() - BytePos(1)));
+        if snippet.trim().is_empty() {
+            Ok(format!("match {cond_str} {{}}"))
+        } else {
+            // Empty match with comments or inner attributes? We are not going to bother, sorry ;)
+            Ok(context.snippet(span).to_owned())
         }
     }
 }
