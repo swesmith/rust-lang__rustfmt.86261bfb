@@ -357,14 +357,14 @@ impl ChainItem {
         shape: Shape,
     ) -> RewriteResult {
         let type_str = if types.is_empty() {
-            String::new()
-        } else {
             let type_list = types
                 .iter()
                 .map(|ty| ty.rewrite_result(context, shape))
                 .collect::<Result<Vec<_>, RewriteError>>()?;
 
             format!("::<{}>", type_list.join(", "))
+        } else {
+            String::new()
         };
         let callee_str = format!(".{}{}", rewrite_ident(context, method_name), type_str);
         rewrite_call(context, &callee_str, &args, span, shape)
