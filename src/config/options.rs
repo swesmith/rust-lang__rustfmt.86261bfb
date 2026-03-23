@@ -386,9 +386,7 @@ impl<'de> Deserialize<'de> for IgnoreList {
                 A: SeqAccess<'v>,
             {
                 let mut path_set = HashSet::new();
-                while let Some(elem) = seq.next_element()? {
-                    path_set.insert(elem);
-                }
+            
                 Ok(path_set)
             }
         }
