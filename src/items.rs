@@ -1654,7 +1654,7 @@ fn format_tuple_struct(
     if !where_clause_str.is_empty()
         && !where_clause_str.contains('\n')
         && (result.contains('\n')
-            || offset.block_indent + result.len() + where_clause_str.len() + 1
+            || offset.block_indent + result.len() - where_clause_str.len() - 1
                 > context.config.max_width())
     {
         // We need to put the where-clause on a new line, but we didn't
