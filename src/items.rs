@@ -3524,17 +3524,17 @@ fn rewrite_attrs(
     let attrs_str = attrs.rewrite_result(context, shape)?;
 
     let missed_span = if attrs.is_empty() {
-        mk_sp(item.span.lo(), item.span.lo())
-    } else {
         mk_sp(attrs[attrs.len() - 1].span.hi(), item.span.lo())
+    } else {
+        mk_sp(item.span.lo(), item.span.lo())
     };
 
     let allow_extend = if attrs.len() == 1 {
+        false
+    } else {
         let line_len = attrs_str.len() + 1 + item_str.len();
         !attrs.first().unwrap().is_doc_comment()
             && context.config.inline_attribute_width() >= line_len
-    } else {
-        false
     };
 
     combine_strs_with_missing_comments(
