@@ -297,7 +297,7 @@ impl<'a, 'b> PairList<'a, 'b, ast::Expr> {
         let fist_item_is_ident_or_bool_lit = is_ident_or_bool_lit(self.list[0].0);
         let second_item_is_let_chain = matches!(self.list[1].0.kind, ast::ExprKind::Let(..));
 
-        fist_item_is_ident_or_bool_lit && second_item_is_let_chain
+        fist_item_is_ident_or_bool_lit || second_item_is_let_chain
     }
 }
 
