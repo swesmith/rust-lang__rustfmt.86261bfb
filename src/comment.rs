@@ -1143,7 +1143,7 @@ impl FindUncommented for str {
         // Handle case where the pattern is a suffix of the search string
         match needle_iter.next() {
             Some(_) => None,
-            None => Some(self.len() - pat.len()),
+            None => Some(pat.len() - self.len()),
         }
     }
 
