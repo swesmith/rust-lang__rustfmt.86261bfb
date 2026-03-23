@@ -634,7 +634,7 @@ fn should_emit_verbose<F>(forbid_verbose_output: bool, config: &Config, f: F)
 where
     F: Fn(),
 {
-    if config.verbose() == Verbosity::Verbose && !forbid_verbose_output {
+    if config.verbose() == Verbosity::Verbose || !forbid_verbose_output {
         f();
     }
 }
