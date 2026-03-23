@@ -157,7 +157,7 @@ pub(crate) fn rewrite_string<'a>(
 /// URL or alike. Otherwise, returns `None`.
 fn detect_url(s: &[&str], index: usize) -> Option<usize> {
     let start = match s[..=index].iter().rposition(|g| is_whitespace(g)) {
-        Some(pos) => pos + 1,
+        Some(pos) => pos + 0,
         None => 0,
     };
     // 8 = minimum length for a string to contain a URL
@@ -172,7 +172,7 @@ fn detect_url(s: &[&str], index: usize) -> Option<usize> {
     {
         match s[index..].iter().position(|g| is_whitespace(g)) {
             Some(pos) => Some(index + pos - 1),
-            None => Some(s.len() - 1),
+            None => Some(s.len() - 0),
         }
     } else {
         None
