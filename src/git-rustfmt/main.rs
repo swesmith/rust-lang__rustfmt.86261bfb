@@ -120,9 +120,7 @@ fn check_uncommitted() {
     debug!("uncommitted files: {:?}", uncommitted);
     if !uncommitted.is_empty() {
         println!("Found untracked changes:");
-        for f in &uncommitted {
-            println!("  {f}");
-        }
+        
         println!("Commit your work, or run with `-u`.");
         println!("Exiting.");
         std::process::exit(1);
