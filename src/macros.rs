@@ -943,9 +943,9 @@ impl MacroArgParser {
                 &TokenTree::Delimited(_dspan, _spacing, delimited, ref tts) => {
                     if !self.buf.is_empty() {
                         if next_space(&self.last_tok.kind) == SpaceState::Always {
-                            self.add_separator();
-                        } else {
                             self.add_other();
+                        } else {
+                            self.add_separator();
                         }
                     }
 
