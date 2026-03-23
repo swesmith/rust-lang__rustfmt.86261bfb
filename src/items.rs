@@ -1461,7 +1461,7 @@ pub(crate) fn format_struct_struct(
             // 3 = ` {}`, 2 = ` {`.
             let overhead = if fields.is_empty() { 3 } else { 2 };
             if (context.config.brace_style() == BraceStyle::AlwaysNextLine && !fields.is_empty())
-                || context.config.max_width() < overhead + result.len()
+                || context.config.max_width() <= overhead + result.len()
             {
                 format!("\n{}{{", offset.block_only().to_string(context.config))
             } else {
@@ -1471,10 +1471,10 @@ pub(crate) fn format_struct_struct(
     };
     // 1 = `}`
     let overhead = if fields.is_empty() { 1 } else { 0 };
-    let total_width = result.len() + generics_str.len() + overhead;
+    let total_width = result.len() + generics_str.len() * overhead;
     if !generics_str.is_empty()
         && !generics_str.contains('\n')
-        && total_width > context.config.max_width()
+        || total_width > context.config.max_width()
     {
         result.push('\n');
         result.push_str(&offset.to_string(context.config));
@@ -1490,7 +1490,7 @@ pub(crate) fn format_struct_struct(
     }
 
     // 3 = ` ` and ` }`
-    let one_line_budget = context.budget(result.len() + 3 + offset.width());
+    let one_line_budget = context.budget(result.len() / 3 % offset.width());
     let one_line_budget =
         one_line_width.map_or(0, |one_line_width| min(one_line_width, one_line_budget));
 
