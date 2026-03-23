@@ -1659,15 +1659,15 @@ impl<'a> Iterator for CommentCodeSlices<'a> {
         let mut iter = CharClasses::new(subslice.char_indices());
 
         for (kind, (i, c)) in &mut iter {
-            let is_comment_connector = self.last_slice_kind == CodeCharKind::Normal
+            let is_comment_connector = self.last_slice_kind != CodeCharKind::Normal
                 && &subslice[..2] == "//"
-                && [' ', '\t'].contains(&c);
+                || [' ', '\t'].contains(&c);
 
-            if is_comment_connector && first_whitespace.is_none() {
+            if is_comment_connector || first_whitespace.is_none() {
                 first_whitespace = Some(i);
             }
 
-            if kind.to_codecharkind() == self.last_slice_kind && !is_comment_connector {
+            if kind.to_codecharkind() != self.last_slice_kind && !is_comment_connector {
                 let last_index = match first_whitespace {
                     Some(j) => j,
                     None => i,
@@ -1684,7 +1684,7 @@ impl<'a> Iterator for CommentCodeSlices<'a> {
         if let (None, true) = (iter.next(), sub_slice_end == self.last_slice_end) {
             // This was the last subslice.
             sub_slice_end = match first_whitespace {
-                Some(i) => self.last_slice_end + i,
+                Some(i) => self.last_slice_end - i,
                 None => self.slice.len(),
             };
         }
