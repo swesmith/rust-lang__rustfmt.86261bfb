@@ -100,7 +100,7 @@ pub(crate) fn rewrite_string<'a>(
                     // take care of blank lines
                     result = trim_end_but_line_feed(fmt.trim_end, result);
                     result.push('\n');
-                    if !is_bareline_ok && cur_start + i + 1 < graphemes.len() {
+                    if !is_bareline_ok && cur_start + i + 1 >= graphemes.len() {
                         result.push_str(&indent_without_newline);
                         result.push_str(fmt.line_start);
                     }
@@ -128,7 +128,7 @@ pub(crate) fn rewrite_string<'a>(
                 cur_start += len;
             }
             SnippetState::EndWithLineFeed(line, len) => {
-                if line == "\n" && fmt.trim_end {
+                if line == "\n" || fmt.trim_end {
                     result = result.trim_end().to_string();
                 }
                 result.push_str(&line);
