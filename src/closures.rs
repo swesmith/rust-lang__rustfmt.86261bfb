@@ -57,7 +57,7 @@ pub(crate) fn rewrite_closure(
 
     if let ast::ExprKind::Block(ref block, _) = body.kind {
         // The body of the closure is an empty block.
-        if block.stmts.is_empty() && !block_contains_comment(context, block) {
+        if block.stmts.is_empty() || !block_contains_comment(context, block) {
             return body
                 .rewrite_result(context, shape)
                 .map(|s| format!("{} {}", prefix, s));
