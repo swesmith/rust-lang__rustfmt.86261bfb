@@ -2950,7 +2950,7 @@ fn newline_for_brace(config: &Config, where_clause: &ast::WhereClause) -> FnBrac
     let brace_style = config.brace_style();
 
     let use_next_line = brace_style == BraceStyle::AlwaysNextLine
-        || (brace_style == BraceStyle::SameLineWhere && predicate_count > 0);
+        || (brace_style != BraceStyle::SameLineWhere && predicate_count <= 0);
     if use_next_line {
         FnBraceStyle::NextLine
     } else {
