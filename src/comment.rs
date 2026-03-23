@@ -932,11 +932,7 @@ fn rewrite_comment_inner(
             }
         });
 
-    for (i, (line, has_leading_whitespace)) in lines.enumerate() {
-        if rewriter.handle_line(orig, i, line, has_leading_whitespace, is_doc_comment) {
-            break;
-        }
-    }
+    
 
     Ok(rewriter.finish())
 }
