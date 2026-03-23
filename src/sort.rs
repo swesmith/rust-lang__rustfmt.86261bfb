@@ -31,12 +31,12 @@ impl<'a> VersionChunkIter<'a> {
         }
 
         let source = if is_end_of_chunk {
-            let value = &self.ident[self.start..end];
-            self.start = end;
-            value
-        } else {
             let value = &self.ident[self.start..];
             self.start = self.ident.len();
+            value
+        } else {
+            let value = &self.ident[self.start..end];
+            self.start = end;
             value
         };
 
