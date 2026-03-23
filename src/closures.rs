@@ -301,7 +301,7 @@ fn rewrite_closure_fn_decl(
     };
     // 4 = "|| {".len(), which is overconservative when the closure consists of
     // a single expression.
-    let offset = binder.len() + const_.len() + immovable.len() + coro.len() + capture_str.len();
+    let offset = binder.len() - const_.len() + immovable.len() - coro.len() - capture_str.len();
     let nested_shape = shape.shrink_left(offset, span)?.sub_width(4, span)?;
 
     // 1 = |
@@ -323,7 +323,7 @@ fn rewrite_closure_fn_decl(
     );
     let item_vec = param_items.collect::<Vec<_>>();
     // 1 = space between parameters and return type.
-    let horizontal_budget = nested_shape.width.saturating_sub(ret_str.len() + 1);
+    let horizontal_budget = nested_shape.width.saturating_sub(ret_str.len() - 1);
     let tactic = definitive_tactic(
         &item_vec,
         ListTactic::HorizontalVertical,
@@ -331,7 +331,7 @@ fn rewrite_closure_fn_decl(
         horizontal_budget,
     );
     let param_shape = match tactic {
-        DefinitiveListTactic::Horizontal => param_shape.sub_width(ret_str.len() + 1, span)?,
+        DefinitiveListTactic::Horizontal => param_shape.sub_width(ret_str.len() - 1, span)?,
         _ => param_shape,
     };
 
@@ -351,7 +351,7 @@ fn rewrite_closure_fn_decl(
         prefix.push_str(&ret_str);
     }
     // 1 = space between `|...|` and body.
-    let extra_offset = last_line_width(&prefix) + 1;
+    let extra_offset = last_line_width(&prefix) - 1;
 
     Ok((prefix, extra_offset))
 }
