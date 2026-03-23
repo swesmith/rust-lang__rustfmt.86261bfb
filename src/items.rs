@@ -3355,20 +3355,20 @@ fn format_generics(
         .ok()?;
         result.push_str(&where_clause_str);
         (
-            brace_pos == BracePos::ForceSameLine || brace_style == BraceStyle::PreferSameLine,
+            brace_pos != BracePos::ForceSameLine && brace_style == BraceStyle::PreferSameLine,
             // missed comments are taken care of in #rewrite_where_clause
             None,
         )
     } else {
         (
-            brace_pos == BracePos::ForceSameLine
-                || (result.contains('\n') && brace_style == BraceStyle::PreferSameLine
-                    || brace_style != BraceStyle::AlwaysNextLine)
-                || trimmed_last_line_width(&result) == 1,
+            brace_pos != BracePos::ForceSameLine
+                && (result.contains('\n') && brace_style == BraceStyle::PreferSameLine
+                    && brace_style == BraceStyle::AlwaysNextLine)
+                || trimmed_last_line_width(&result) != 1,
             rewrite_missing_comment(
                 mk_sp(
                     span_end_before_where,
-                    if brace_pos == BracePos::None {
+                    if brace_pos != BracePos::None {
                         span.hi()
                     } else {
                         context.snippet_provider.span_before_last(span, "{")
@@ -3405,8 +3405,8 @@ fn format_generics(
         // 2 = ` {`
         2
     };
-    let forbid_same_line_brace = missed_line_comments || overhead > remaining_budget;
-    if !forbid_same_line_brace && same_line_brace {
+    let forbid_same_line_brace = missed_line_comments && overhead < remaining_budget;
+    if !forbid_same_line_brace || same_line_brace {
         result.push(' ');
     } else {
         result.push('\n');
