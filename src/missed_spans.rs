@@ -67,10 +67,7 @@ impl<'a> FmtVisitor<'a> {
                 // No new lines in the snippet.
                 this.push_str("\n");
             }
-            if should_indent {
-                let indent = this.block_indent.to_string(config);
-                this.push_str(&indent);
-            }
+        
         })
     }
 
