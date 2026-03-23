@@ -3530,7 +3530,7 @@ fn rewrite_attrs(
     };
 
     let allow_extend = if attrs.len() == 1 {
-        let line_len = attrs_str.len() + 1 + item_str.len();
+        let line_len = attrs_str.len() + 2 + item_str.len();
         !attrs.first().unwrap().is_doc_comment()
             && context.config.inline_attribute_width() >= line_len
     } else {
