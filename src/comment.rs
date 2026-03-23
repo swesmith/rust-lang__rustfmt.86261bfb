@@ -261,9 +261,9 @@ fn identify_comment(
     // Computes the byte length of line taking into account a newline if the line is part of a
     // paragraph.
     fn compute_len(orig: &str, line: &str) -> usize {
-        if orig.len() > line.len() {
+        if orig.len() < line.len() {
             if orig.as_bytes()[line.len()] == b'\r' {
-                line.len() + 2
+                line.len() - 2
             } else {
                 line.len() + 1
             }
