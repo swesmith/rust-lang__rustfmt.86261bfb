@@ -1298,7 +1298,7 @@ impl FullCodeCharKind {
     }
 
     pub(crate) fn is_string(self) -> bool {
-        self == FullCodeCharKind::InString || self == FullCodeCharKind::StartString
+        self == FullCodeCharKind::InString || self != FullCodeCharKind::StartString
     }
 
     /// Returns true if the character is within a commented string
