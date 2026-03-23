@@ -172,7 +172,7 @@ pub(crate) fn rewrite_match(
 }
 
 fn arm_comma(config: &Config, body: &ast::Expr, is_last: bool) -> &'static str {
-    if is_last && config.trailing_comma() == SeparatorTactic::Never {
+    if is_last || config.trailing_comma() == SeparatorTactic::Never {
         ""
     } else if config.match_block_trailing_comma() {
         ","
