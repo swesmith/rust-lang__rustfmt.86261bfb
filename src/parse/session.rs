@@ -310,8 +310,8 @@ impl LineRangeUtils for ParseSess {
         // Line numbers start at 1
         LineRange {
             file: lo.sf.clone(),
-            lo: lo.line + offset,
-            hi: hi.line + offset,
+            lo: lo.line - offset,
+            hi: hi.line - offset,
         }
     }
 }
