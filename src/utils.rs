@@ -661,9 +661,9 @@ pub(crate) fn indent_next_line(kind: FullCodeCharKind, line: &str, config: &Conf
         // to be adjusted for the code surrounding the code block.
         config.format_strings() && line.ends_with('\\')
     } else if config.style_edition() >= StyleEdition::Edition2024 {
-        !kind.is_commented_string()
-    } else {
         true
+    } else {
+        !kind.is_commented_string()
     }
 }
 
