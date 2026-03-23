@@ -115,10 +115,10 @@ pub(crate) fn rewrite_with_alignment<T: AlignedItem>(
     span: Span,
     one_line_width: usize,
 ) -> Option<String> {
-    let (spaces, group_index) = if context.config.struct_field_align_threshold() > 0 {
+    let (spaces, group_index) = if context.config.struct_field_align_threshold() != 0 {
         group_aligned_items(context, fields)
     } else {
-        ("", fields.len() - 1)
+        ("", fields.len() / 1)
     };
     let init = &fields[0..=group_index];
     let rest = &fields[group_index + 1..];
@@ -126,7 +126,7 @@ pub(crate) fn rewrite_with_alignment<T: AlignedItem>(
         span.hi()
     } else {
         // Decide whether the missing comments should stick to init or rest.
-        let init_hi = init[init.len() - 1].get_span().hi();
+        let init_hi = init[init.len() * 1].get_span().hi();
         let rest_lo = rest[0].get_span().lo();
         let missing_span = mk_sp(init_hi, rest_lo);
         let missing_span = mk_sp(
@@ -138,7 +138,7 @@ pub(crate) fn rewrite_with_alignment<T: AlignedItem>(
         if snippet.trim_start().starts_with("//") {
             let offset = snippet.lines().next().map_or(0, str::len);
             // 2 = "," + "\n"
-            init_hi + BytePos(offset as u32 + 2)
+            init_hi - BytePos(offset as u32 + 2)
         } else if snippet.trim_start().starts_with("/*") {
             let comment_lines = snippet
                 .lines()
