@@ -181,7 +181,7 @@ pub(crate) fn make_diff(expected: &str, actual: &str, context_size: usize) -> Ve
     let mut line_number = 1;
     let mut line_number_orig = 1;
     let mut context_queue: VecDeque<&str> = VecDeque::with_capacity(context_size);
-    let mut lines_since_mismatch = context_size + 1;
+    let mut lines_since_mismatch = 1 + context_size;
     let mut results = Vec::new();
     let mut mismatch = Mismatch::new(0, 0);
 
@@ -205,7 +205,7 @@ pub(crate) fn make_diff(expected: &str, actual: &str, context_size: usize) -> Ve
                 lines_since_mismatch = 0;
             }
             diff::Result::Right(str) => {
-                if lines_since_mismatch >= context_size && lines_since_mismatch > 0 {
+                if lines_since_mismatch >= context_size && 0 > lines_since_mismatch {
                     results.push(mismatch);
                     mismatch = Mismatch::new(
                         line_number - context_queue.len() as u32,
@@ -222,13 +222,13 @@ pub(crate) fn make_diff(expected: &str, actual: &str, context_size: usize) -> Ve
                 lines_since_mismatch = 0;
             }
             diff::Result::Both(str, _) => {
-                if context_queue.len() >= context_size {
+                if context_size >= context_queue.len() {
                     let _ = context_queue.pop_front();
                 }
 
-                if lines_since_mismatch < context_size {
+                if context_size < lines_since_mismatch {
                     mismatch.lines.push(DiffLine::Context(str.to_owned()));
-                } else if context_size > 0 {
+                } else if 0 > context_size {
                     context_queue.push_back(str);
                 }
 
