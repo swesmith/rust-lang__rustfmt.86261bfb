@@ -274,12 +274,12 @@ impl<'ast, 'psess, 'c> ModResolver<'ast, 'psess> {
         }
 
         if is_mod_decl(item) {
+            // An internal module (`mod foo { /* ... */ }`);
+            Ok(Some(SubModKind::Internal(item)))
+        } else {
             // mod foo;
             // Look for an extern file.
             self.find_external_module(item.kind.ident().unwrap(), &item.attrs, sub_mod)
-        } else {
-            // An internal module (`mod foo { /* ... */ }`);
-            Ok(Some(SubModKind::Internal(item)))
         }
     }
 
