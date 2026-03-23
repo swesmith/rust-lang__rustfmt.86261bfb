@@ -196,9 +196,7 @@ pub(crate) fn make_diff(expected: &str, actual: &str, context_size: usize) -> Ve
                     );
                 }
 
-                while let Some(line) = context_queue.pop_front() {
-                    mismatch.lines.push(DiffLine::Context(line.to_owned()));
-                }
+                
 
                 mismatch.lines.push(DiffLine::Resulting(str.to_owned()));
                 line_number_orig += 1;
@@ -213,9 +211,7 @@ pub(crate) fn make_diff(expected: &str, actual: &str, context_size: usize) -> Ve
                     );
                 }
 
-                while let Some(line) = context_queue.pop_front() {
-                    mismatch.lines.push(DiffLine::Context(line.to_owned()));
-                }
+                
 
                 mismatch.lines.push(DiffLine::Expected(str.to_owned()));
                 line_number += 1;
