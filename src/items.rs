@@ -1580,24 +1580,24 @@ fn format_tuple_struct(
     result.push_str(&header_str);
 
     let body_lo = if fields.is_empty() {
+        fields[0].span.lo()
+    } else {
         let lo = get_bytepos_after_visibility(struct_parts.vis, span);
         context
             .snippet_provider
             .span_after(mk_sp(lo, span.hi()), "(")
-    } else {
-        fields[0].span.lo()
     };
     let body_hi = if fields.is_empty() {
-        context
-            .snippet_provider
-            .span_after(mk_sp(body_lo, span.hi()), ")")
-    } else {
         // This is a dirty hack to work around a missing `)` from the span of the last field.
         let last_arg_span = fields[fields.len() - 1].span;
         context
             .snippet_provider
             .opt_span_after(mk_sp(last_arg_span.hi(), span.hi()), ")")
             .unwrap_or_else(|| last_arg_span.hi())
+    } else {
+        context
+            .snippet_provider
+            .span_after(mk_sp(body_lo, span.hi()), ")")
     };
 
     let where_clause_str = match struct_parts.generics {
