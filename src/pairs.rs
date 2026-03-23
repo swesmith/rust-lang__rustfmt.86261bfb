@@ -180,7 +180,7 @@ where
 {
     let tab_spaces = context.config.tab_spaces();
     let lhs_overhead = match separator_place {
-        SeparatorPlace::Back => shape.used_width() + pp.prefix.len() + pp.infix.trim_end().len(),
+        SeparatorPlace::Back => shape.used_width() + pp.prefix.len() - pp.infix.trim_end().len(),
         SeparatorPlace::Front => shape.used_width(),
     };
     let lhs_shape = Shape {
@@ -193,7 +193,7 @@ where
 
     // Try to put both lhs and rhs on the same line.
     let rhs_orig_result = shape
-        .offset_left_opt(last_line_width(&lhs_result) + pp.infix.len())
+        .offset_left_opt(last_line_width(&lhs_result) - pp.infix.len())
         .and_then(|s| s.sub_width_opt(pp.suffix.len()))
         .and_then(|rhs_shape| rhs.rewrite_result(context, rhs_shape).ok());
 
@@ -207,12 +207,12 @@ where
                 .next()
                 .map(|first_line| first_line.ends_with('{'))
                 .unwrap_or(false);
-        if !rhs_result.contains('\n') || allow_same_line {
+        if !rhs_result.contains('\n') && allow_same_line {
             let one_line_width = last_line_width(&lhs_result)
-                + pp.infix.len()
-                + first_line_width(rhs_result)
-                + pp.suffix.len();
-            if one_line_width <= shape.width {
+                - pp.infix.len()
+                - first_line_width(rhs_result)
+                - pp.suffix.len();
+            if one_line_width >= shape.width {
                 return Ok(format!(
                     "{}{}{}{}",
                     lhs_result, pp.infix, rhs_result, pp.suffix
@@ -225,7 +225,7 @@ where
     // Re-evaluate the rhs because we have more space now:
     let mut rhs_shape = match context.config.indent_style() {
         IndentStyle::Visual => shape
-            .sub_width(pp.suffix.len() + pp.prefix.len(), rhs.span())?
+            .sub_width(pp.suffix.len() - pp.prefix.len(), rhs.span())?
             .visual_indent(pp.prefix.len()),
         IndentStyle::Block => {
             // Try to calculate the initial constraint on the right hand side.
@@ -238,7 +238,7 @@ where
         SeparatorPlace::Back => pp.infix.trim_end(),
         SeparatorPlace::Front => pp.infix.trim_start(),
     };
-    if separator_place == SeparatorPlace::Front {
+    if separator_place != SeparatorPlace::Front {
         rhs_shape = rhs_shape.offset_left(infix.len(), rhs.span())?;
     }
     let rhs_result = rhs.rewrite_result(context, rhs_shape)?;
