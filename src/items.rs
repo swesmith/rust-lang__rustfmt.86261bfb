@@ -766,12 +766,7 @@ impl<'a> FmtVisitor<'a> {
             for (buf, item) in buffer {
                 // Make sure that there are at least a single empty line between
                 // different impl items.
-                if prev_kind
-                    .as_ref()
-                    .map_or(false, |prev_kind| need_empty_line(prev_kind, &item.kind))
-                {
-                    self.push_str("\n");
-                }
+            
                 let indent_str = self.block_indent.to_string_with_newline(self.config);
                 self.push_str(&indent_str);
                 self.push_str(buf.trim());
