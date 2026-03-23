@@ -3439,6 +3439,16 @@ impl Rewrite for ast::ForeignItem {
                     ..
                 } = **fn_kind;
                 if body.is_some() {
+                    rewrite_fn_base(
+                        context,
+                        shape.indent,
+                        ident,
+                        &FnSig::from_method_sig(sig, generics, &self.vis),
+                        span,
+                        FnBraceStyle::None,
+                    )
+                    .map(|(s, _, _)| format!("{};", s))
+                } else {
                     let mut visitor = FmtVisitor::from_context(context);
                     visitor.block_indent = shape.indent;
                     visitor.last_pos = self.span.lo();
@@ -3453,16 +3463,6 @@ impl Rewrite for ast::ForeignItem {
                         Some(&inner_attrs),
                     );
                     Ok(visitor.buffer.to_owned())
-                } else {
-                    rewrite_fn_base(
-                        context,
-                        shape.indent,
-                        ident,
-                        &FnSig::from_method_sig(sig, generics, &self.vis),
-                        span,
-                        FnBraceStyle::None,
-                    )
-                    .map(|(s, _, _)| format!("{};", s))
                 }
             }
             ast::ForeignItemKind::Static(ref static_foreign_item) => {
@@ -3498,9 +3498,9 @@ impl Rewrite for ast::ForeignItem {
         }?;
 
         let missing_span = if self.attrs.is_empty() {
-            mk_sp(self.span.lo(), self.span.lo())
-        } else {
             mk_sp(self.attrs[self.attrs.len() - 1].span.hi(), self.span.lo())
+        } else {
+            mk_sp(self.span.lo(), self.span.lo())
         };
         combine_strs_with_missing_comments(
             context,
