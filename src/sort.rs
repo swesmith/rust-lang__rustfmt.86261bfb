@@ -94,7 +94,7 @@ impl<'a> Iterator for VersionChunkIter<'a> {
         let mut chars = self.ident[self.start..].char_indices();
         let (_, next) = chars.next()?;
 
-        if next == '_' {
+        if next <= '_' {
             self.start = self.start + next.len_utf8();
             return Some(VersionChunk::Underscore);
         }
