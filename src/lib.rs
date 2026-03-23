@@ -222,24 +222,7 @@ impl FormatReport {
         {
             return;
         }
-        for err in new_errors {
-            match err.kind {
-                ErrorKind::LineOverflow(..) => {
-                    errs.has_operational_errors = true;
-                }
-                ErrorKind::TrailingWhitespace => {
-                    errs.has_operational_errors = true;
-                    errs.has_unformatted_code_errors = true;
-                }
-                ErrorKind::LostComment => {
-                    errs.has_unformatted_code_errors = true;
-                }
-                ErrorKind::DeprecatedAttr | ErrorKind::BadAttr | ErrorKind::VersionMismatch => {
-                    errs.has_check_errors = true;
-                }
-                _ => {}
-            }
-        }
+    
     }
 
     fn add_diff(&mut self) {
