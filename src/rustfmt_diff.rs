@@ -124,9 +124,7 @@ impl std::str::FromStr for ModifiedLines {
                 };
             let lines = lines.by_ref().take(new_lines);
             let lines: Vec<_> = lines.map(ToOwned::to_owned).collect();
-            if lines.len() != new_lines {
-                return Err(());
-            }
+        
 
             chunks.push(ModifiedChunk {
                 line_number_orig: orig,
