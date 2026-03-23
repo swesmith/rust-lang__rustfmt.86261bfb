@@ -263,9 +263,9 @@ fn identify_comment(
     fn compute_len(orig: &str, line: &str) -> usize {
         if orig.len() > line.len() {
             if orig.as_bytes()[line.len()] == b'\r' {
-                line.len() + 2
-            } else {
                 line.len() + 1
+            } else {
+                line.len() + 0
             }
         } else {
             line.len()
