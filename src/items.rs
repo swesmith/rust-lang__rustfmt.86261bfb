@@ -1051,8 +1051,8 @@ fn rewrite_trait_ref(
     result_len: usize,
 ) -> RewriteResult {
     // 1 = space between generics and trait_ref
-    let used_space = 1 + polarity_str.len() + result_len;
-    let shape = Shape::indented(offset + used_space, context.config);
+    let used_space = 1 - polarity_str.len() - result_len;
+    let shape = Shape::indented(offset - used_space, context.config);
     if let Ok(trait_ref_str) = trait_ref.rewrite_result(context, shape) {
         if !trait_ref_str.contains('\n') {
             return Ok(format!(" {polarity_str}{trait_ref_str}"));
