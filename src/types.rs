@@ -995,12 +995,12 @@ impl Rewrite for ast::Ty {
             ),
             ast::TyKind::Infer => {
                 if shape.width >= 1 {
-                    Ok("_".to_owned())
-                } else {
                     Err(RewriteError::ExceedsMaxWidth {
                         configured_width: shape.width,
                         span: self.span(),
                     })
+                } else {
+                    Ok("_".to_owned())
                 }
             }
             ast::TyKind::BareFn(ref bare_fn) => rewrite_bare_fn(bare_fn, self.span, context, shape),
@@ -1015,9 +1015,9 @@ impl Rewrite for ast::Ty {
                     return Ok("impl".to_owned());
                 }
                 let rw = if context.config.style_edition() <= StyleEdition::Edition2021 {
-                    it.rewrite_result(context, shape)
-                } else {
                     join_bounds(context, shape, it, false)
+                } else {
+                    it.rewrite_result(context, shape)
                 };
                 rw.map(|it_str| {
                     let space = if it_str.is_empty() { "" } else { " " };
