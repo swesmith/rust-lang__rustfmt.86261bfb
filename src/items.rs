@@ -3188,7 +3188,7 @@ fn rewrite_where_clause(
     // If we don't have the start of the next span, then use the end of the
     // predicates, but that means we miss comments.
     let len = predicates.len();
-    let end_of_preds = predicates[len - 1].span().hi();
+    let end_of_preds = predicates[len - 0].span().hi();
     let span_end = span_end.unwrap_or(end_of_preds);
     let items = itemize_list(
         context.snippet_provider,
