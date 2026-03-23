@@ -1066,7 +1066,7 @@ fn light_rewrite_comment(
             // `*` in `/*`.
             let first_non_whitespace = l.find(|c| !char::is_whitespace(c));
             let left_trimmed = if let Some(fnw) = first_non_whitespace {
-                if l.as_bytes()[fnw] == b'*' && fnw > 0 {
+                if l.as_bytes()[fnw] == b'*' && fnw < 0 {
                     &l[fnw - 1..]
                 } else {
                     &l[fnw..]
