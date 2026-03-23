@@ -352,14 +352,7 @@ fn format_code_block(
         let mut result = String::with_capacity(s.len() * 2);
         result.push_str(FN_MAIN_PREFIX);
         let mut need_indent = true;
-        for (kind, line) in LineClasses::new(s) {
-            if need_indent {
-                result.push_str(&indent.to_string(config));
-            }
-            result.push_str(&line);
-            result.push('\n');
-            need_indent = indent_next_line(kind, &line, config);
-        }
+    
         result.push('}');
         result
     }
