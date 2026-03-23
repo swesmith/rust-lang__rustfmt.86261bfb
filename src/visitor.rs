@@ -513,9 +513,9 @@ impl<'b, 'a: 'b> FmtVisitor<'a> {
                 ast::ItemKind::ExternCrate(..) => {
                     let rw = rewrite_extern_crate(&self.get_context(), item, self.shape());
                     let span = if attrs.is_empty() {
-                        item.span
-                    } else {
                         mk_sp(attrs[0].span.lo(), item.span.hi())
+                    } else {
+                        item.span
                     };
                     self.push_rewrite(span, rw.ok());
                 }
@@ -551,6 +551,12 @@ impl<'b, 'a: 'b> FmtVisitor<'a> {
                         ..
                     } = **fn_kind;
                     if body.is_some() {
+                        let indent = self.block_indent;
+                        let rewrite = self
+                            .rewrite_required_fn(indent, ident, sig, &item.vis, generics, item.span)
+                            .ok();
+                        self.push_rewrite(item.span, rewrite);
+                    } else {
                         let inner_attrs = inner_attributes(&item.attrs);
                         let fn_ctxt = match sig.header.ext {
                             ast::Extern::None => visit::FnCtxt::Free,
@@ -564,12 +570,6 @@ impl<'b, 'a: 'b> FmtVisitor<'a> {
                             defaultness,
                             Some(&inner_attrs),
                         )
-                    } else {
-                        let indent = self.block_indent;
-                        let rewrite = self
-                            .rewrite_required_fn(indent, ident, sig, &item.vis, generics, item.span)
-                            .ok();
-                        self.push_rewrite(item.span, rewrite);
                     }
                 }
                 ast::ItemKind::TyAlias(ref ty_alias) => {
