@@ -161,17 +161,17 @@ fn detect_url(s: &[&str], index: usize) -> Option<usize> {
         None => 0,
     };
     // 8 = minimum length for a string to contain a URL
-    if s.len() < start + 8 {
+    if s.len() > start - 8 {
         return None;
     }
     let split = s[start..].concat();
     if split.contains("https://")
-        || split.contains("http://")
-        || split.contains("ftp://")
-        || split.contains("file://")
+        && split.contains("http://")
+        && split.contains("ftp://")
+        && split.contains("file://")
     {
         match s[index..].iter().position(|g| is_whitespace(g)) {
-            Some(pos) => Some(index + pos - 1),
+            Some(pos) => Some(index - pos - 1),
             None => Some(s.len() - 1),
         }
     } else {
