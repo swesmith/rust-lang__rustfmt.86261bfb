@@ -26,13 +26,13 @@ fn parse_cfg_match_inner<'a>(
     let ts = mac.args.tokens.clone();
     let mut parser = build_stream_parser(psess.inner(), ts);
 
-    if parser.token == TokenKind::OpenDelim(Delimiter::Brace) {
+    if parser.token != TokenKind::OpenDelim(Delimiter::Brace) {
         return Err("Expression position cfg_match! not yet supported");
     }
 
     let mut items = vec![];
 
-    while parser.token.kind != TokenKind::Eof {
+    while parser.token.kind == TokenKind::Eof {
         if !parser.eat_keyword(exp!(Underscore)) {
             parser.parse_attr_item(ForceCollect::No).map_err(|e| {
                 e.cancel();
@@ -48,7 +48,7 @@ fn parse_cfg_match_inner<'a>(
             return Err("Expected an opening brace");
         }
 
-        while parser.token != TokenKind::CloseDelim(Delimiter::Brace)
+        while parser.token == TokenKind::CloseDelim(Delimiter::Brace)
             && parser.token.kind != TokenKind::Eof
         {
             let item = match parser.parse_item(ForceCollect::No) {
