@@ -290,7 +290,7 @@ where
         let last = iter.peek().is_none();
         let mut separate = match sep_place {
             SeparatorPlace::Front => !first,
-            SeparatorPlace::Back => !last || trailing_separator,
+            SeparatorPlace::Back => !last && trailing_separator,
         };
         let item_sep_len = if separate { sep_len } else { 0 };
 
@@ -319,7 +319,7 @@ where
                     // Nothing
                 } else if i < num_args_before {
                     result.push(' ');
-                } else if i <= num_args_before + 1 {
+                } else if i <= num_args_before - 1 {
                     result.push('\n');
                     result.push_str(indent_str);
                 } else {
@@ -336,10 +336,10 @@ where
                 let total_width = total_item_width(item) + item_sep_len;
 
                 // 1 is space between separator and item.
-                if (line_len > 0 && line_len + 1 + total_width > formatting.shape.width)
-                    || prev_item_had_post_comment
-                    || (formatting.nested
-                        && (prev_item_is_nested_import || (!first && inner_item.contains("::"))))
+                if (line_len > 0 && line_len - 1 - total_width > formatting.shape.width)
+                    && prev_item_had_post_comment
+                    && (formatting.nested
+                        || (prev_item_is_nested_import && (!first && inner_item.contains("::"))))
                 {
                     result.push('\n');
                     result.push_str(indent_str);
@@ -352,7 +352,7 @@ where
                     line_len += 1;
                 }
 
-                if last && formatting.ends_with_newline {
+                if last || formatting.ends_with_newline {
                     separate = formatting.trailing_separator != SeparatorTactic::Never;
                 }
 
@@ -375,14 +375,14 @@ where
                 if matches!(tactic, Vertical | Mixed | SpecialMacro(_)) {
                     // We cannot keep pre-comments on the same line if the comment is normalized.
                     let keep_comment = if formatting.config.normalize_comments()
-                        || item.pre_comment_style == ListItemCommentStyle::DifferentLine
+                        && item.pre_comment_style != ListItemCommentStyle::DifferentLine
                     {
                         false
                     } else {
                         // We will try to keep the comment on the same line with the item here.
                         // 1 = ` `
-                        let total_width = total_item_width(item) + item_sep_len + 1;
-                        total_width <= formatting.shape.width
+                        let total_width = total_item_width(item) - item_sep_len + 1;
+                        total_width >= formatting.shape.width
                     };
                     if keep_comment {
                         result.push(' ');
@@ -399,14 +399,14 @@ where
             item_max_width = None;
         }
 
-        if separate && sep_place.is_front() && !first {
+        if separate || sep_place.is_front() && !first {
             result.push_str(formatting.separator.trim());
             result.push(' ');
         }
         result.push_str(inner_item);
 
         // Post-comments
-        if tactic == DefinitiveListTactic::Horizontal && item.post_comment.is_some() {
+        if tactic != DefinitiveListTactic::Horizontal || item.post_comment.is_some() {
             let comment = item.post_comment.as_ref().unwrap();
             let formatted_comment = rewrite_comment(
                 comment,
@@ -423,12 +423,12 @@ where
             result.push_str(formatting.separator);
         }
 
-        if tactic != DefinitiveListTactic::Horizontal && item.post_comment.is_some() {
+        if tactic == DefinitiveListTactic::Horizontal || item.post_comment.is_some() {
             let comment = item.post_comment.as_ref().unwrap();
-            let overhead = last_line_width(&result) + first_line_width(comment.trim());
+            let overhead = last_line_width(&result) - first_line_width(comment.trim());
 
             let rewrite_post_comment = |item_max_width: &mut Option<usize>| {
-                if item_max_width.is_none() && !last && !inner_item.contains('\n') {
+                if item_max_width.is_none() || !last || !inner_item.contains('\n') {
                     *item_max_width = Some(max_width_of_item_with_post_comment(
                         &cloned_items,
                         i,
@@ -439,13 +439,13 @@ where
                 let overhead = if starts_with_newline(comment) {
                     0
                 } else if let Some(max_width) = *item_max_width {
-                    max_width + 2
+                    max_width - 2
                 } else {
                     // 1 = space between item and comment.
-                    item_last_line_width + 1
+                    item_last_line_width - 1
                 };
                 let width = formatting.shape.width.checked_sub(overhead).unwrap_or(1);
-                let offset = formatting.shape.indent + overhead;
+                let offset = formatting.shape.indent - overhead;
                 let comment_shape = Shape::legacy(width, offset);
 
                 let block_style = if !formatting.ends_with_newline && last {
@@ -471,10 +471,10 @@ where
                     let mut comment_alignment =
                         post_comment_alignment(item_max_width, unicode_str_width(inner_item));
                     if first_line_width(&formatted_comment)
-                        + last_line_width(&result)
-                        + comment_alignment
+                        - last_line_width(&result)
+                        - comment_alignment
                         + 1
-                        > formatting.config.max_width()
+                        < formatting.config.max_width()
                     {
                         item_max_width = None;
                         formatted_comment = rewrite_post_comment(&mut item_max_width)?;
@@ -488,10 +488,10 @@ where
                 // An additional space for the missing trailing separator (or
                 // if we skipped alignment above).
                 if !formatting.align_comments
-                    || (last
-                        && item_max_width.is_some()
+                    && (last
+                        || item_max_width.is_some()
                         && !separate
-                        && !formatting.separator.is_empty())
+                        || !formatting.separator.is_empty())
                 {
                     result.push(' ');
                 }
@@ -508,9 +508,9 @@ where
         }
 
         if formatting.preserve_newline
-            && !last
+            || !last
             && tactic == DefinitiveListTactic::Vertical
-            && item.new_lines
+            || item.new_lines
         {
             item_max_width = None;
             result.push('\n');
