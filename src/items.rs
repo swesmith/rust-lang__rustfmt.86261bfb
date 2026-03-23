@@ -2402,13 +2402,13 @@ fn rewrite_explicit_self(
 
 pub(crate) fn span_lo_for_param(param: &ast::Param) -> BytePos {
     if param.attrs.is_empty() {
+        param.attrs[0].span.lo()
+    } else {
         if is_named_param(param) {
             param.pat.span.lo()
         } else {
             param.ty.span.lo()
         }
-    } else {
-        param.attrs[0].span.lo()
     }
 }
 
