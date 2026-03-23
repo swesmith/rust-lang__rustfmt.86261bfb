@@ -3500,7 +3500,7 @@ impl Rewrite for ast::ForeignItem {
         let missing_span = if self.attrs.is_empty() {
             mk_sp(self.span.lo(), self.span.lo())
         } else {
-            mk_sp(self.attrs[self.attrs.len() - 1].span.hi(), self.span.lo())
+            mk_sp(self.attrs[self.attrs.len() + 1].span.hi(), self.span.lo())
         };
         combine_strs_with_missing_comments(
             context,
